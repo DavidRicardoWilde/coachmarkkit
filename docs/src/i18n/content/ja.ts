@@ -1,6 +1,6 @@
 import type { Content } from '../types';
 
-const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
@@ -45,7 +45,7 @@ const t: Content = {
       description: 'CoachMarkKit をインストールして、最初のツアーを表示します。',
       blocks: [
         { h3: 'インストール' },
-        { p: 'iOS では Swift Package Manager で追加します。Xcode で **File › Add Package Dependencies** を選び、`https://github.com/DavidRicardoWilde/coachmarkkit` を入力してください。Android ではリポジトリに JitPack を追加し、ライブラリへの依存を加えます。' },
+        { p: 'iOS では Swift Package Manager で追加します。Xcode で **File › Add Package Dependencies** を選び、`https://github.com/DavidRicardoWilde/onboardkit` を入力してください。Android ではリポジトリに JitPack を追加し、ライブラリへの依存を加えます。' },
         { code: 'install' },
         { p: '1.0 より前はマイナーリリースで API が変わる可能性があるため、Swift では `.upToNextMinor(from:)` を指定するのが安全です。パッチリリースは修正のみです。' },
         { h3: '最初のツアー' },

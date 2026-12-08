@@ -4,7 +4,7 @@ Thanks for your interest in improving CoachMarkKit. Bug reports, documentation f
 
 ## Start a conversation
 
-- Use [GitHub Issues](https://github.com/DavidRicardoWilde/coachmarkkit/issues/new) for reproducible bugs and specific feature requests.
+- Use [GitHub Issues](https://github.com/DavidRicardoWilde/onboardkit/issues/new) for reproducible bugs and specific feature requests.
 - For a bug, say which platform it is on and include a minimal example, the steps to reproduce it, what happened and what you expected, a screenshot when useful, and your OS, device or simulator, Xcode or Android Studio, and CoachMarkKit versions.
 
 ## Before opening a pull request

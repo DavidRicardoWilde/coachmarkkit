@@ -4,7 +4,7 @@ description: Adds coach marks, feature tours, inline tips and the rest of onboar
 license: MIT
 metadata:
   library-version: "0.2.0"
-  repository: https://github.com/DavidRicardoWilde/coachmarkkit
+  repository: https://github.com/DavidRicardoWilde/onboardkit
 ---
 
 # CoachMarkKit
@@ -18,13 +18,13 @@ controls are tagged with `coachMarkTarget(id)`, and a style draws each step.
 1. **Find the platform.** An Xcode project or `Package.swift` means SwiftUI; a Gradle
    build with Compose means Android. Do both if the app has both.
 2. **Install** (skip if `CoachMarkKit` / `dev.coachmarkkit` is already imported):
-   - Swift Package Manager: `https://github.com/DavidRicardoWilde/coachmarkkit.git`,
+   - Swift Package Manager: `https://github.com/DavidRicardoWilde/onboardkit.git`,
      `.upToNextMinor(from: "0.2.0")`, product `CoachMarkKit`, package `coachmarkkit`.
      For an Xcode project with no `Package.swift`, tell the user to add it under
      **File › Add Package Dependencies…** unless you can edit the project safely.
    - Gradle: add `maven("https://jitpack.io")` to `dependencyResolutionManagement.repositories`
      in `settings.gradle.kts`, then
-     `implementation("com.github.DavidRicardoWilde:coachmarkkit:0.2.0")`.
+     `implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")`.
 3. **Tag each control** the tour talks about with a unique, stable id.
 4. **Describe the steps** and create the tour once per screen.
 5. **Attach the tour** to the screen and start it with `startIfNeeded()`.
@@ -209,5 +209,5 @@ Read [references/api.md](references/api.md) for step options and action buttons,
 (auto-dismiss, minimum dwell, show delay, patience), the seen-state store, analytics
 events, inline tips, every onboarding component, theming, custom styles and testing, on
 both platforms.
-Full guide: https://github.com/DavidRicardoWilde/coachmarkkit#readme ·
-docs: https://davidricardowilde.github.io/coachmarkkit/
+Full guide: https://github.com/DavidRicardoWilde/onboardkit#readme ·
+docs: https://davidricardowilde.github.io/onboardkit/

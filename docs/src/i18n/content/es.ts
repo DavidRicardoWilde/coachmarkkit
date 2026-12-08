@@ -1,6 +1,6 @@
 import type { Content } from '../types';
 
-const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
@@ -45,7 +45,7 @@ const t: Content = {
       description: 'Instala CoachMarkKit y muestra tu primer recorrido.',
       blocks: [
         { h3: 'Instalación' },
-        { p: 'En iOS, añade el paquete con Swift Package Manager. En Xcode, elige **File › Add Package Dependencies** e introduce `https://github.com/DavidRicardoWilde/coachmarkkit`. En Android, añade JitPack a tus repositorios y la dependencia de la biblioteca.' },
+        { p: 'En iOS, añade el paquete con Swift Package Manager. En Xcode, elige **File › Add Package Dependencies** e introduce `https://github.com/DavidRicardoWilde/onboardkit`. En Android, añade JitPack a tus repositorios y la dependencia de la biblioteca.' },
         { code: 'install' },
         { p: 'Antes de la 1.0, una versión menor puede cambiar la API, así que en Swift lo seguro es `.upToNextMinor(from:)`. Las versiones de parche solo corrigen.' },
         { h3: 'Tu primer recorrido' },

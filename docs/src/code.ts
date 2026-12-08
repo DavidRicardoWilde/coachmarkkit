@@ -14,12 +14,12 @@ export const samples = {
   install: {
     swiftFile: 'Package.swift',
     swift: `dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/coachmarkkit.git", .upToNextMinor(from: "0.2.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "coachmarkkit")]
+        dependencies: [.product(name: "CoachMarkKit", package: "onboardkit")]
     )
 ]`,
     kotlinFile: 'settings.gradle.kts · app/build.gradle.kts',
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:coachmarkkit:0.2.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")
 }`,
   },
   quickStart: {
@@ -106,18 +106,18 @@ cd android
     plain: {
       label: 'Terminal · Claude Code',
       code: `# Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…
-npx skills add DavidRicardoWilde/coachmarkkit
+npx skills add DavidRicardoWilde/onboardkit
 
 # Claude Code, as a plugin (type it in Claude Code)
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit`,
+/plugin install coachmarkkit --marketplace DavidRicardoWilde/onboardkit`,
     },
   },
   agentPrompt: {
     plain: {
       label: 'Prompt',
       kind: 'PROMPT',
-      code: `Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
-Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+      code: `Add CoachMarkKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
 1. <control> – <what it does, in one sentence>
@@ -133,7 +133,7 @@ and build the project when you are done.`,
       kind: 'MARKDOWN',
       code: `## Coach marks
 This app uses CoachMarkKit for coach marks, feature tours and inline tips.
-Before adding or changing one, read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt
+Before adding or changing one, read https://davidricardowilde.github.io/onboardkit/llms-full.txt
 Keep tour ids stable; raise a tour's version to show a changed tour again.`,
     },
   },

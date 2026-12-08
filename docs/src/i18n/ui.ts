@@ -23,9 +23,9 @@ export const sectionSlugs: Record<SectionId, string> = {
   project: 'project',
 };
 
-export const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+export const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
-/** Joins a site path onto the configured base, so the site works under /coachmarkkit/ on GitHub Pages. */
+/** Joins a site path onto the configured base, so the site works under /onboardkit/ on GitHub Pages. */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const clean = path.replace(/^\//, '');

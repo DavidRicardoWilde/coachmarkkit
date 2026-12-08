@@ -12,8 +12,8 @@
       "description": "Teaches Claude Code to add coach marks, feature tours and inline tips with CoachMarkKit, on iOS and Android.",
       "version": "0.2.0",
       "license": "MIT",
-      "homepage": "https://davidricardowilde.github.io/coachmarkkit/",
-      "repository": "https://github.com/DavidRicardoWilde/coachmarkkit",
+      "homepage": "https://davidricardowilde.github.io/onboardkit/",
+      "repository": "https://github.com/DavidRicardoWilde/onboardkit",
       "keywords": ["swiftui", "jetpack-compose", "coach-marks", "onboarding", "feature-tour"],
       "skills": ["./skills/coachmarkkit"],
       "strict": false

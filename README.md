@@ -58,7 +58,7 @@ pick one of the four built in, or write your own.
 
 ## Documentation website
 
-Live docs: [davidricardowilde.github.io/coachmarkkit](https://davidricardowilde.github.io/coachmarkkit/) (English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish), with screenshots of every style on both platforms.
+Live docs: [davidricardowilde.github.io/onboardkit](https://davidricardowilde.github.io/onboardkit/) (English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish), with screenshots of every style on both platforms.
 
 To run the Astro site locally from `docs/`:
 
@@ -77,18 +77,18 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/coachmarkkit.git", .upToNextMinor(from: "0.2.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "coachmarkkit")]
+        dependencies: [.product(name: "CoachMarkKit", package: "onboardkit")]
     )
 ]
 ```
 
 In Xcode, use **File › Add Package Dependencies…**, enter
-`https://github.com/DavidRicardoWilde/coachmarkkit`, and add the `CoachMarkKit` library
+`https://github.com/DavidRicardoWilde/onboardkit`, and add the `CoachMarkKit` library
 to your app target.
 
 Releases follow [semantic versioning](https://semver.org). Before 1.0 a minor release may
@@ -111,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:coachmarkkit:0.2.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")
 }
 ```
 
@@ -120,7 +120,7 @@ To work on the library and an app side by side, include the module directly inst
 ```kotlin
 // settings.gradle.kts
 include(":coachmarkkit")
-project(":coachmarkkit").projectDir = file("../coachmarkkit/android/coachmarkkit")
+project(":coachmarkkit").projectDir = file("../onboardkit/android/coachmarkkit")
 ```
 
 ## Quick start
@@ -198,23 +198,23 @@ open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and o
 Install it from your app's folder:
 
 ```sh
-npx skills add DavidRicardoWilde/coachmarkkit
+npx skills add DavidRicardoWilde/onboardkit
 ```
 
 In Claude Code you can install it as a plugin instead:
 
 ```
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit
+/plugin install coachmarkkit --marketplace DavidRicardoWilde/onboardkit
 ```
 
 Agents that read the web need no install. The docs site publishes
-[`llms.txt`](https://davidricardowilde.github.io/coachmarkkit/llms.txt) and
-[`llms-full.txt`](https://davidricardowilde.github.io/coachmarkkit/llms-full.txt), the
+[`llms.txt`](https://davidricardowilde.github.io/onboardkit/llms.txt) and
+[`llms-full.txt`](https://davidricardowilde.github.io/onboardkit/llms-full.txt), the
 skill, its API reference and this README in one file. Paste this into your agent to start:
 
 ```text
-Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
-Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+Add CoachMarkKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
 1. <control> – <what it does, in one sentence>
@@ -224,7 +224,7 @@ Show it once, keep the default style, localize the text the way the rest of the 
 and build the project when you are done.
 ```
 
-The [AI agents page](https://davidricardowilde.github.io/coachmarkkit/ai-agents/) of the
+The [AI agents page](https://davidricardowilde.github.io/onboardkit/ai-agents/) of the
 docs has the same guide in every language, and lines to add to your app's `AGENTS.md`.
 
 ## Running the examples

@@ -1,6 +1,6 @@
 import type { Content } from '../types';
 
-const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
@@ -45,7 +45,7 @@ const t: Content = {
       description: '安装 CoachMarkKit，显示第一个导览。',
       blocks: [
         { h3: '安装' },
-        { p: 'iOS 上用 Swift Package Manager 添加：在 Xcode 中选择 **File › Add Package Dependencies**，输入 `https://github.com/DavidRicardoWilde/coachmarkkit`。Android 上在仓库列表中加入 JitPack，再添加依赖。' },
+        { p: 'iOS 上用 Swift Package Manager 添加：在 Xcode 中选择 **File › Add Package Dependencies**，输入 `https://github.com/DavidRicardoWilde/onboardkit`。Android 上在仓库列表中加入 JitPack，再添加依赖。' },
         { code: 'install' },
         { p: '1.0 之前，次版本可能修改 API，因此 Swift 中使用 `.upToNextMinor(from:)` 最稳妥。修订版本只做修复。' },
         { h3: '第一个导览' },
