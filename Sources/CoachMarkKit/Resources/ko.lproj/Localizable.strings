@@ -9,3 +9,14 @@
 "coachMark.notNow" = "나중에";
 "coachMark.step %lld %lld" = "%1$lld/%2$lld";
 "coachMark.nextIn %lld" = "%lld초 후 다음";
+
+/* Onboarding components */
+"onboarding.checklist.title" = "설정 마치기";
+"onboarding.checklist.progress %lld %lld" = "%2$lld개 중 %1$lld개 완료";
+"onboarding.checklist.nextUp" = "다음 단계";
+"onboarding.checklist.seeAll %lld" = "%lld개 모두 보기";
+"onboarding.checklist.hide" = "설정 카드 숨기기";
+"onboarding.checklist.allSet" = "모두 준비됐어요";
+"onboarding.locked" = "아직 사용할 수 없음";
+"onboarding.guide.footnote" = "한 번 해 보면 이 도움말은 사라져요.";
+"onboarding.skipForNow" = "지금은 건너뛰기";

@@ -9,3 +9,14 @@
 "coachMark.notNow" = "Not now";
 "coachMark.step %lld %lld" = "%1$lld of %2$lld";
 "coachMark.nextIn %lld" = "Next in %lld";
+
+/* Onboarding components */
+"onboarding.checklist.title" = "Finish setting up";
+"onboarding.checklist.progress %lld %lld" = "%1$lld of %2$lld done";
+"onboarding.checklist.nextUp" = "Next up";
+"onboarding.checklist.seeAll %lld" = "See all %lld";
+"onboarding.checklist.hide" = "Hide the setup card";
+"onboarding.checklist.allSet" = "You’re all set";
+"onboarding.locked" = "Not available yet";
+"onboarding.guide.footnote" = "These tips go away once you’ve done it.";
+"onboarding.skipForNow" = "Skip for now";

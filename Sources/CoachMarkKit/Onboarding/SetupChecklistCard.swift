@@ -1,0 +1,188 @@
+import SwiftUI
+
+/// The setup checklist as a card on a home screen: progress, the next task,
+/// and a way to see them all. When every task is done it thanks the person
+/// once, then disappears.
+///
+/// ```swift
+/// SetupChecklistCard(setup) { item in
+///     open(item.id)
+/// } onShowAll: {
+///     showsSetupSheet = true
+/// }
+/// ```
+///
+/// The card draws nothing when the checklist is hidden or finished, so it can
+/// sit in a `VStack` or a `List` section unconditionally.
+public struct SetupChecklistCard: View {
+    private let checklist: SetupChecklist
+    private let title: Text?
+    private let completionTitle: Text?
+    private let completionMessage: Text?
+    private let onSelect: (SetupChecklistItem) -> Void
+    private let onShowAll: (() -> Void)?
+    @Environment(\.coachMarkTheme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// - Parameters:
+    ///   - title: The card's heading; "Finish setting up" if nil.
+    ///   - completionTitle: The thank-you heading; "You're all set" if nil.
+    ///   - completionMessage: A line under the thank-you heading. Optional.
+    ///   - onSelect: Opens the screen that does a task.
+    ///   - onShowAll: Opens the full list, usually `SetupChecklistList` in a sheet.
+    ///     Without it the card has no "See all" button.
+    public init(
+        _ checklist: SetupChecklist,
+        title: LocalizedStringKey? = nil,
+        completionTitle: LocalizedStringKey? = nil,
+        completionMessage: LocalizedStringKey? = nil,
+        onSelect: @escaping (SetupChecklistItem) -> Void,
+        onShowAll: (() -> Void)? = nil
+    ) {
+        self.checklist = checklist
+        self.title = title.map { Text($0) }
+        self.completionTitle = completionTitle.map { Text($0) }
+        self.completionMessage = completionMessage.map { Text($0) }
+        self.onSelect = onSelect
+        self.onShowAll = onShowAll
+    }
+
+    public var body: some View {
+        Group {
+            switch checklist.cardState {
+            case .active: progressCard
+            case .complete: completeCard
+            case .hidden: EmptyView()
+            }
+        }
+        .animation(reduceMotion ? nil : .snappy, value: checklist.cardState)
+    }
+
+    private var accent: Color { theme.resolvedAccent }
+
+    private var progressCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("onboarding.checklist.progress \(checklist.doneCount) \(checklist.count)", bundle: .module)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(accent)
+                    (title ?? Text("onboarding.checklist.title", bundle: .module))
+                        .font(.title3.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
+                }
+                Spacer(minLength: 8)
+                Button(action: checklist.hide) {
+                    Image(systemName: "xmark")
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30, height: 30)
+                        .background(Color.primary.opacity(0.06), in: Circle())
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, -8)
+                .accessibilityLabel(Text("onboarding.checklist.hide", bundle: .module))
+                .accessibilityIdentifier("setupChecklist.hide")
+            }
+            SetupChecklistProgressBar(checklist: checklist, accent: accent)
+            if let next = checklist.nextItem {
+                Button { onSelect(next) } label: {
+                    HStack(spacing: 12) {
+                        OnboardingIconTile(systemImage: next.systemImage ?? "circle.dashed", accent: accent)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("onboarding.checklist.nextUp", bundle: .module)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            next.title
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(.primary)
+                            if let detail = next.detail {
+                                detail.font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        }
+                        .multilineTextAlignment(.leading)
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.forward")
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(12)
+                    .background(accent.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("setupChecklist.next")
+            }
+            if let onShowAll {
+                CoachMarkTextButton(title: Text("onboarding.checklist.seeAll \(checklist.count)", bundle: .module),
+                                    color: accent, identifier: "setupChecklist.showAll", action: onShowAll)
+                    .padding(.leading, -8)
+                    .padding(.vertical, -8)
+            }
+        }
+        .padding(18)
+        .onboardingCard(theme)
+        .accessibilityElement(children: .contain)
+        .transition(.opacity)
+    }
+
+    private var completeCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark")
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(accent, in: Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    (completionTitle ?? Text("onboarding.checklist.allSet", bundle: .module))
+                        .font(.title3.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
+                    if let completionMessage {
+                        completionMessage.font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(checklist.items) { item in
+                    Label {
+                        item.title.font(.subheadline)
+                    } icon: {
+                        Image(systemName: "checkmark.circle.fill").foregroundStyle(accent)
+                    }
+                }
+            }
+            OnboardingPrimaryButton(title: Text("coachMark.gotIt", bundle: .module),
+                                    identifier: "setupChecklist.acknowledge",
+                                    action: checklist.acknowledgeCompletion)
+        }
+        .padding(18)
+        .onboardingCard(theme)
+        .accessibilityElement(children: .contain)
+        .sensoryFeedback(.success, trigger: checklist.cardState) { _, new in new == .complete }
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.97)))
+    }
+}
+
+/// One segment per task, filled for the tasks that are done.
+struct SetupChecklistProgressBar: View {
+    let checklist: SetupChecklist
+    let accent: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(checklist.items) { item in
+                Capsule()
+                    .fill(item.isDone ? accent : Color.primary.opacity(0.12))
+                    .frame(height: 6)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("onboarding.checklist.progress \(checklist.doneCount) \(checklist.count)",
+                                 bundle: .module))
+    }
+}

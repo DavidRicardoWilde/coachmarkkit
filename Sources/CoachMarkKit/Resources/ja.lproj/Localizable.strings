@@ -9,3 +9,14 @@
 "coachMark.notNow" = "後で";
 "coachMark.step %lld %lld" = "%1$lld / %2$lld";
 "coachMark.nextIn %lld" = "あと %lld 秒";
+
+/* Onboarding components */
+"onboarding.checklist.title" = "セットアップを完了";
+"onboarding.checklist.progress %lld %lld" = "%2$lld 件中 %1$lld 件完了";
+"onboarding.checklist.nextUp" = "次はこちら";
+"onboarding.checklist.seeAll %lld" = "%lld 件すべて表示";
+"onboarding.checklist.hide" = "セットアップカードを隠す";
+"onboarding.checklist.allSet" = "準備完了です";
+"onboarding.locked" = "まだ利用できません";
+"onboarding.guide.footnote" = "一度やり終えると、このヒントは消えます。";
+"onboarding.skipForNow" = "今はスキップ";

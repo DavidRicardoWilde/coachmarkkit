@@ -11,4 +11,15 @@
     <string name="coachMark_notNow">Not now</string>
     <string name="coachMark_step">%1$d of %2$d</string>
     <string name="coachMark_nextIn">Next in %1$d</string>
+
+    <!-- Onboarding components -->
+    <string name="onboarding_checklist_title">Finish setting up</string>
+    <string name="onboarding_checklist_progress">%1$d of %2$d done</string>
+    <string name="onboarding_checklist_nextUp">Next up</string>
+    <string name="onboarding_checklist_seeAll">See all %1$d</string>
+    <string name="onboarding_checklist_hide">Hide the setup card</string>
+    <string name="onboarding_checklist_allSet">You’re all set</string>
+    <string name="onboarding_locked">Not available yet</string>
+    <string name="onboarding_guide_footnote">These tips go away once you’ve done it.</string>
+    <string name="onboarding_skipForNow">Skip for now</string>
 </resources>

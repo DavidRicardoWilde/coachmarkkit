@@ -11,4 +11,15 @@
     <string name="coachMark_notNow">나중에</string>
     <string name="coachMark_step">%1$d/%2$d</string>
     <string name="coachMark_nextIn">%1$d초 후 다음</string>
+
+    <!-- Onboarding components -->
+    <string name="onboarding_checklist_title">설정 마치기</string>
+    <string name="onboarding_checklist_progress">%2$d개 중 %1$d개 완료</string>
+    <string name="onboarding_checklist_nextUp">다음 단계</string>
+    <string name="onboarding_checklist_seeAll">%1$d개 모두 보기</string>
+    <string name="onboarding_checklist_hide">설정 카드 숨기기</string>
+    <string name="onboarding_checklist_allSet">모두 준비됐어요</string>
+    <string name="onboarding_locked">아직 사용할 수 없음</string>
+    <string name="onboarding_guide_footnote">한 번 해 보면 이 도움말은 사라져요.</string>
+    <string name="onboarding_skipForNow">지금은 건너뛰기</string>
 </resources>

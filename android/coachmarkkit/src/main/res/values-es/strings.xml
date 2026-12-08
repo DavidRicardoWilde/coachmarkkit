@@ -11,4 +11,15 @@
     <string name="coachMark_notNow">Ahora no</string>
     <string name="coachMark_step">%1$d de %2$d</string>
     <string name="coachMark_nextIn">Siguiente en %1$d</string>
+
+    <!-- Onboarding components -->
+    <string name="onboarding_checklist_title">Termina la configuración</string>
+    <string name="onboarding_checklist_progress">%1$d de %2$d listos</string>
+    <string name="onboarding_checklist_nextUp">A continuación</string>
+    <string name="onboarding_checklist_seeAll">Ver los %1$d</string>
+    <string name="onboarding_checklist_hide">Ocultar la tarjeta de configuración</string>
+    <string name="onboarding_checklist_allSet">Todo listo</string>
+    <string name="onboarding_locked">Aún no disponible</string>
+    <string name="onboarding_guide_footnote">Estos consejos desaparecen cuando lo hayas hecho.</string>
+    <string name="onboarding_skipForNow">Omitir por ahora</string>
 </resources>
