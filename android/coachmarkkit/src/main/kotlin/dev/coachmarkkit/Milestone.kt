@@ -70,7 +70,8 @@ public fun Milestone(
 ) {
     val resolved = theme.resolve()
     val haptics = LocalHapticFeedback.current
-    val grow = remember { Animatable(if (animationsEnabled()) 0.6f else 1f) }
+    val animate = animationsEnabled()
+    val grow = remember { Animatable(if (animate) 0.6f else 1f) }
     LaunchedEffect(Unit) {
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
         grow.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
