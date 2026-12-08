@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CoachMarkKit"
+rootProject.name = "OnboardKit"
 include(":coachmarkkit")
 include(":demo")

@@ -45,9 +45,9 @@ const languageHref = (code: Locale) => url(`${code === 'en' ? '' : `${code}/`}${
   </head>
   <body data-active-page={activePage}>
     <header class="topbar">
-      <a class="brand" href={home} aria-label="CoachMarkKit">
+      <a class="brand" href={home} aria-label="OnboardKit">
         <img class="brand-mark" src={url('favicon.svg')} alt="" width="29" height="29" />
-        <span>CoachMarkKit<span class="brand-docs"> / {t.docs}</span></span>
+        <span>OnboardKit<span class="brand-docs"> / {t.docs}</span></span>
       </a>
       <nav class="top-links" aria-label={t.mainNav}>
         <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>

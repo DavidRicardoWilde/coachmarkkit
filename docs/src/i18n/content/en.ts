@@ -4,7 +4,7 @@ const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const en: Content = {
   meta: {
-    title: 'CoachMarkKit — coach marks for SwiftUI and Jetpack Compose',
+    title: 'OnboardKit — coach marks for SwiftUI and Jetpack Compose',
     description: 'Point at a control, explain it, and get out of the way. Coach marks and feature tours for SwiftUI and Jetpack Compose.',
   },
   hero: {
@@ -17,12 +17,12 @@ const en: Content = {
     art: { eyebrow: 'MAKE IT YOURS', title: 'Add a list', message: 'Start a list for anything you track each week.', button: 'Done', caption: 'One step at a time' },
   },
   overview: {
-    label: 'About CoachMarkKit',
+    label: 'About OnboardKit',
     eyebrow: 'PROJECT OVERVIEW',
-    title: 'About CoachMarkKit',
-    description: 'What CoachMarkKit is and what it does.',
+    title: 'About OnboardKit',
+    description: 'What OnboardKit is and what it does.',
     blocks: [
-      { p: 'CoachMarkKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.' },
+      { p: 'OnboardKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.' },
       { p: 'The tour logic is separate from the drawing. Every step is drawn by a **style**: four come built in, plus an inline tip that sits in your layout. Write your own when none of them fit.' },
       { p: "Beyond coach marks, it has the rest of onboarding: a setup checklist, first-use guides, just-in-time nudges, a first-win screen, choice lists, an honest skip and empty states that teach. See **Onboarding patterns**." },
       {
@@ -33,8 +33,8 @@ const en: Content = {
           { pill: 'BOTH', title: 'iOS and Android', text: 'The same names, defaults and behavior in SwiftUI and Compose.' },
         ],
       },
-      { p: 'The repository includes a demo app for each platform with a settings screen for every style and timing option. CoachMarkKit supports iOS 17 and later and Android 7 (API 24) and later, and has no dependencies beyond SwiftUI or Compose.' },
-      { callout: `**Open source on GitHub.** Browse the source, releases and demo apps in the [CoachMarkKit repository](${repo}).`, icon: '↗' },
+      { p: 'The repository includes a demo app for each platform with a settings screen for every style and timing option. OnboardKit supports iOS 17 and later and Android 7 (API 24) and later, and has no dependencies beyond SwiftUI or Compose.' },
+      { callout: `**Open source on GitHub.** Browse the source, releases and demo apps in the [OnboardKit repository](${repo}).`, icon: '↗' },
     ],
   },
   sections: {
@@ -42,7 +42,7 @@ const en: Content = {
       label: 'Get started',
       eyebrow: 'UP AND RUNNING',
       title: 'Get started',
-      description: 'Install CoachMarkKit and show your first tour.',
+      description: 'Install OnboardKit and show your first tour.',
       blocks: [
         { h3: 'Install' },
         { p: 'On iOS, add the package with Swift Package Manager. In Xcode, choose **File › Add Package Dependencies** and enter `https://github.com/DavidRicardoWilde/onboardkit`. On Android, add JitPack to your repositories and depend on the library.' },
@@ -61,9 +61,9 @@ const en: Content = {
       label: "AI agents",
       eyebrow: "VIBE CODING",
       title: "Use with AI agents",
-      description: "Let a coding agent add CoachMarkKit to your app.",
+      description: "Let a coding agent add OnboardKit to your app.",
       blocks: [
-        { p: "CoachMarkKit ships instructions for AI coding agents, so an agent adds coach marks and tours the way this guide describes, on iOS and Android, without guessing at the API." },
+        { p: "OnboardKit ships instructions for AI coding agents, so an agent adds coach marks and tours the way this guide describes, on iOS and Android, without guessing at the API." },
         { h3: "Install the skill" },
         { p: "A skill is a folder of instructions that an agent loads when a task needs it. Agent Skills are an open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and many other agents. Run the first command in your app’s folder; it asks which agents to install for. Claude Code can also install it as a plugin." },
         { code: 'agentSkill' },
@@ -73,7 +73,7 @@ const en: Content = {
         { p: "Paste this into your agent and fill in the parts in angle brackets. It works in any language the agent understands." },
         { code: 'agentPrompt' },
         { h3: "Keep it in your project’s instructions" },
-        { p: "So that every later session knows about CoachMarkKit, add a few lines to your app’s `AGENTS.md`, the instructions file most agents read. Claude Code reads `CLAUDE.md`; it can hold the line `@AGENTS.md` to share one file." },
+        { p: "So that every later session knows about OnboardKit, add a few lines to your app’s `AGENTS.md`, the instructions file most agents read. Claude Code reads `CLAUDE.md`; it can hold the line `@AGENTS.md` to share one file." },
         { code: 'agentsMd' },
         { callout: "**Check the result in the app.** A tour shows once, so reset it with `tour.reset()` or reinstall the app between tries. If a step never appears, its id does not match a `coachMarkTarget`, or the control is not on screen." },
       ],
@@ -248,7 +248,7 @@ const en: Content = {
       title: "Onboarding patterns",
       description: "Setup checklists, first-use guides, nudges, first wins, choices, honest skips and empty states that teach.",
       blocks: [
-        { p: "Coach marks point at things. People who skip onboarding need more than that: a list of what is left to set up, a nudge at the right moment, a guiding hand the first time they use a feature, and an honest exit. CoachMarkKit has a component for each, drawn with the same theme as the coach marks and named the same on both platforms." },
+        { p: "Coach marks point at things. People who skip onboarding need more than that: a list of what is left to set up, a nudge at the right moment, a guiding hand the first time they use a feature, and an honest exit. OnboardKit has a component for each, drawn with the same theme as the coach marks and named the same on both platforms." },
         { table: { head: ["Pattern", "SwiftUI", "Compose", "Use it for"], rows: [["Setup checklist", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "A card with what is left to set up, in any order. Thanks the person once when it is all done."], ["Coach marks and tours", "`CoachMarkTour`", "`CoachMarkTour`", "Pointing at a control and saying what it does."], ["One thing at a time", "`GuidancePacer`", "`GuidancePacer`", "At most one tour, hint or nudge per visit, and none while something else is going on."], ["Learn by doing", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "Numbered steps beside the real controls the first time a feature is used."], ["First win", "`MilestoneView`", "`Milestone`", "Celebrating the first real result, and offering the next step while it is fresh."], ["Just-in-time nudge", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "Raising something, such as backup, when it starts to matter."], ["Empty state that teaches", "`TeachingEmptyState`", "`TeachingEmptyState`", "An empty list that says what goes there and offers the first step."], ["Big-answer question", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "The one thing onboarding must ask: stage, role, backup choice, new or joining."], ["Onboarding screen", "`OnboardingPage`", "`OnboardingPage`", "A full-screen step with a title, your content, and buttons pinned to the bottom."], ["Honest skip", "`SkipConfirmationView`", "`SkipConfirmation`", "What skipping leaves undone, a short way back in, and the skip itself."]] } },
         { h3: "Setup checklist" },
         { p: "Your app says which tasks are done; the checklist works out the rest. The card shows progress and the next task that isn’t waiting on another, and opens the full list in a sheet. Its close button hides it until `show()`, for example from a Settings row." },
@@ -370,7 +370,7 @@ const en: Content = {
       title: 'Project & community',
       description: 'Source, issues, releases and contributing.',
       blocks: [
-        { p: 'CoachMarkKit is open source under the MIT license. The source, both demo apps and this documentation live in one repository.' },
+        { p: 'OnboardKit is open source under the MIT license. The source, both demo apps and this documentation live in one repository.' },
         { links: [
           { label: 'Open repository', href: repo },
           { label: 'Report an issue', href: `${repo}/issues/new` },
@@ -379,7 +379,7 @@ const en: Content = {
           { label: 'Contributing guide', href: `${repo}/blob/main/CONTRIBUTING.md` },
         ] },
         { h3: 'Reporting a bug' },
-        { p: 'Say which platform it is on, and include a minimal example, the steps to reproduce it, what happened and what you expected, a screenshot when useful, and your OS, device, Xcode or Android Studio, and CoachMarkKit versions.' },
+        { p: 'Say which platform it is on, and include a minimal example, the steps to reproduce it, what happened and what you expected, a screenshot when useful, and your OS, device, Xcode or Android Studio, and OnboardKit versions.' },
         { h3: 'Contributing' },
         { list: [
           'Keep changes focused, and keep iOS and Android in step: a change to a tour or a style should land on both.',

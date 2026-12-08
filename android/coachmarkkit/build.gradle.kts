@@ -9,7 +9,7 @@ group = "io.github.davidricardowilde"
 version = "0.2.0"
 
 android {
-    namespace = "dev.coachmarkkit"
+    namespace = "dev.onboardkit"
     compileSdk = 35
 
     defaultConfig {
@@ -57,11 +57,11 @@ publishing {
     publications {
         register<MavenPublication>("release") {
             groupId = "io.github.davidricardowilde"
-            artifactId = "coachmarkkit"
+            artifactId = "onboardkit"
             version = project.version.toString()
             afterEvaluate { from(components["release"]) }
             pom {
-                name.set("CoachMarkKit")
+                name.set("OnboardKit")
                 description.set("Coach marks and feature tours for Jetpack Compose.")
                 licenses {
                     license {

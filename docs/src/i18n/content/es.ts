@@ -4,7 +4,7 @@ const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
-    title: 'CoachMarkKit — coach marks para SwiftUI y Jetpack Compose',
+    title: 'OnboardKit — coach marks para SwiftUI y Jetpack Compose',
     description: 'Señala un control, explica qué hace y apártate. Coach marks y recorridos de funciones para SwiftUI y Jetpack Compose.',
   },
   hero: {
@@ -17,12 +17,12 @@ const t: Content = {
     art: { eyebrow: 'HAZLO TUYO', title: 'Añade una lista', message: 'Crea una lista para cualquier cosa que sigas cada semana.', button: 'Listo', caption: 'Un paso a la vez' },
   },
   overview: {
-    label: 'Acerca de CoachMarkKit',
+    label: 'Acerca de OnboardKit',
     eyebrow: 'RESUMEN DEL PROYECTO',
-    title: 'Acerca de CoachMarkKit',
-    description: 'Qué es CoachMarkKit y qué hace.',
+    title: 'Acerca de OnboardKit',
+    description: 'Qué es OnboardKit y qué hace.',
     blocks: [
-      { p: 'CoachMarkKit es una biblioteca de código abierto de coach marks y recorridos de funciones para SwiftUI y Jetpack Compose. Marca un control con un id, describe los pasos, y el recorrido espera a que el control esté en pantalla, lo señala y recuerda que ya se vio.' },
+      { p: 'OnboardKit es una biblioteca de código abierto de coach marks y recorridos de funciones para SwiftUI y Jetpack Compose. Marca un control con un id, describe los pasos, y el recorrido espera a que el control esté en pantalla, lo señala y recuerda que ya se vio.' },
       { p: 'La lógica del recorrido está separada del dibujo. Cada paso lo dibuja un **estilo**: hay cuatro incluidos que cubren la pantalla, además de un consejo integrado que se coloca en tu diseño. Si ninguno encaja, escribe el tuyo.' },
       { p: "Además de coach marks, incluye el resto del onboarding: una lista de configuración, guías de primer uso, avisos oportunos, una pantalla de primer logro, listas de opciones, un salto honesto y estados vacíos que enseñan. Consulta **Patrones de onboarding**." },
       {
@@ -33,8 +33,8 @@ const t: Content = {
           { pill: 'AMBOS', title: 'iOS y Android', text: 'Los mismos nombres, valores por defecto y comportamiento en SwiftUI y Compose.' },
         ],
       },
-      { p: 'El repositorio incluye una app de ejemplo por plataforma, con una pantalla de ajustes para probar cada estilo y opción de tiempo. CoachMarkKit es compatible con iOS 17 o posterior y Android 7 (API 24) o posterior, y no depende de nada más que SwiftUI o Compose.' },
-      { callout: `**Código abierto en GitHub.** Consulta el código, las versiones y las apps de ejemplo en el [repositorio de CoachMarkKit](${repo}).`, icon: '↗' },
+      { p: 'El repositorio incluye una app de ejemplo por plataforma, con una pantalla de ajustes para probar cada estilo y opción de tiempo. OnboardKit es compatible con iOS 17 o posterior y Android 7 (API 24) o posterior, y no depende de nada más que SwiftUI o Compose.' },
+      { callout: `**Código abierto en GitHub.** Consulta el código, las versiones y las apps de ejemplo en el [repositorio de OnboardKit](${repo}).`, icon: '↗' },
     ],
   },
   sections: {
@@ -42,7 +42,7 @@ const t: Content = {
       label: 'Primeros pasos',
       eyebrow: 'EN MARCHA',
       title: 'Primeros pasos',
-      description: 'Instala CoachMarkKit y muestra tu primer recorrido.',
+      description: 'Instala OnboardKit y muestra tu primer recorrido.',
       blocks: [
         { h3: 'Instalación' },
         { p: 'En iOS, añade el paquete con Swift Package Manager. En Xcode, elige **File › Add Package Dependencies** e introduce `https://github.com/DavidRicardoWilde/onboardkit`. En Android, añade JitPack a tus repositorios y la dependencia de la biblioteca.' },
@@ -61,9 +61,9 @@ const t: Content = {
       label: "Agentes de IA",
       eyebrow: "VIBE CODING",
       title: "Usar con agentes de IA",
-      description: "Deja que un agente de programación añada CoachMarkKit a tu app.",
+      description: "Deja que un agente de programación añada OnboardKit a tu app.",
       blocks: [
-        { p: "CoachMarkKit incluye instrucciones para agentes de programación con IA, así que un agente añade coach marks y recorridos como describe esta guía, en iOS y Android, sin adivinar la API." },
+        { p: "OnboardKit incluye instrucciones para agentes de programación con IA, así que un agente añade coach marks y recorridos como describe esta guía, en iOS y Android, sin adivinar la API." },
         { h3: "Instala la skill" },
         { p: "Una skill es una carpeta de instrucciones que el agente carga cuando una tarea la necesita. Agent Skills es un formato abierto que leen Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI y muchos otros agentes. Ejecuta el primer comando en la carpeta de tu app; te pregunta para qué agentes instalarla. Claude Code también puede instalarla como plugin." },
         { code: 'agentSkill' },
@@ -73,7 +73,7 @@ const t: Content = {
         { p: "Pégalo en tu agente y completa lo que va entre ángulos. Puedes escribirlo en español." },
         { code: 'agentPrompt' },
         { h3: "Déjalo en las instrucciones del proyecto" },
-        { p: "Para que cada sesión futura conozca CoachMarkKit, añade unas líneas al `AGENTS.md` de tu app, el archivo de instrucciones que leen la mayoría de los agentes. Claude Code lee `CLAUDE.md`, que puede contener la línea `@AGENTS.md` para compartir un único archivo." },
+        { p: "Para que cada sesión futura conozca OnboardKit, añade unas líneas al `AGENTS.md` de tu app, el archivo de instrucciones que leen la mayoría de los agentes. Claude Code lee `CLAUDE.md`, que puede contener la línea `@AGENTS.md` para compartir un único archivo." },
         { code: 'agentsMd' },
         { callout: "**Comprueba el resultado en la app.** Un recorrido se muestra una sola vez, así que reinícialo con `tour.reset()` o reinstala la app entre pruebas. Si un paso nunca aparece, su id no coincide con un `coachMarkTarget` o el control no está en pantalla." },
       ],
@@ -248,7 +248,7 @@ const t: Content = {
       title: "Patrones de onboarding",
       description: "Listas de configuración, guías de primer uso, avisos oportunos, primeros logros, opciones, saltos honestos y estados vacíos que enseñan.",
       blocks: [
-        { p: "Las coach marks señalan controles. Quien se salta el onboarding necesita algo más: una lista de lo que falta configurar, un aviso en el momento justo, una mano que guía la primera vez que usa una función y una salida honesta. CoachMarkKit tiene un componente para cada cosa, dibujado con el mismo tema que las coach marks y con el mismo nombre en las dos plataformas." },
+        { p: "Las coach marks señalan controles. Quien se salta el onboarding necesita algo más: una lista de lo que falta configurar, un aviso en el momento justo, una mano que guía la primera vez que usa una función y una salida honesta. OnboardKit tiene un componente para cada cosa, dibujado con el mismo tema que las coach marks y con el mismo nombre en las dos plataformas." },
         { table: { head: ["Patrón", "SwiftUI", "Compose", "Para qué sirve"], rows: [["Lista de configuración", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "Una tarjeta con lo que falta configurar, en cualquier orden. Da las gracias una vez cuando todo está hecho."], ["Coach marks y recorridos", "`CoachMarkTour`", "`CoachMarkTour`", "Señalar un control y decir qué hace."], ["Una cosa a la vez", "`GuidancePacer`", "`GuidancePacer`", "Como mucho un recorrido, consejo o aviso por visita, y ninguno mientras pasa otra cosa."], ["Aprender haciendo", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "Pasos numerados junto a los controles reales la primera vez que se usa una función."], ["Primer logro", "`MilestoneView`", "`Milestone`", "Celebrar el primer resultado real y ofrecer el siguiente paso mientras está fresco."], ["Aviso oportuno", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "Sacar un tema, como la copia de seguridad, cuando empieza a importar."], ["Estado vacío que enseña", "`TeachingEmptyState`", "`TeachingEmptyState`", "Una lista vacía que dice qué irá ahí y ofrece el primer paso."], ["Pregunta con respuestas grandes", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "Lo único que el onboarding debe preguntar: etapa, rol, copia de seguridad, nuevo o unirse."], ["Pantalla de onboarding", "`OnboardingPage`", "`OnboardingPage`", "Un paso a pantalla completa con título, tu contenido y botones fijos abajo."], ["Salto honesto", "`SkipConfirmationView`", "`SkipConfirmation`", "Lo que queda pendiente al saltar, un camino corto de vuelta y el salto mismo."]] } },
         { h3: "Lista de configuración" },
         { p: "Tu app dice qué tareas están hechas; la lista calcula el resto. La tarjeta muestra el progreso y la siguiente tarea que no espera a otra, y abre la lista completa en una hoja. Su botón de cierre la oculta hasta `show()`, por ejemplo desde una fila de Ajustes." },
@@ -370,7 +370,7 @@ const t: Content = {
       title: 'Proyecto y comunidad',
       description: 'Código, incidencias, versiones y cómo colaborar.',
       blocks: [
-        { p: 'CoachMarkKit es código abierto con licencia MIT. El código, las dos apps de ejemplo y esta documentación están en un mismo repositorio.' },
+        { p: 'OnboardKit es código abierto con licencia MIT. El código, las dos apps de ejemplo y esta documentación están en un mismo repositorio.' },
         { links: [
           { label: 'Abrir el repositorio', href: repo },
           { label: 'Informar de un problema', href: `${repo}/issues/new` },
@@ -379,7 +379,7 @@ const t: Content = {
           { label: 'Guía para colaborar', href: `${repo}/blob/main/CONTRIBUTING.md` },
         ] },
         { h3: 'Informar de un error' },
-        { p: 'Indica la plataforma e incluye un ejemplo mínimo, los pasos para reproducirlo, qué pasó y qué esperabas, una captura si ayuda, y las versiones de tu sistema, dispositivo, Xcode o Android Studio y CoachMarkKit.' },
+        { p: 'Indica la plataforma e incluye un ejemplo mínimo, los pasos para reproducirlo, qué pasó y qué esperabas, una captura si ayuda, y las versiones de tu sistema, dispositivo, Xcode o Android Studio y OnboardKit.' },
         { h3: 'Colaborar' },
         { list: [
           'Mantén los cambios acotados y que iOS y Android avancen juntos: un cambio en un recorrido o un estilo debe llegar a ambos.',

@@ -4,7 +4,7 @@ const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
-    title: 'CoachMarkKit — SwiftUI 与 Jetpack Compose 的新手引导',
+    title: 'OnboardKit — SwiftUI 与 Jetpack Compose 的新手引导',
     description: '指向一个控件，说明它的用途，然后退到一旁。适用于 SwiftUI 和 Jetpack Compose 的新手引导与功能导览。',
   },
   hero: {
@@ -19,10 +19,10 @@ const t: Content = {
   overview: {
     label: '项目介绍',
     eyebrow: '项目概览',
-    title: '关于 CoachMarkKit',
-    description: 'CoachMarkKit 是什么，能做什么。',
+    title: '关于 OnboardKit',
+    description: 'OnboardKit 是什么，能做什么。',
     blocks: [
-      { p: 'CoachMarkKit 是一个开源的新手引导与功能导览库，支持 SwiftUI 和 Jetpack Compose。给控件标上 id、写好步骤，导览就会等控件出现在屏幕上后指向它，并记住用户已经看过。' },
+      { p: 'OnboardKit 是一个开源的新手引导与功能导览库，支持 SwiftUI 和 Jetpack Compose。给控件标上 id、写好步骤，导览就会等控件出现在屏幕上后指向它，并记住用户已经看过。' },
       { p: '导览逻辑与绘制相互独立。每一步都由一个**样式**绘制：内置四种覆盖式样式，另有一种嵌在布局中的内联提示。都不合适时，可以自己写一个。' },
       { p: "除了教练标记，它还提供引导的其余部分：设置清单、首次使用指引、适时提醒、首次成就页面、选项列表、坦诚的跳过以及会教人的空状态。详见**引导模式**。" },
       {
@@ -33,8 +33,8 @@ const t: Content = {
           { pill: '双平台', title: 'iOS 与 Android', text: 'SwiftUI 与 Compose 中的名称、默认值和行为保持一致。' },
         ],
       },
-      { p: '仓库为每个平台提供一个示例应用，设置页面涵盖所有样式和时间选项。CoachMarkKit 支持 iOS 17 及以上和 Android 7（API 24）及以上，除 SwiftUI 或 Compose 外没有其他依赖。' },
-      { callout: `**在 GitHub 上开源。**在 [CoachMarkKit 仓库](${repo})中查看源码、版本发布和示例应用。`, icon: '↗' },
+      { p: '仓库为每个平台提供一个示例应用，设置页面涵盖所有样式和时间选项。OnboardKit 支持 iOS 17 及以上和 Android 7（API 24）及以上，除 SwiftUI 或 Compose 外没有其他依赖。' },
+      { callout: `**在 GitHub 上开源。**在 [OnboardKit 仓库](${repo})中查看源码、版本发布和示例应用。`, icon: '↗' },
     ],
   },
   sections: {
@@ -42,7 +42,7 @@ const t: Content = {
       label: '快速开始',
       eyebrow: '上手',
       title: '快速开始',
-      description: '安装 CoachMarkKit，显示第一个导览。',
+      description: '安装 OnboardKit，显示第一个导览。',
       blocks: [
         { h3: '安装' },
         { p: 'iOS 上用 Swift Package Manager 添加：在 Xcode 中选择 **File › Add Package Dependencies**，输入 `https://github.com/DavidRicardoWilde/onboardkit`。Android 上在仓库列表中加入 JitPack，再添加依赖。' },
@@ -61,9 +61,9 @@ const t: Content = {
       label: "AI 智能体",
       eyebrow: "氛围编程",
       title: "配合 AI 智能体使用",
-      description: "让编程智能体帮你把 CoachMarkKit 加进应用。",
+      description: "让编程智能体帮你把 OnboardKit 加进应用。",
       blocks: [
-        { p: "CoachMarkKit 自带写给 AI 编程智能体的说明，智能体会按照本指南的方式在 iOS 和 Android 上添加引导提示和导览，而不必去猜 API。" },
+        { p: "OnboardKit 自带写给 AI 编程智能体的说明，智能体会按照本指南的方式在 iOS 和 Android 上添加引导提示和导览，而不必去猜 API。" },
         { h3: "安装技能（Skill）" },
         { p: "技能是一个装着说明的文件夹，智能体在任务需要时才加载它。Agent Skills 是开放格式，Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI 等众多智能体都能读取。在应用的文件夹中运行第一条命令，它会询问要为哪些智能体安装。Claude Code 也可以把它作为插件安装。" },
         { code: 'agentSkill' },
@@ -73,7 +73,7 @@ const t: Content = {
         { p: "把下面的内容粘贴给智能体，并填好尖括号中的部分。用中文写也可以。" },
         { code: 'agentPrompt' },
         { h3: "写进项目的说明文件" },
-        { p: "为了让之后的每次会话都了解 CoachMarkKit，在应用的 `AGENTS.md`（大多数智能体会读取的说明文件）中加几行。Claude Code 读取 `CLAUDE.md`，可以在其中写一行 `@AGENTS.md` 来共用同一个文件。" },
+        { p: "为了让之后的每次会话都了解 OnboardKit，在应用的 `AGENTS.md`（大多数智能体会读取的说明文件）中加几行。Claude Code 读取 `CLAUDE.md`，可以在其中写一行 `@AGENTS.md` 来共用同一个文件。" },
         { code: 'agentsMd' },
         { callout: "**在应用中检查结果。** 导览只显示一次，每次尝试之间用 `tour.reset()` 重置或重新安装应用。如果某一步始终不出现，说明它的 id 与 `coachMarkTarget` 不一致，或者控件不在屏幕上。" },
       ],
@@ -248,7 +248,7 @@ const t: Content = {
       title: "引导模式",
       description: "设置清单、首次使用指引、适时提醒、首次成就、选项列表、坦诚的跳过与会教人的空状态。",
       blocks: [
-        { p: "教练标记负责指向控件。但跳过引导的人需要的不止这些：还剩哪些设置要做的清单、恰当时机的提醒、第一次使用功能时的手把手指引，以及一个坦诚的出口。CoachMarkKit 为每一种都准备了组件，使用与教练标记相同的主题，并且在两个平台上名称一致。" },
+        { p: "教练标记负责指向控件。但跳过引导的人需要的不止这些：还剩哪些设置要做的清单、恰当时机的提醒、第一次使用功能时的手把手指引，以及一个坦诚的出口。OnboardKit 为每一种都准备了组件，使用与教练标记相同的主题，并且在两个平台上名称一致。" },
         { table: { head: ["模式", "SwiftUI", "Compose", "用途"], rows: [["设置清单", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "一张卡片列出还没完成的设置，顺序不限。全部完成后感谢用户一次。"], ["教练标记与导览", "`CoachMarkTour`", "`CoachMarkTour`", "指向某个控件并说明它的作用。"], ["一次只做一件事", "`GuidancePacer`", "`GuidancePacer`", "每次访问最多一个导览、提示或提醒；有其他事情进行时一个也不显示。"], ["边做边学", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "第一次使用功能时，在真实控件旁显示带编号的步骤。"], ["首次成就", "`MilestoneView`", "`Milestone`", "庆祝第一次真实的成果，并趁热给出下一步。"], ["适时提醒", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "在某件事开始变得重要时提出来，例如备份。"], ["会教人的空状态", "`TeachingEmptyState`", "`TeachingEmptyState`", "空列表说明这里会出现什么，并提供第一步。"], ["大选项问题", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "引导必须问的那一个问题：阶段、角色、备份方式、新用户还是加入。"], ["引导页面", "`OnboardingPage`", "`OnboardingPage`", "全屏步骤：标题、你的内容，以及固定在底部的按钮。"], ["坦诚的跳过", "`SkipConfirmationView`", "`SkipConfirmation`", "说明跳过会留下哪些没做的事、一条快速回来的路，以及跳过本身。"]] } },
         { h3: "设置清单" },
         { p: "由你的应用告诉清单哪些任务已完成，其余的由清单自己推算。卡片显示进度和下一个不依赖其他任务的任务，并可在表单中打开完整列表。关闭按钮会把它隐藏，直到调用 `show()`，例如从“设置”中的一行。" },
@@ -370,7 +370,7 @@ const t: Content = {
       title: '项目与社区',
       description: '源码、问题反馈、版本发布和参与贡献。',
       blocks: [
-        { p: 'CoachMarkKit 以 MIT 许可证开源。源码、两个示例应用和本文档都在同一个仓库中。' },
+        { p: 'OnboardKit 以 MIT 许可证开源。源码、两个示例应用和本文档都在同一个仓库中。' },
         { links: [
           { label: '打开仓库', href: repo },
           { label: '报告问题', href: `${repo}/issues/new` },
@@ -379,7 +379,7 @@ const t: Content = {
           { label: '贡献指南', href: `${repo}/blob/main/CONTRIBUTING.md` },
         ] },
         { h3: '报告问题' },
-        { p: '请注明平台，并附上最小示例、复现步骤、实际与期望的结果、必要时的截图，以及系统、设备、Xcode 或 Android Studio 和 CoachMarkKit 的版本。' },
+        { p: '请注明平台，并附上最小示例、复现步骤、实际与期望的结果、必要时的截图，以及系统、设备、Xcode 或 Android Studio 和 OnboardKit 的版本。' },
         { h3: '参与贡献' },
         { list: [
           '保持改动聚焦，并让 iOS 与 Android 同步：对导览或样式的改动应同时落在两个平台。',

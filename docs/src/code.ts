@@ -19,7 +19,7 @@ export const samples = {
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "onboardkit")]
+        dependencies: [.product(name: "OnboardKit", package: "onboardkit")]
     )
 ]`,
     kotlinFile: 'settings.gradle.kts · app/build.gradle.kts',
@@ -40,7 +40,7 @@ dependencies {
   quickStart: {
     swiftFile: 'ListsView.swift',
     swift: `import SwiftUI
-import CoachMarkKit
+import OnboardKit
 
 struct ListsView: View {
     @State private var tour = CoachMarkTour(id: "lists", steps: [
@@ -95,7 +95,7 @@ fun ListsScreen() {
     plain: {
       label: 'TERMINAL',
       code: `# iOS: open in Xcode and run on an iPhone simulator
-open Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj
+open Examples/OnboardKitDemo/OnboardKitDemo.xcodeproj
 
 # Android: install on a running emulator
 cd android
@@ -109,14 +109,14 @@ cd android
 npx skills add DavidRicardoWilde/onboardkit
 
 # Claude Code, as a plugin (type it in Claude Code)
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/onboardkit`,
+/plugin install onboardkit --marketplace DavidRicardoWilde/onboardkit`,
     },
   },
   agentPrompt: {
     plain: {
       label: 'Prompt',
       kind: 'PROMPT',
-      code: `Add CoachMarkKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+      code: `Add OnboardKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
 Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
@@ -132,7 +132,7 @@ and build the project when you are done.`,
       label: 'AGENTS.md',
       kind: 'MARKDOWN',
       code: `## Coach marks
-This app uses CoachMarkKit for coach marks, feature tours and inline tips.
+This app uses OnboardKit for coach marks, feature tours and inline tips.
 Before adding or changing one, read https://davidricardowilde.github.io/onboardkit/llms-full.txt
 Keep tour ids stable; raise a tour's version to show a changed tour again.`,
     },

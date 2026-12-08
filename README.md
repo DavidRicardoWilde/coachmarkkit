@@ -1,8 +1,8 @@
-# CoachMarkKit
+# OnboardKit
 
 Coach marks, feature tours and the rest of onboarding for SwiftUI and Jetpack Compose.
 
-CoachMarkKit points at a control, says what it does, and gets out of the way. The tour
+OnboardKit points at a control, says what it does, and gets out of the way. The tour
 logic (which step is showing, when Next unlocks, when to give up, whether the user has
 seen it) is separate from how a step is drawn. Every step is drawn by a `CoachMarkStyle`:
 pick one of the four built in, or write your own.
@@ -82,13 +82,13 @@ dependencies: [
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "onboardkit")]
+        dependencies: [.product(name: "OnboardKit", package: "onboardkit")]
     )
 ]
 ```
 
 In Xcode, use **File › Add Package Dependencies…**, enter
-`https://github.com/DavidRicardoWilde/onboardkit`, and add the `CoachMarkKit` library
+`https://github.com/DavidRicardoWilde/onboardkit`, and add the `OnboardKit` library
 to your app target.
 
 Releases follow [semantic versioning](https://semver.org). Before 1.0 a minor release may
@@ -131,7 +131,7 @@ Mark each control with an id, describe the steps, and attach the tour to the scr
 
 ```swift
 import SwiftUI
-import CoachMarkKit
+import OnboardKit
 
 struct ListsView: View {
     @State private var tour = CoachMarkTour(id: "lists", steps: [
@@ -192,7 +192,7 @@ card beside it. Next moves on, Skip tour ends it, and the tour is remembered as 
 
 ## Use with AI coding agents
 
-CoachMarkKit ships an [Agent Skill](skills/coachmarkkit/SKILL.md): instructions that teach
+OnboardKit ships an [Agent Skill](skills/onboardkit/SKILL.md): instructions that teach
 a coding agent the API and the mistakes to avoid, on both platforms. Agent Skills are an
 open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and others.
 Install it from your app's folder:
@@ -204,7 +204,7 @@ npx skills add DavidRicardoWilde/onboardkit
 In Claude Code you can install it as a plugin instead:
 
 ```
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/onboardkit
+/plugin install onboardkit --marketplace DavidRicardoWilde/onboardkit
 ```
 
 Agents that read the web need no install. The docs site publishes
@@ -213,7 +213,7 @@ Agents that read the web need no install. The docs site publishes
 skill, its API reference and this README in one file. Paste this into your agent to start:
 
 ```text
-Add CoachMarkKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+Add OnboardKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
 Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
@@ -229,7 +229,7 @@ docs has the same guide in every language, and lines to add to your app's `AGENT
 
 ## Running the examples
 
-**iOS.** Open `Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj` in Xcode 16 or later,
+**iOS.** Open `Examples/OnboardKitDemo/OnboardKitDemo.xcodeproj` in Xcode 16 or later,
 choose an iPhone simulator, and run. The demo uses this checkout as a local package, so
 library changes appear on the next build. Its settings screen switches between the styles
 and every timing option, and shows the events as they arrive.
@@ -423,7 +423,7 @@ Android's developer options.
 
 Coach marks point at things. Most people who skip onboarding need more than that: a
 list of what's left to set up, a nudge at the right moment, a guiding hand the first
-time they use a feature, and an honest exit. CoachMarkKit has a component for each of
+time they use a feature, and an honest exit. OnboardKit has a component for each of
 these, drawn with the same theme as the coach marks.
 
 | Pattern | SwiftUI | Compose | Use it for |
@@ -729,7 +729,7 @@ CoachMarkTour.isEnabled = false
 ## Architecture
 
 ```
-Sources/CoachMarkKit/              SwiftUI package
+Sources/OnboardKit/              SwiftUI package
   CoachMarkTour.swift              The tour: phases, dwell, auto-dismiss, seen state, events
   CoachMarkTarget.swift            .coachMarkTarget(_:) and the frame registry
   CoachMarkPresenter.swift         .coachMarkTour(_:): an overlay window driven by a display link
@@ -737,10 +737,10 @@ Sources/CoachMarkKit/              SwiftUI package
   CoachMarkStyle.swift             The style protocol and its configuration
   Styles/                          The four built-in styles and shared pieces
   CoachMarkInlineTip.swift         The inline tip and beacon
-Tests/CoachMarkKitTests/           Layout and tour tests
-Examples/CoachMarkKitDemo/         The iOS demo app
+Tests/OnboardKitTests/           Layout and tour tests
+Examples/OnboardKitDemo/         The iOS demo app
 
-android/coachmarkkit/              Compose library (package dev.coachmarkkit), same structure
+android/coachmarkkit/              Compose library (package dev.onboardkit), same structure
 android/demo/                      The Android demo app
 ```
 

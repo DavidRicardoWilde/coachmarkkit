@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.coachmarkkit.demo"
+    namespace = "dev.onboardkit.demo"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.coachmarkkit.demo"
+        applicationId = "dev.onboardkit.demo"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
