@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		23CEAB84C1788E9685A0B063 /* CoachMarkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9E5CCB6FF35DC3B562381D47 /* CoachMarkKit */; };
 		471747B0500ADB1B3033B298 /* SampleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7F82B50AFFCD5C212B287A /* SampleListView.swift */; };
+		5B1E0D2A9C4F4E7A8D3C2B10 /* OnboardingPatternsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B1E0D2A9C4F4E7A8D3C2B11 /* OnboardingPatternsView.swift */; };
 		88CD9F68E26A80D3FC6CEB94 /* CoachMarkKitDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6410363F0692CD5EB8649ECB /* CoachMarkKitDemoApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -17,6 +18,7 @@
 		2434153310BBD64B64FADA54 /* CoachMarkKitDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CoachMarkKitDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6410363F0692CD5EB8649ECB /* CoachMarkKitDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachMarkKitDemoApp.swift; sourceTree = "<group>"; };
 		AA7F82B50AFFCD5C212B287A /* SampleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleListView.swift; sourceTree = "<group>"; };
+		5B1E0D2A9C4F4E7A8D3C2B11 /* OnboardingPatternsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPatternsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +54,7 @@
 			children = (
 				6410363F0692CD5EB8649ECB /* CoachMarkKitDemoApp.swift */,
 				AA7F82B50AFFCD5C212B287A /* SampleListView.swift */,
+				5B1E0D2A9C4F4E7A8D3C2B11 /* OnboardingPatternsView.swift */,
 			);
 			path = CoachMarkKitDemo;
 			sourceTree = "<group>";
@@ -130,6 +133,7 @@
 			files = (
 				88CD9F68E26A80D3FC6CEB94 /* CoachMarkKitDemoApp.swift in Sources */,
 				471747B0500ADB1B3033B298 /* SampleListView.swift in Sources */,
+				5B1E0D2A9C4F4E7A8D3C2B10 /* OnboardingPatternsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

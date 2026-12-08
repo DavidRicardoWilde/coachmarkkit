@@ -87,6 +87,7 @@ private fun DemoApp(initialStyle: DemoStyle? = null) {
     var indicator by remember { mutableStateOf(CoachMarkProgressIndicator.Bar) }
     var dwell by remember { mutableIntStateOf(0) }
     var showsList by remember { mutableStateOf(initialStyle != null) }
+    var showsOnboarding by remember { mutableStateOf(false) }
     val events = remember { mutableStateListOf<String>() }
     val context = LocalContext.current
 
@@ -100,6 +101,11 @@ private fun DemoApp(initialStyle: DemoStyle? = null) {
     if (showsList) {
         BackHandler { showsList = false }
         SampleList(style = style, timing = timing, onEvent = { events.add(0, it.describe()) }, onClose = { showsList = false })
+        return
+    }
+
+    if (showsOnboarding) {
+        OnboardingDemo(onClose = { showsOnboarding = false })
         return
     }
 
@@ -152,6 +158,17 @@ private fun DemoApp(initialStyle: DemoStyle? = null) {
             }
             Text(
                 "Auto-dismiss pauses while you touch the coach mark and is off while TalkBack runs.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            Section(null) {
+                TextButton(onClick = { showsOnboarding = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Onboarding patterns", modifier = Modifier.fillMaxWidth())
+                }
+            }
+            Text(
+                "Setup checklist, nudge, first-use guide, empty state, choices, skip check and first win.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp),

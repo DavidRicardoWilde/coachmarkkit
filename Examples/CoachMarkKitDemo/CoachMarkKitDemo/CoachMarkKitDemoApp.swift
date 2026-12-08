@@ -62,6 +62,12 @@ struct DemoView: View {
                     Text("Auto-dismiss pauses while you touch the coach mark and is off while VoiceOver runs.")
                 }
                 Section {
+                    NavigationLink("Onboarding patterns") { OnboardingPatternsView() }
+                        .accessibilityIdentifier("demo.onboarding")
+                } footer: {
+                    Text("Setup checklist, nudge, first-use guide, empty state, choices, skip check and first win.")
+                }
+                Section {
                     Button("Open the sample list") { isShowingList = true }
                         .accessibilityIdentifier("demo.open")
                     Button("Forget seen tours", role: .destructive) {
