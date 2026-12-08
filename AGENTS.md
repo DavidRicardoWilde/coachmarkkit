@@ -8,6 +8,7 @@ CoachMarkKit ships two libraries from one repository:
 - **Jetpack Compose**, a Gradle build in `android/`. The library module is `android/coachmarkkit` (package `dev.coachmarkkit`, `explicitApi()`), the demo app is `android/demo`. Strings are in `android/coachmarkkit/src/main/res/values*/strings.xml`. API 24+, Kotlin 2.0.
 
 - **Docs website**, an Astro site in `docs/`, deployed to GitHub Pages by `.github/workflows/docs.yml`. Page text for every language is data in `docs/src/i18n/content/<locale>.ts`; code samples are shared in `docs/src/code.ts`. Screenshots in `docs/public/images/shots/` come from the demo apps, which open straight into a style with `-demoStyle cutout` (iOS launch argument) or `--es demoStyle Cutout` (Android intent extra).
+- **Agent skill**, in `skills/coachmarkkit/`: `SKILL.md` and `references/api.md` teach coding agents in *other* projects to use the library. `.claude-plugin/marketplace.json` publishes the same folder as a Claude Code plugin. The docs site builds `llms.txt` and `llms-full.txt` from the skill and the README (`docs/src/llms.ts`).
 
 The two libraries mirror each other file for file: `CoachMarkTour`, `CoachMarkStep`, `CoachMarkTiming`, `CoachMarkStore`, `CoachMarkTarget`, `CoachMarkLayout`, `CoachMarkStyle`, `CoachMarkTheme`, `CoachMarkInlineTip`, and the four styles. Keep names, defaults and behavior the same on both.
 
@@ -16,6 +17,10 @@ The two libraries mirror each other file for file: `CoachMarkTour`, `CoachMarkSt
 - `xcodebuild test -scheme CoachMarkKit -destination 'platform=iOS Simulator,name=iPhone 17'` runs the Swift tests. `swift build` alone targets macOS, which the package does not support.
 - `swiftlint` checks `Sources/` and `Tests/` with `.swiftlint.yml`.
 - `cd android && ./gradlew :coachmarkkit:testDebugUnitTest` runs the Kotlin tests; `./gradlew :demo:installDebug` installs the demo on a running emulator.
+
+## Keeping the agent docs accurate
+
+When a public API, default, version or install step changes, update the README, `skills/coachmarkkit/SKILL.md`, `skills/coachmarkkit/references/api.md`, and the `version` in `.claude-plugin/marketplace.json` in the same pull request. Every snippet in the skill must compile against the current sources. Keep `SKILL.md` under 500 lines and its `name` equal to its folder name. `claude plugin validate .` checks the plugin manifest.
 
 ## Coding Style
 
