@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coachMark_next">次へ</string>
+    <string name="coachMark_done">完了</string>
+    <string name="coachMark_gotIt">OK</string>
+    <string name="coachMark_back">戻る</string>
+    <string name="coachMark_skip">スキップ</string>
+    <string name="coachMark_skipTour">ツアーをスキップ</string>
+    <string name="coachMark_close">閉じる</string>
+    <string name="coachMark_new">新機能</string>
+    <string name="coachMark_notNow">後で</string>
+    <string name="coachMark_step">%1$d / %2$d</string>
+    <string name="coachMark_nextIn">あと %1$d 秒</string>
+</resources>

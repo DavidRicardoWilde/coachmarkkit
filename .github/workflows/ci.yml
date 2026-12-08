@@ -1,0 +1,50 @@
+name: CI
+
+# Runs on Linux only: this repository does not use GitHub's macOS runners. Run the Swift
+# tests on an iOS simulator and build Examples/CoachMarkKitDemo locally in Xcode before
+# opening a pull request (see AGENTS.md).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: SwiftLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: ghcr.io/realm/swiftlint:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint
+        run: swiftlint lint --quiet --strict --config .swiftlint.yml
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build
+        run: ./gradlew :coachmarkkit:testDebugUnitTest :demo:assembleDebug --no-daemon

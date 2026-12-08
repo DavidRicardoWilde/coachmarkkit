@@ -1,0 +1,11 @@
+"coachMark.next" = "Siguiente";
+"coachMark.done" = "Listo";
+"coachMark.gotIt" = "Entendido";
+"coachMark.back" = "Atrás";
+"coachMark.skip" = "Omitir";
+"coachMark.skipTour" = "Omitir recorrido";
+"coachMark.close" = "Cerrar";
+"coachMark.new" = "Nuevo";
+"coachMark.notNow" = "Ahora no";
+"coachMark.step %lld %lld" = "%1$lld de %2$lld";
+"coachMark.nextIn %lld" = "Siguiente en %lld";

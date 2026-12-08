@@ -1,0 +1,501 @@
+# CoachMarkKit
+
+Coach marks and feature tours for SwiftUI and Jetpack Compose.
+
+CoachMarkKit points at a control, says what it does, and gets out of the way. The tour
+logic (which step is showing, when Next unlocks, when to give up, whether the user has
+seen it) is separate from how a step is drawn. Every step is drawn by a `CoachMarkStyle`:
+pick one of the four built in, or write your own.
+
+- **Four overlay styles, one API.** A spotlight with a card beside the control, a popover
+  bubble that blocks nothing, a ring with a sheet at the screen's edge, or a soft-edged
+  cutout with large type on the dark. Switch with one line.
+- **An inline tip too.** `CoachMarkInlineTip` takes its place in your layout instead of
+  covering the screen, and `coachMarkBeacon` pulses on the control it talks about.
+- **Timing you choose.** Auto-dismiss after a number of seconds, with a draining bar or a
+  ring. A minimum time before Next, shown as a countdown on the button. A delay before
+  showing, so the screen can settle.
+- **Shows once.** A tour remembers it was seen, by id and version. Bump the version when
+  the feature changes and it shows again.
+- **Waits for its controls.** A step whose control is not on screen is skipped. If none
+  appear, the tour ends quietly and is not marked as seen.
+- **Steps that do things.** Give a step its own button, such as "Turn on backup", and the
+  tour does the setup rather than only pointing at it.
+- **Events for analytics.** Each step shown, and how and when the tour ended.
+- **Accessible.** VoiceOver and TalkBack read the step and position. Reduce Motion is
+  honoured, and the text scales with the user's font size.
+- **Localized** into English, Simplified and Traditional Chinese, Japanese, Korean and
+  Spanish.
+
+**iOS:** iOS 17+, Swift 5.10+, no dependencies beyond SwiftUI.
+**Android:** API 24+, Kotlin 2.0, Jetpack Compose (BOM 2024.12 or later).
+
+## Contents
+
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Running the examples](#running-the-examples)
+- [Steps](#steps)
+- [Styles](#styles)
+- [Timing](#timing)
+- [Showing once](#showing-once)
+- [Events](#events)
+- [Inline tips](#inline-tips)
+- [Theming](#theming)
+- [Writing your own style](#writing-your-own-style)
+- [Accessibility](#accessibility)
+- [Localization](#localization)
+- [Testing your code](#testing-your-code)
+- [Architecture](#architecture)
+- [License](#license)
+
+## Installation
+
+### Swift Package Manager
+
+```swift
+// Package.swift
+dependencies: [
+    .package(url: "https://github.com/DavidRicardoWilde/coachmarkkit.git", .upToNextMinor(from: "0.1.0"))
+],
+targets: [
+    .target(
+        name: "MyApp",
+        dependencies: [.product(name: "CoachMarkKit", package: "coachmarkkit")]
+    )
+]
+```
+
+In Xcode, use **File › Add Package Dependencies…**, enter
+`https://github.com/DavidRicardoWilde/coachmarkkit`, and add the `CoachMarkKit` library
+to your app target.
+
+Releases follow [semantic versioning](https://semver.org). Before 1.0 a minor release may
+change the API, so `.upToNextMinor(from:)` is the safe requirement.
+
+### Gradle
+
+The Android library is built from this repository by [JitPack](https://jitpack.io).
+Add the repository, then the dependency:
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// app/build.gradle.kts
+dependencies {
+    implementation("com.github.DavidRicardoWilde:coachmarkkit:0.1.0")
+}
+```
+
+To work on the library and an app side by side, include the module directly instead:
+
+```kotlin
+// settings.gradle.kts
+include(":coachmarkkit")
+project(":coachmarkkit").projectDir = file("../coachmarkkit/android/coachmarkkit")
+```
+
+## Quick start
+
+Mark each control with an id, describe the steps, and attach the tour to the screen.
+
+### SwiftUI
+
+```swift
+import SwiftUI
+import CoachMarkKit
+
+struct ListsView: View {
+    @State private var tour = CoachMarkTour(id: "lists", steps: [
+        CoachMarkStep(target: "switcher",
+                      title: "Switch lists here",
+                      message: "Each list is one part of your plan."),
+        CoachMarkStep(target: "add",
+                      title: "Add a list",
+                      message: "Start a list for anything you track each week.",
+                      shape: .capsule)
+    ])
+
+    var body: some View {
+        NavigationStack {
+            ListContent()
+                .toolbar {
+                    Button("Lists", systemImage: "square.stack") { }
+                        .coachMarkTarget("switcher")
+                    Button("Add", systemImage: "plus") { }
+                        .coachMarkTarget("add")
+                }
+        }
+        .coachMarkTour(tour)
+        .onAppear { tour.startIfNeeded() }
+    }
+}
+```
+
+### Jetpack Compose
+
+```kotlin
+@Composable
+fun ListsScreen() {
+    val tour = rememberCoachMarkTour(
+        id = "lists",
+        steps = listOf(
+            CoachMarkStep(target = "switcher", title = "Switch lists here",
+                          message = "Each list is one part of your plan."),
+            CoachMarkStep(target = "add", title = "Add a list",
+                          message = "Start a list for anything you track each week.",
+                          shape = CoachMarkSpotShape.Capsule),
+        ),
+    )
+    LaunchedEffect(Unit) { tour.startIfNeeded() }
+
+    Box(Modifier.fillMaxSize()) {
+        ListContent(
+            switcherModifier = Modifier.coachMarkTarget("switcher"),
+            addModifier = Modifier.coachMarkTarget("add"),
+        )
+        CoachMarkHost(tour)
+    }
+}
+```
+
+The first step waits until its control is on screen, dims everything else, and shows a
+card beside it. Next moves on, Skip tour ends it, and the tour is remembered as seen.
+
+## Running the examples
+
+**iOS.** Open `Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj` in Xcode 16 or later,
+choose an iPhone simulator, and run. The demo uses this checkout as a local package, so
+library changes appear on the next build. Its settings screen switches between the styles
+and every timing option, and shows the events as they arrive.
+
+**Android.** Open the `android/` folder in Android Studio and run the `demo`
+configuration, or from the command line:
+
+```sh
+cd android
+./gradlew :demo:installDebug
+```
+
+The Android demo has the same settings screen and sample page as the iOS one.
+
+## Steps
+
+| Property | Default | Meaning |
+| --- | --- | --- |
+| `target` | — | The id given to `coachMarkTarget` on the control. |
+| `title` | — | The headline. |
+| `message` | — | One or two sentences on what the control does. |
+| `eyebrow` | `nil` | A short label over the title, such as "New". |
+| `shape` | circle | The spotlight's shape: circle, capsule, or rounded rectangle with a corner radius. |
+| `accent` | the theme's | Colours the eyebrow, step dots and progress for this step. |
+| `action` | `nil` | A button of the step's own. Tapping it ends the tour, then runs the action. |
+| `minimumDwell` | the tour's | This step's minimum time before Next. |
+
+```swift
+CoachMarkStep(target: "backup",
+              eyebrow: "Keep it safe",
+              title: "Back up your plans",
+              message: "Copies go to iCloud every night.",
+              shape: .roundedRect(cornerRadius: 14),
+              action: CoachMarkAction("Turn on backup") { settings.backup = true })
+```
+
+A tour with one step is a single coach mark: it shows **Got it** instead of Next and
+leaves out the step dots and Skip.
+
+Steps whose control is not on screen when the tour reaches them are passed over, and Back
+returns only to steps that were shown. If no step's control appears within the
+`patience` time, the tour ends with `.unavailable` and is not marked as seen.
+
+## Styles
+
+```swift
+.coachMarkTour(tour)
+.coachMarkStyle(.spotlightCard)   // the default
+.coachMarkStyle(.popover)
+.coachMarkStyle(.sheet)
+.coachMarkStyle(.cutout)          // or CutoutCoachMarkStyle(feather: 16)
+```
+
+```kotlin
+CoachMarkHost(tour, style = CoachMarkStyle.SpotlightCard)   // the default
+CoachMarkHost(tour, style = CoachMarkStyle.Popover)
+CoachMarkHost(tour, style = CoachMarkStyle.Sheet)
+CoachMarkHost(tour, style = CoachMarkStyle.Cutout(feather = 16.dp))
+```
+
+| Style | Looks like | Blocks the app | Best for |
+| --- | --- | --- | --- |
+| Spotlight card | A dim with a ring around the control and a card beside it, with an arrow. | Yes | A first-run tour of a screen. |
+| Popover | A small bubble pointing at the control, with no dim. | No | A light hint the user can ignore and keep working. |
+| Sheet | A ring on the control and the explanation in a sheet at the bottom, or the top when the control is low. | Yes | Longer text, or controls near the screen's edge. |
+| Cutout | A deep dim with a soft-edged hole and large white type set on the dark. | Yes | A region, card or row rather than one button. |
+| Inline tip | A card in your layout and a pulsing beacon on the control. | No | Something new on a screen the user already knows. |
+
+In the blocking styles, a tap on the dim skips a tour or closes a single coach mark. The
+back gesture on Android and the escape gesture on iOS skip too. With a popover, the rest of the app keeps working while the bubble shows.
+
+## Timing
+
+```swift
+let tour = CoachMarkTour(id: "lists", steps: steps, timing: CoachMarkTiming(
+    autoDismiss: .seconds(8),          // ends the tour after 8 s with no interaction
+    autoDismissIndicator: .ring,       // .bar (default), .ring or .hidden
+    minimumDwell: .seconds(2),         // Next counts down "Next in 2" first
+    showDelay: .milliseconds(400),     // waits after the control appears
+    patience: .seconds(3)              // gives up if no control appears
+))
+```
+
+```kotlin
+CoachMarkTiming(
+    autoDismiss = 8.seconds,
+    autoDismissIndicator = CoachMarkProgressIndicator.Ring,
+    minimumDwell = 2.seconds,
+    showDelay = 400.milliseconds,
+    patience = 3.seconds,
+)
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `autoDismiss` | `nil` | Ends the tour with `.timedOut` after this long on one step. Each new step starts the clock again, and it pauses while a finger is on the screen. |
+| `autoDismissIndicator` | bar | How the time left is drawn: a bar that drains along the foot, a ring around the close button where the style has one, or nothing. |
+| `minimumDwell` | zero | Next stays disabled for this long on each step, filling as it counts down. Skip always works. A step's own `minimumDwell` overrides it. |
+| `showDelay` | zero | A pause after the control is found, so a screen that is still animating can settle. |
+| `patience` | 3 s | How long to wait for any step's control before ending with `.unavailable`. |
+
+The clocks pause while the app is in the background, and with VoiceOver or TalkBack
+running auto-dismiss is turned off so a step never leaves mid-sentence.
+
+## Showing once
+
+`startIfNeeded()` starts the tour unless it has been seen, and returns whether it started.
+`start()` starts it regardless, which suits a "Show me around" button. A tour is
+recorded as seen when it is finished, skipped, timed out, or ended by its action; not when
+it is cancelled or its controls never appeared.
+
+```swift
+tour.startIfNeeded()        // first visit only
+tour.start()                // always, from the first step
+tour.start(at: 2)           // from the third step
+tour.reset()                // forget it was seen
+```
+
+The seen state is keyed by `id` and `version`. Raise `version` when the feature changes
+and everyone sees the tour again.
+
+On iOS the state lives in `UserDefaults.standard` with the prefix `coachMarkKit.seen.`.
+On Android it lives in a `SharedPreferences` file named `coachMarkKit`. To keep it
+somewhere else, such as your account settings, pass a `store` that conforms to
+`CoachMarkStore`. `InMemoryCoachMarkStore` keeps nothing between launches.
+
+## Events
+
+```swift
+tour.onEvent = { event in
+    switch event {
+    case let .stepShown(tour, index, target):
+        analytics.log("coach_mark_step", ["tour": tour, "index": index, "target": target])
+    case let .ended(tour, reason, index, duration):
+        analytics.log("coach_mark_end", ["tour": tour, "reason": "\(reason)", "index": index, "seconds": duration])
+    }
+}
+```
+
+```kotlin
+tour.onEvent = { event ->
+    when (event) {
+        is CoachMarkEvent.StepShown -> analytics.log("coach_mark_step", event.index)
+        is CoachMarkEvent.Ended -> analytics.log("coach_mark_end", event.reason, event.duration)
+    }
+}
+```
+
+| End reason | When |
+| --- | --- |
+| `finished` | Done on the last step, or Got it on a single coach mark. |
+| `skipped` | Skip tour, a tap on the dim, or the back gesture. |
+| `action` | The step's own action button. |
+| `timedOut` | Auto-dismiss ran out. |
+| `unavailable` | No step's control appeared in time, the tour was cancelled, or its screen closed. Not recorded as seen. |
+
+## Inline tips
+
+An inline tip sits in your layout. Nothing is blocked and the page still scrolls. It
+remembers being dismissed, so it shows once.
+
+```swift
+VStack {
+    CoachMarkInlineTip(id: "lists.new",
+                       title: "Your other lists live up here",
+                       message: "Tap the stack to switch lists.",
+                       actionTitle: "Show me") { tour.start() }
+    ListContent()
+}
+
+Button("Lists", systemImage: "square.stack") { }
+    .coachMarkBeacon(!tipDismissed)
+```
+
+```kotlin
+CoachMarkInlineTip(
+    id = "lists.new",
+    title = "Your other lists live up here",
+    message = "Tap the stack to switch lists.",
+    actionLabel = "Show me",
+    onAction = { tour.start() },
+)
+
+IconButton(onClick = {}, modifier = Modifier.coachMarkBeacon(active = true)) { … }
+```
+
+The beacon's pulse stops when Reduce Motion is on, or when animations are turned off in
+Android's developer options.
+
+## Theming
+
+```swift
+.coachMarkTheme(CoachMarkTheme(
+    dim: .black.opacity(0.6),
+    accent: .orange,
+    primaryFill: .orange,
+    primaryLabel: .white,
+    cornerRadius: 20
+))
+```
+
+```kotlin
+CompositionLocalProvider(LocalCoachMarkTheme provides CoachMarkTheme(accent = Orange, primaryFill = Orange)) {
+    CoachMarkHost(tour)
+}
+// or
+CoachMarkHost(tour, theme = CoachMarkTheme(accent = Orange))
+```
+
+| Token | Default | Used for |
+| --- | --- | --- |
+| `dim` | dark plum, 66% | The dim behind the spotlight card and sheet. |
+| `deepDim` | darker plum, 93% | The cutout style's dim and its text scrim. |
+| `ring` | white, 95% | The ring around the control. |
+| `ringWidth` | 3 | Its width. |
+| `surface` | system background | Cards and sheets. |
+| `accent` | the app's accent | Eyebrows, step dots and progress. |
+| `primaryFill`, `primaryLabel` | deep plum on white (pale lilac on dark plum in dark mode) | The primary button and the popover's bubble. |
+| `cornerRadius` | 26 | Cards and sheets. |
+
+On Android, a token left `Color.Unspecified` is taken from the Material theme.
+
+## Writing your own style
+
+A style receives everything it needs to draw one step: the step, its position in the
+tour, the control's frame, the container's size and safe area, the dwell and
+auto-dismiss progress, and the actions for its buttons.
+
+```swift
+struct BannerStyle: CoachMarkStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack {
+            Spacer()
+            HStack {
+                configuration.step.title
+                Spacer()
+                Button(action: configuration.next) { configuration.closingTitle }
+                    .disabled(!configuration.canAdvance)
+            }
+            .padding()
+            .background(.thinMaterial)
+        }
+    }
+}
+```
+
+```kotlin
+object BannerStyle : CoachMarkStyle {
+    @Composable
+    override fun Content(scope: CoachMarkStyleScope) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            Row(Modifier.background(MaterialTheme.colorScheme.surface).padding(16.dp)) {
+                Text(scope.step.title)
+                Button(onClick = scope::next, enabled = scope.canAdvance) { Text(scope.primaryLabel()) }
+            }
+        }
+    }
+}
+```
+
+A style takes every touch by default. To let the app keep working, as the popover does,
+return `false` from `blocksInteraction` and report the area the style draws in
+(`setInteractiveFrame(_:)` on iOS, `setInteractiveBounds(_:)` on Android); touches
+elsewhere then reach the app. The built-in styles
+share their geometry through `CoachMarkLayout`, which places a card beside a target and
+keeps it inside the safe area. You can use it in your own styles too.
+
+## Accessibility
+
+- The coach mark is a group the screen reader enters: eyebrow, title, message, the
+  position as "Step 2 of 3", then named buttons. The escape gesture on iOS and Back on
+  Android skip the tour.
+- With VoiceOver or TalkBack on, auto-dismiss is off, so a step never leaves while it is
+  being read.
+- Reduce Motion shortens the overlay's fade, removes the button's fill animation, and
+  stops the beacon's pulse.
+- Text uses the system text styles and grows with Dynamic Type and Android's font size.
+  A card that would not fit on its preferred side of the control goes on the other.
+- Text and buttons follow the app's layout direction, including right-to-left.
+
+## Localization
+
+The built-in labels (Next, Done, Got it, Back, Skip tour, Close, New, Not now, Step 2 of 3,
+Next in 2) are translated into English, Simplified Chinese, Traditional Chinese,
+Japanese, Korean and Spanish. Your step text is yours to localize: on iOS the
+`LocalizedStringKey` initializers look it up in your app's strings; on Android pass
+`stringResource(…)`.
+
+## Testing your code
+
+Set `CoachMarkTour.isEnabled = false` in UI tests and screenshot runs and no tour or inline
+tip will appear. Give a tour an `InMemoryCoachMarkStore` in unit tests so it starts fresh
+every time.
+
+```swift
+CoachMarkTour.isEnabled = !ProcessInfo.processInfo.arguments.contains("-uiTesting")
+```
+
+```kotlin
+CoachMarkTour.isEnabled = false
+```
+
+## Architecture
+
+```
+Sources/CoachMarkKit/              SwiftUI package
+  CoachMarkTour.swift              The tour: phases, dwell, auto-dismiss, seen state, events
+  CoachMarkTarget.swift            .coachMarkTarget(_:) and the frame registry
+  CoachMarkPresenter.swift         .coachMarkTour(_:): an overlay window driven by a display link
+  CoachMarkLayout.swift            Pure geometry: where a card or bubble goes
+  CoachMarkStyle.swift             The style protocol and its configuration
+  Styles/                          The four built-in styles and shared pieces
+  CoachMarkInlineTip.swift         The inline tip and beacon
+Tests/CoachMarkKitTests/           Layout and tour tests
+Examples/CoachMarkKitDemo/         The iOS demo app
+
+android/coachmarkkit/              Compose library (package dev.coachmarkkit), same structure
+android/demo/                      The Android demo app
+```
+
+Both platforms share one design: the tour is plain state with a clock passed in, so it is
+tested without a UI, and the overlay only reads it. On iOS the overlay is a pass-through
+window above your app; on Android it is a popup over the activity's window.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

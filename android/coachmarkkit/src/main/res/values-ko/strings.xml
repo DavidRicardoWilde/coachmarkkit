@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coachMark_next">다음</string>
+    <string name="coachMark_done">완료</string>
+    <string name="coachMark_gotIt">확인</string>
+    <string name="coachMark_back">이전</string>
+    <string name="coachMark_skip">건너뛰기</string>
+    <string name="coachMark_skipTour">투어 건너뛰기</string>
+    <string name="coachMark_close">닫기</string>
+    <string name="coachMark_new">새 기능</string>
+    <string name="coachMark_notNow">나중에</string>
+    <string name="coachMark_step">%1$d/%2$d</string>
+    <string name="coachMark_nextIn">%1$d초 후 다음</string>
+</resources>

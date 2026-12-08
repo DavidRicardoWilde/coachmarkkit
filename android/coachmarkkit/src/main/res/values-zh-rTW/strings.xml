@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coachMark_next">下一步</string>
+    <string name="coachMark_done">完成</string>
+    <string name="coachMark_gotIt">知道了</string>
+    <string name="coachMark_back">上一步</string>
+    <string name="coachMark_skip">略過</string>
+    <string name="coachMark_skipTour">略過導覽</string>
+    <string name="coachMark_close">關閉</string>
+    <string name="coachMark_new">新功能</string>
+    <string name="coachMark_notNow">稍後再說</string>
+    <string name="coachMark_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="coachMark_nextIn">%1$d 秒後繼續</string>
+</resources>

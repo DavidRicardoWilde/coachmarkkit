@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="coachMark_next">Siguiente</string>
+    <string name="coachMark_done">Listo</string>
+    <string name="coachMark_gotIt">Entendido</string>
+    <string name="coachMark_back">Atrás</string>
+    <string name="coachMark_skip">Omitir</string>
+    <string name="coachMark_skipTour">Omitir recorrido</string>
+    <string name="coachMark_close">Cerrar</string>
+    <string name="coachMark_new">Nuevo</string>
+    <string name="coachMark_notNow">Ahora no</string>
+    <string name="coachMark_step">%1$d de %2$d</string>
+    <string name="coachMark_nextIn">Siguiente en %1$d</string>
+</resources>

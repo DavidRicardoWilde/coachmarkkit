@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach mark directions</title>
+<meta name="claude:search" content="Design directions for an open-source SwiftUI and Jetpack Compose coach mark and feature tour package. Phone mock-ups in light and dark show a spotlight card, a minimal popover, a dimmed cutout, an inline tip and a bottom sheet, followed by a feature list with v1 scope, an API sketch, name options and open decisions. Similar to onboarding tooltips, product tours and TipKit popovers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a component spec sheet for one designer-developer deciding what to build
+   IDEA a design studio's presentation board: each direction pinned as a light and dark device pair, with notes beside it
+   PICTURE five pairs of phone mock-ups drawn in CSS, built from the real component's measurements, with live timing
+   COLOUR white ground, plum ink #2e2640 from the shipped button, rose accent #d9658f from the eyebrow; night plum-black
+   TYPE Inter Tight 700 for heads, Inter for text
+   LAYOUT notes left, device pair right on laptop; at 720 and below, notes above the pair, phones shrink side by side */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#1b1722,#efeaf5);--sub:light-dark(#625c6d,#a9a2b5);--rule:light-dark(#e7e3ee,#2a2531);--panel:light-dark(#f4f1f8,#1b1721);--plum:light-dark(#2e2640,#d9cdef);--rose:light-dark(#c2497a,#f08fb3);--chip:light-dark(#f7e6ee,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:22px}
+p{margin:.5em 0}
+a{color:var(--rose)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;max-width:62ch;color:var(--sub)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500}
+.nav a:hover{border-color:var(--rose)}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:24px}
+.rec{background:var(--plum);color:var(--bg);border-radius:18px;padding:16px 18px}
+.rec b{display:block;font:700 20px/1.2 "Inter Tight",Inter,sans-serif}
+.rec span{font-size:14px;opacity:.85}
+.dir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding-block:36px;border-top:1px solid var(--rule)}
+.dir .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--rose);background:var(--chip);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.dir ul{padding-left:1.1em;margin:.6em 0;color:var(--sub)}
+.dir li{margin:.2em 0}
+.dir li b{color:var(--ink);font-weight:600}
+.pair{display:flex;gap:14px}
+.tile{border-radius:26px;padding:clamp(10px,2vw,22px);display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile.l{background:#ece8f2}.tile.d{background:#1f1a27}
+.tile small{font-size:13px;font-weight:600}
+.tile.l small{color:#5a5366}.tile.d small{color:#b7aec4}
+@media(max-width:900px){.dir{grid-template-columns:minmax(0,1fr)}.pair{justify-content:center}}
+
+/* phone mock-up, 1em = 1/26 of its width */
+.ph{--pw:clamp(132px,38vw,236px);width:var(--pw);height:calc(var(--pw)*54/26);font-size:calc(var(--pw)/26);position:relative;overflow:hidden;border-radius:3.8em;box-shadow:0 0 0 .55em #0e0c12,0 1.4em 2.4em -1em rgba(10,8,16,.45);font-family:Inter,system-ui,sans-serif;line-height:1.3}
+.ph.l{--s:#f2f1f6;--g:#fff;--i:#1d1b22;--u:#77737f;--sp:#e4e2ea;--a:#d9658f;--at:#fbe9f0;--btn:#2e2640;--bt:#fff;--card:#fff}
+.ph.d{--s:#0b0a0e;--g:#1c1b21;--i:#f3f1f7;--u:#9a96a3;--sp:#2c2a33;--a:#f08fb3;--at:#3a2230;--btn:#ece6f6;--bt:#221b30;--card:#232129}
+.ph{background:var(--s);color:var(--i)}
+.ph *{position:absolute;margin:0}
+.ph .x,.ph .x *{position:static}
+.sb{top:1.6em;left:2.6em;right:2.4em;height:2em;font-weight:700}.sb span{font-size:1.25em}
+.sb i{right:0;top:.25em;width:3.6em;height:.9em;background:linear-gradient(90deg,currentColor 0 40%,transparent 0 50%,currentColor 0 62%,transparent 0 70%,currentColor 0);border-radius:.2em;opacity:.9;font-style:normal}
+.cb{width:3.6em;height:3.6em;border-radius:50%;top:5.2em;display:grid;place-items:center}
+.cb svg{position:static;width:1.7em;height:1.7em}
+.c1{left:1.4em;border:.1em solid var(--sp);color:var(--u)}
+.c2{left:16.6em;background:var(--g);color:var(--a)}
+.c3{left:21em;background:var(--a);color:#fff;opacity:.75}
+.tt{left:6em;top:5.9em;font-weight:700;letter-spacing:-.01em}.tt span{font-size:1.5em}
+.lb{left:2.2em;color:var(--u);font-weight:500}.lb span{font-size:1.1em}
+.gp{left:1.4em;right:1.4em;background:var(--g);border-radius:1.8em;overflow:hidden}
+.rw{left:0;right:0;height:6em}
+.rw+.rw::before{content:"";position:absolute;left:5.6em;right:0;top:0;border-top:.1em solid var(--sp)}
+.ic{left:1.2em;top:1.3em;width:3.4em;height:3.4em;border-radius:1em;background:var(--at);color:var(--a);display:grid;place-items:center}
+.ic svg{position:static;width:1.6em;height:1.6em}
+.rt{left:5.6em;top:1.1em;font-weight:600;white-space:nowrap}.rt span{font-size:1.4em}
+.rs{left:5.6em;top:3.35em;color:var(--u);white-space:nowrap}.rs span{font-size:1.12em}
+.pm{right:1.4em;top:2em;width:2em;height:2em;border-radius:50%;background:#3b9a5c;color:#fff;font-size:1.0em;display:grid;place-items:center;font-weight:700}
+.pm.m{background:#d84d4d}
+.hm{bottom:.8em;left:8.5em;width:9em;height:.45em;border-radius:1em;background:var(--i);opacity:.85}
+.dim{inset:0}
+.ring{box-shadow:0 0 0 .35em rgba(255,255,255,.95);opacity:1}
+.card{background:var(--card);border-radius:2.4em;padding:2em;box-shadow:0 2em 2.5em -1.5em rgba(0,0,0,.4)}
+.flow{position:static!important;display:flex;flex-direction:column;gap:1.2em}
+.flow *{position:static}
+.eb{font-size:1.05em;font-weight:700;letter-spacing:.08em;color:var(--a);text-transform:uppercase}
+.h{font-size:1.9em;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+.bd{font-size:1.28em;color:var(--u);line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.dots{display:flex;gap:.5em}
+.dots span{width:.6em;height:.6em;border-radius:1em;background:var(--sp)}
+.dots span.on{width:1.8em;background:var(--a)}
+.pb{height:4em;border-radius:3em;background:var(--btn);color:var(--bt);display:grid;place-items:center;font-weight:600;font-size:1.35em;flex:1;transition:opacity .3s}
+.pb.off{opacity:.42}
+.gb{font-size:1.3em;font-weight:600;color:var(--u)}
+.tri{width:1.8em;height:1em;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bar{left:0;bottom:0;height:.35em;width:100%;background:var(--a);transform-origin:left;animation:drain 5s linear infinite}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.beacon{width:1em;height:1em;border-radius:50%;background:var(--a)}
+.beacon::after{content:"";position:absolute;inset:0;border-radius:50%;border:.2em solid var(--a);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none;transform:scaleX(.6)}.beacon::after{animation:none}.mock .fillbar::before{animation:none;width:60%}}
+
+/* close-ups */
+.close{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:16px;margin-top:22px}
+.cu{background:var(--panel);border-radius:22px;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.mock{--a:#d9658f;--u:#6c6776;--sp:#e4e2ea;--btn:#2e2640;--bt:#fff;--card:#fff;--i:#1d1b22;color:var(--i);font-size:clamp(9px,2.2vw,11.5px);position:relative;border-radius:2.4em;overflow:hidden}
+:root[data-theme=dark] .mock{--a:#f08fb3;--u:#a39fab;--sp:#34313c;--btn:#ece6f6;--bt:#221b30;--card:#232129;--i:#f3f1f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mock{--a:#f08fb3;--u:#a39fab;--sp:#34313c;--btn:#ece6f6;--bt:#221b30;--card:#232129;--i:#f3f1f7}}
+.mock .bar{position:absolute}
+.mock .fillbar{position:relative;overflow:hidden}
+.mock .fillbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--a) 45%,transparent);animation:fill 3s linear infinite}
+.mock .fillbar span{position:relative}
+@keyframes fill{from{width:0}to{width:100%}}
+.cu p{margin:0;color:var(--sub);font-size:15px}
+
+/* tables and code */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--sub);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600;width:22%}
+.grp td{background:var(--panel);font:700 15px/1.3 "Inter Tight",Inter,sans-serif;color:var(--rose);border-bottom:0}
+.t{display:inline-block;white-space:nowrap;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}
+.t1{background:var(--plum);color:var(--bg)}.t2{background:var(--chip);color:var(--rose)}.t3{border:1px solid var(--rule);color:var(--sub)}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:16px;margin-top:20px}
+.code{background:#18141f;color:#ebe5f4;border-radius:18px;overflow:hidden}
+.code header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:13px;color:#b9b0c8;border-bottom:1px solid #2d2738}
+.code button{font:inherit;color:#ebe5f4;background:#2d2738;border:0;border-radius:99px;padding:6px 14px;min-height:32px;cursor:pointer}
+.code button:focus-visible{outline:2px solid #f08fb3}
+pre{margin:0;padding:16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:18px}
+.nm{border:1px solid var(--rule);border-radius:18px;padding:16px 18px}
+.nm.pick{border:2px solid var(--rose)}
+.nm b{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;display:block}
+.nm code{font-size:13px;color:var(--sub)}
+.nm p{font-size:15px;color:var(--sub);margin:.4em 0 0}
+ol.ask{padding-left:1.3em;max-width:72ch}
+ol.ask li{margin:.7em 0}
+ol.ask li b{display:block}
+ol.ask li span{color:var(--sub)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--sub)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}td:first-child{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}.stack .grp td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+  <div class="wrap">
+    <h1>Coach marks, as a package of their own</h1>
+    <p class="lede">The tour from the app, lifted into an open-source SwiftUI and Compose library in the shape of ToastKit. Below: the shipped look and four other directions in light and dark, the two timing features close up, what v1 should hold, and what is yours to decide.</p>
+    <div class="recs">
+      <div class="rec"><b>CoachMarkKit</b><span>Recommended name. Repo <code>swiftui-coachmarkkit</code>, like <code>swiftui-toastkit</code>.</span></div>
+      <div class="rec"><b>Two styles in v1</b><span>Spotlight card (today's look) and popover, behind a style protocol so the rest can follow.</span></div>
+      <div class="rec"><b>iOS first, Compose next</b><span>iOS 17+ SwiftUI 0.1, then Compose parity in the same concepts and names.</span></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#card">Spotlight card</a><a href="#popover">Popover</a><a href="#cutout">Cutout</a><a href="#inline">Inline tip</a><a href="#sheet">Sheet</a><a href="#timing">Timing</a><a href="#features">Features</a><a href="#api">API</a><a href="#name">Name</a><a href="#decide">Decisions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band" style="padding-top:8px"><div class="wrap" id="dirs"></div>
+<p class="note wrap">Screens use a sample list app, not BabyPlan. Measurements follow the shipped component: 0.66 plum dim, 3 pt white ring, 20 pt card padding, step dots with a wide current pill.</p></section>
+
+<section class="band" id="timing" style="background:var(--panel)"><div class="wrap">
+  <h2>Both timing features, close up</h2>
+  <p class="lede">Each is one modifier and works in every style. Neither ever traps the user: Skip and a tap on the dim always work.</p>
+  <div class="close">
+    <div class="cu" style="background:var(--bg)">
+      <div class="mock"><div class="card flow" style="position:relative">
+        <div class="row"><div class="eb">Tip</div><div class="gb">×</div></div>
+        <div class="h">Swipe a row to archive it</div>
+        <div class="bd">Archived lists stay in Settings and can come back any time.</div>
+        <div class="bar"></div>
+      </div></div>
+      <h3>Auto-dismiss after N seconds</h3>
+      <p><code>.coachMarkAutoDismiss(after: .seconds(5), indicator: .bar)</code>. The bar drains along the card's foot; <code>.ring</code> wraps the close button instead. It pauses while a finger is on the card or the app is in the background, and is off while VoiceOver runs, since time limits must be adjustable. Ends with <code>.timedOut</code>.</p>
+    </div>
+    <div class="cu" style="background:var(--bg)">
+      <div class="mock"><div class="card flow">
+        <div class="row"><div class="eb">Before you start</div><div class="dots"><span class="on"></span><span></span><span></span></div></div>
+        <div class="h">Backups are turned off</div>
+        <div class="bd">Without one, a lost phone loses this family's records too.</div>
+        <div class="row"><div class="gb">Skip tour</div><div class="pb fillbar cd off" style="flex:0 0 55%"><span>Next in 3</span></div></div>
+      </div></div>
+      <h3>Minimum time before Next</h3>
+      <p><code>.coachMarkMinimumDwell(.seconds(3))</code>. Next stays disabled and counts down while a fill crosses it, then enables with a light haptic. VoiceOver reads "Next, available in 3 seconds". Meant for steps that matter, not every tip.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>What the package does, and what goes in v1</h2>
+  <p class="lede">Most of v1 already exists in the app and only needs pulling apart from BabyPlan's theme. <span class="t t1">v1</span> first release, <span class="t t2">1.x</span> soon after, <span class="t t3">later</span> once asked for.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Feature</th><th>What it does</th><th>When</th></tr></thead>
+    <tbody id="feat"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="api" style="background:var(--panel)"><div class="wrap">
+  <h2>One API in both languages</h2>
+  <p class="lede">Targets are tagged by a string id, so a tour can be declared in one place and its controls marked anywhere below it, including toolbars and sheets. The anchor-object form from the app stays as an overload.</p>
+  <div class="codes">
+    <div class="code"><header><span>SwiftUI</span><button type="button" data-copy="sw">Copy</button></header><pre id="sw">import CoachMarkKit
+
+struct ListsView: View {
+    @State private var tour = CoachMarkTour(id: "lists.v1", steps: [
+        CoachMarkStep(target: "switcher",
+                      eyebrow: "Other lists",
+                      title: "Switch lists here",
+                      message: "Tap to jump to another list."),
+        CoachMarkStep(target: "progress",
+                      title: "Track progress at a glance",
+                      message: "Each row fills as you tick things off.",
+                      shape: .roundedRect(cornerRadius: 16))
+    ])
+
+    var body: some View {
+        List { ProgressRow().coachMarkTarget("progress") }
+            .toolbar {
+                Button("Lists", systemImage: "square.stack") { }
+                    .labelStyle(.iconOnly)
+                    .coachMarkTarget("switcher")
+            }
+            .coachMarkTour(tour)                 // own window, over sheets
+            .coachMarkStyle(.spotlightCard)
+            .coachMarkMinimumDwell(.seconds(2))
+            .task { tour.startIfNeeded() }       // once, remembered
+    }
+}</pre></div>
+    <div class="code"><header><span>Jetpack Compose</span><button type="button" data-copy="kt">Copy</button></header><pre id="kt">import dev.wilde.coachmarkkit.*
+
+@Composable
+fun ListsScreen() {
+    val tour = rememberCoachMarkTour(
+        id = "lists.v1",
+        steps = listOf(
+            CoachMarkStep(target = "switcher",
+                eyebrow = "Other lists",
+                title = "Switch lists here",
+                message = "Tap to jump to another list."),
+            CoachMarkStep(target = "progress",
+                title = "Track progress at a glance",
+                message = "Each row fills as you tick things off.",
+                shape = SpotShape.RoundedRect(16.dp))
+        )
+    )
+
+    CoachMarkHost(tour, style = CoachMarkStyle.SpotlightCard,
+                  minimumDwell = 2.seconds) {
+        Scaffold(topBar = {
+            TopAppBar(actions = {
+                IconButton({}, Modifier.coachMarkTarget("switcher")) {
+                    Icon(Icons.Outlined.Layers, "Lists")
+                }
+            })
+        }) { ProgressRow(Modifier.coachMarkTarget("progress")) }
+    }
+    LaunchedEffect(Unit) { tour.startIfNeeded() }
+}</pre></div>
+  </div>
+  <p class="note" style="margin-top:12px">Sketch only. The Kotlin package name is a placeholder until the name is settled.</p>
+</div></section>
+
+<section class="band" id="name"><div class="wrap two">
+  <div>
+    <h2>Name: CoachMarkKit</h2>
+    <p class="lede">It says what it is to anyone searching for "coach marks SwiftUI", sits beside ToastKit as a family, and nothing on GitHub uses it yet. CoachKit and TourKit are both taken.</p>
+    <div class="names">
+      <div class="nm pick"><b>CoachMarkKit</b><code>swiftui-coachmarkkit</code><p>Plain and searchable. Recommended.</p></div>
+      <div class="nm"><b>Waypoints</b><code>swiftui-waypoints</code><p>Friendlier brand for tours; says less about single tips.</p></div>
+      <div class="nm"><b>SpotlightTour</b><code>swiftui-spotlighttour</code><p>Vivid, but Spotlight is already Apple's search.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-top:6px">Why not just TipKit?</h3>
+    <p style="color:var(--sub)">Apple's TipKit gives popovers and inline tips with display rules, but no dimmed spotlight, no ordered multi-step tour, no timing gates, little control over the look, and nothing on Android. CoachMarkKit should play well beside it: v1 keeps its own simple show-once store, and a later release can read TipKit rules for eligibility.</p>
+    <p class="note">Checked on GitHub search, 8 Dec 2026: <a href="https://github.com/bmanish90/CoachKit">CoachKit</a> (UIKit), <a href="https://github.com/rampatra/tourkit">TourKit</a> (macOS), <a href="https://github.com/ephread/Instructions">Instructions</a> (deprecated in favour of TipKit).</p>
+  </div>
+</div></section>
+
+<section class="band" id="decide" style="background:var(--panel)"><div class="wrap">
+  <h2>For you to decide</h2>
+  <ol class="ask">
+    <li><b>Which looks ship in v1?</b><span>I'd ship spotlight card and popover, with cutout, inline tip and sheet in 1.x. Say if one of the others should replace the popover.</span></li>
+    <li><b>The name.</b><span>CoachMarkKit unless you prefer one of the others or your own.</span></li>
+    <li><b>Where Android lives.</b><span>Same repo with an <code>android/</code> folder keeps docs and names in step; a separate <code>compose-coachmarkkit</code> repo is easier to publish to Maven Central. I lean to one repo.</span></li>
+    <li><b>Android in 0.1 or after.</b><span>I'd release iOS 0.1 first, then Compose within the 0.x line once the API has settled.</span></li>
+    <li><b>Show-once memory on by default?</b><span>I'd say yes, stored in UserDefaults by tour id and version, with <code>reset(id)</code> and <code>resetAll()</code> for debug menus.</span></li>
+    <li><b>Same setup as ToastKit:</b><span>iOS 17+, Swift 5.10+, MIT, the docs site in the same six languages, a demo app at <code>Examples/</code>. Tell me if any of that should differ.</span></li>
+  </ol>
+  <p>Nothing is on GitHub yet. Once you pick, I'll scaffold the package in <code>azusa</code> locally and ask before creating the repo.</p>
+</div></section>
+</main>
+
+<script>
+{
+const I={
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  stack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M6.5 5h11M8.5 2.5h7" stroke-linecap="round"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg>',
+  run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M7 8v8M17 8v8M3 10v4M21 10v4"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2" stroke-linecap="round"/></svg>',
+  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 13l18-7-5 15-4-6z"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15"/><path d="M5 19l8-8"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>'
+};
+const rowsA=[['cart','Groceries','Milk, eggs, coffee','m'],['run','Workouts','3 of 4 this week','m'],['book','Reading','Chapter 12 of 30','m']];
+const rowsB=[['wallet','Budget','Monthly spending',''],['plane','Travel','Lisbon in March',''],['leaf','Habits','Water, stretch, sleep',''],['book','Recipes','Saved for later','']];
+const rows=(r,top)=>`<div class="gp" style="top:${top}em;height:${r.length*6}em">${r.map((x,i)=>`<div class="rw" style="top:${i*6}em"><div class="ic">${I[x[0]]}</div><div class="rt"><span class="x">${x[1]}</span></div><div class="rs"><span class="x">${x[2]}</span></div><div class="pm ${x[3]}">${x[3]?'−':'+'}</div></div>`).join('')}</div>`;
+const screen=o=>`<div class="sb"><span class="x">9:41</span><i></i></div>
+<div class="cb c1">${I.x}</div><div class="tt"><span class="x">Weekly plan</span></div><div class="cb c2">${I.stack}</div><div class="cb c3">${I.check}</div>
+<div class="lb" style="top:${10.6+o}em"><span class="x">On your Today screen</span></div>${rows(rowsA,12.6+o)}
+<div class="lb" style="top:${32.6+o}em"><span class="x">More lists</span></div>${rows(rowsB,34.6+o)}`;
+const spotBtn=`<div class="cb c2 ring" style="z-index:2">${I.stack}</div>`;
+const V={
+ card:()=>screen(0)+`<div class="dim" style="background:rgba(28,22,40,.66)"></div>${spotBtn}
+  <div class="tri" style="left:17.5em;top:9.3em;background:var(--card)"></div>
+  <div class="card" style="left:1.4em;right:1.4em;top:10.25em"><div class="flow">
+   <div class="row"><div class="eb">Other lists</div><div class="dots"><span class="on"></span><span></span><span></span></div></div>
+   <div class="h">Switch lists here</div>
+   <div class="bd">Each list is one part of your plan. Tap here to jump to another and choose what it shows.</div>
+   <div class="row"><div class="pb">Next</div></div></div></div>
+  <div style="left:0;right:0;margin:auto;width:fit-content;top:34.2em;height:3.4em;padding:0 1.4em;border-radius:3em;background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:1.2em;display:grid;place-items:center">Skip tour</div>`,
+ popover:()=>screen(0)+`<div class="tri" style="left:17.5em;top:9.25em;background:var(--btn)"></div>
+  <div style="left:6.8em;right:1.2em;top:10.2em;background:var(--btn);color:var(--bt);border-radius:1.4em;padding:1.2em 3em 1.5em 1.4em;overflow:hidden;box-shadow:0 1em 2em -1em rgba(0,0,0,.45)">
+   <div class="x" style="font-size:1.3em;line-height:1.35"><b>Switch lists here.</b> Tap to jump to another list.</div>
+   <div style="right:1.1em;top:1em;font-size:1.4em;opacity:.7">×</div><div class="bar"></div></div>`,
+ cutout:()=>screen(0)+`<div style="left:1em;top:18.2em;width:24em;height:6.8em;border-radius:2em;box-shadow:0 0 1.2em .3em rgba(14,11,20,.82),0 0 0 80em rgba(14,11,20,.82)"></div>
+  <div style="left:2.4em;top:25.6em;width:.12em;height:2em;background:rgba(255,255,255,.55)"></div>
+  <div class="flow" style="position:absolute!important;left:2.2em;right:2.2em;top:28.2em;color:#fff">
+   <div style="font-size:1.1em;opacity:.7;font-weight:600">2 of 3</div>
+   <div class="h" style="font-size:2.3em">Track progress at a glance</div>
+   <div class="bd" style="color:rgba(255,255,255,.8)">Each row fills as you tick things off, so you see the week without opening it.</div>
+   <div class="row"><div style="display:flex;gap:1.4em;align-items:center"><div class="pb" style="background:#fff;color:#221b30;flex:none;padding:0 2em;font-size:1.3em">Next</div><div class="gb" style="color:rgba(255,255,255,.75)">Back</div></div><div class="gb" style="color:rgba(255,255,255,.75)">Skip</div></div></div>`,
+ inline:()=>screen(13)+`<div class="beacon" style="left:19.4em;top:5.2em"></div>
+  <div class="tri" style="left:17.5em;top:9.6em;background:var(--at)"></div>
+  <div style="left:1.4em;right:1.4em;top:10.55em;background:var(--at);border-radius:1.8em;padding:1.6em 1.8em">
+   <div class="flow" style="gap:.8em"><div class="row" style="justify-content:flex-start;gap:.7em;color:var(--a)"><svg class="x" style="width:1.4em;height:1.4em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><b style="font-size:1.1em">New</b></div>
+   <div class="h" style="font-size:1.6em">Your other lists live up here</div>
+   <div class="bd" style="font-size:1.2em">Tap the stack to switch lists or pick what each one shows.</div>
+   <div class="row" style="justify-content:flex-start;gap:2em"><b style="color:var(--a);font-size:1.25em">Show me</b><span class="gb" style="font-size:1.25em">Not now</span></div></div></div>`,
+ sheet:()=>screen(0)+`<div class="dim" style="background:rgba(20,16,28,.45)"></div>${spotBtn}
+  <div style="left:0;right:0;bottom:0;top:30.5em;background:var(--card);border-radius:2.8em 2.8em 0 0;padding:1.2em 2.2em">
+   <div style="left:11.2em;top:.9em;width:3.6em;height:.5em;border-radius:1em;background:var(--sp)"></div>
+   <div class="flow" style="margin-top:1.6em!important">
+    <div style="display:flex;gap:.5em">${[1,0,0].map(f=>`<span style="flex:1;height:.4em;border-radius:1em;background:var(--${f?'a':'sp'})"></span>`).join('')}</div>
+    <div class="h">Switch lists here</div>
+    <div class="bd">Each list is one part of your plan. Tap the stack to jump to another.</div>
+    <div class="pb cd off" style="flex:none">Next in 3</div>
+    <div class="gb" style="text-align:center">Skip tour</div></div></div>`
+};
+const D=[
+ ['card','Shipped today','Spotlight card','The current design B, unchanged: the screen dims, a white ring lights the control, and a card under it carries eyebrow, title, body, step dots and Next. Skip tour floats on the dim.',[['Best for','first-run tours of two or three stops'],['Keeps','own window over sheets and toolbars, card flips above when there is no room'],['Default','yes, the package default']]],
+ ['popover','Quiet','Minimal popover','No dim and nothing blocked. A small ink bubble points at the control with one sentence, and the bar along its foot drains as it auto-dismisses.',[['Best for','a single hint while the user keeps working'],['Shows','auto-dismiss with a progress bar'],['Close to','TipKit popovers, with the package\'s anchoring']]],
+ ['cutout','Theatrical','Spotlight cutout','A deeper dim with a soft-edged hole shaped to the target, here a whole row. Text sits straight on the dark, large and white, with Back for longer tours.',[['Best for','explaining a region, a card or a row, not one button'],['Shows','rounded-rect spot, Back, step count'],['Watch','white-on-dim contrast with Increase Contrast']]],
+ ['inline','Non-blocking','Inline tip and beacon','A tinted tip takes its place in the layout and points at the control, which carries a pulsing beacon. The page still scrolls and works.',[['Best for','announcing a new feature on a busy screen'],['Shows','beacon, Show me starts a tour from the tip'],['Needs','a slot in the layout, so it is a view, not an overlay']]],
+ ['sheet','Guided','Bottom sheet','The ring stays on the control while the explanation moves into a sheet at thumb height, with segmented progress. Next counts down before it enables.',[['Best for','steps with more to say, or one-handed use on large phones'],['Shows','minimum dwell with a countdown on Next'],['Watch','the target must sit above the sheet; the tour scrolls it there']]]
+];
+document.getElementById('dirs').innerHTML=D.map(([k,tag,h,p,li])=>`<article class="dir" id="${k}"><div><span class="tag">${tag}</span><h2>${h}</h2><p>${p}</p><ul>${li.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul></div>
+<div class="pair"><div class="tile l"><div class="ph l" role="img" aria-label="${h}, light">${V[k]()}<div class="hm"></div></div><small>Light</small></div><div class="tile d"><div class="ph d" role="img" aria-label="${h}, dark">${V[k]()}<div class="hm"></div></div><small>Dark</small></div></div></article>`).join('');
+
+const F=[
+ ['Looks',[
+  ['Spotlight card and popover','The two built-in styles, sharing one engine for anchoring, timing and tours.','v1'],
+  ['Style protocol','Draw the card, ring and dim yourself, as ToastStyle does for toasts; token theme for colours, radius, dim and fonts.','v1'],
+  ['Cutout, inline tip, sheet','The other three directions above as built-in styles.','1.x']]],
+ ['Timing',[
+  ['Auto-dismiss','Close after N seconds with a bar or ring; pauses on touch and in background; off under VoiceOver.','v1'],
+  ['Minimum dwell','Next disabled with a countdown for N seconds per step or per tour.','v1'],
+  ['Show delay and patience','Wait for the screen to settle before showing; give up after a few seconds if the target never appears (the app already waits 3 s).','v1']]],
+ ['Tours',[
+  ['Multi-step tours','Dots, Next, Done, Skip tour, and an optional action button per step; steps whose control is missing are passed over.','v1'],
+  ['Back','Return to the previous step.','v1'],
+  ['Tap the target to advance','Let the highlighted control itself be tapped, and run its action.','1.x'],
+  ['Tours across screens','A step waits for its control after a push or a tab change.','1.x'],
+  ['One at a time, app-wide','A coordinator queues tips by priority so two never overlap.','1.x']]],
+ ['Targeting and layout',[
+  ['Target by id','.coachMarkTarget("id") anywhere in the tree; anchor objects stay as an overload.','v1'],
+  ['Real frames everywhere','Measured with UIKit in its own window, so toolbars, sheets and popovers are right (the toolbar fix that just landed).','v1'],
+  ['Placement and auto-flip','Prefer above or below, flip when there is no room, clamp inside the safe area and above the keyboard.','v1'],
+  ['Leading and trailing placement','Side placements for iPad and landscape.','1.x'],
+  ['Spot shapes','Circle, capsule, rounded rect, with padding.','v1'],
+  ['Follows its target','Tracks scrolling, rotation and sheet animations every frame.','v1']]],
+ ['Memory',[
+  ['Show once','Remembers by tour id and version; reset(id), resetAll(), and a storage protocol for iCloud or your own store.','v1'],
+  ['Display rules','Show after N launches, after an event, or using TipKit rules.','later']]],
+ ['Accessibility and language',[
+  ['VoiceOver','Announces the step, moves focus to the card, names the target, two-finger scrub skips.','v1'],
+  ['Motion, type and contrast','Reduce Motion fades instead of moving; Dynamic Type to accessibility sizes with a scrolling card; Increase Contrast and Reduce Transparency honoured.','v1'],
+  ['Localization','Built-in strings (Got it, Next, Done, Back, Skip tour, step counts, countdown) in ToastKit\'s six languages; right-to-left layout.','v1']]],
+ ['Integration',[
+  ['Callbacks','onShow, onStep, and onEnd with finished, skipped, action, timedOut or unavailable, plus time on each step. No tracking built in.','v1'],
+  ['Testing','Turn all coach marks off for UI tests; previews that show a step without running the tour.','v1'],
+  ['UIKit bridge','Present from a view controller and target a UIView or UIBarButtonItem.','1.x'],
+  ['Jetpack Compose','Same concepts and names: Modifier.coachMarkTarget, CoachMarkHost, rememberCoachMarkTour.','1.x'],
+  ['iPadOS pointer and macOS','Hover hints and Mac support once they can be tested.','later']]]
+];
+const tc={v1:'t1','1.x':'t2',later:'t3'};
+document.getElementById('feat').innerHTML=F.map(([g,r])=>`<tr class="grp"><td colspan="3">${g}</td></tr>`+r.map(([a,b,c])=>`<tr><td data-l="Feature">${a}</td><td data-l="What it does">${b}</td><td data-l="When"><span class="t ${tc[c]}">${c}</span></td></tr>`).join('')).join('');
+
+const cds=[...document.querySelectorAll('.cd')];
+let t=0;
+const tick=()=>{t=(t+1)%7;for(const el of cds){const s=el.querySelector('span')||el;if(t<3){s.textContent='Next in '+(3-t);el.classList.add('off')}else{s.textContent='Next';el.classList.remove('off')}}};
+setInterval(tick,1000);
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const txt=document.getElementById(b.dataset.copy).textContent;navigator.clipboard?.writeText(txt).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{b.textContent='Select and copy'})});
+}
+</script>
+</body>
+</html>
