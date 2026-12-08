@@ -2,7 +2,7 @@
 
 This changelog follows the version tags in Git. See [all tags](https://github.com/DavidRicardoWilde/coachmarkkit/tags) and [GitHub releases](https://github.com/DavidRicardoWilde/coachmarkkit/releases) for the canonical release history.
 
-## Unreleased
+## [0.1.0](https://github.com/DavidRicardoWilde/coachmarkkit/tree/0.1.0)
 
 - First version of CoachMarkKit for SwiftUI (iOS 17+) and Jetpack Compose (API 24+).
 - Four overlay styles: spotlight card, popover, sheet and cutout, plus an inline tip with a beacon.
