@@ -1,4 +1,4 @@
-# CoachMarkKit API reference (0.1.0)
+# CoachMarkKit API reference (0.2.0)
 
 Swift first, Kotlin second. Names, defaults and behaviour match on both platforms.
 
@@ -146,6 +146,91 @@ IconButton(onClick = {}, modifier = Modifier.coachMarkBeacon(active = true)) { �
 ```
 
 Both take `version`, `eyebrow` and `store` too.
+
+## Onboarding components
+
+Every component reads `CoachMarkTheme` (accent, surface, primary fill), honours
+`CoachMarkTour.isEnabled`, and supports Dynamic Type / font scale, VoiceOver / TalkBack
+and Reduce Motion. Icons are SF Symbol names on iOS and `ImageVector`s on Android.
+
+### SetupChecklist
+
+| Swift | Kotlin | Meaning |
+| --- | --- | --- |
+| `SetupChecklist(id:version:items:store:)` | `rememberSetupChecklist(id, items, version, store)` | One untitled section. |
+| `SetupChecklist(id:version:sections:store:)` | `rememberSetupChecklist(id, sections, version, store)` | Grouped, e.g. by stage. Non-composable: `SetupChecklist(id, sections, store, version)`, `SetupChecklist.of(id, items, store, version)`. |
+| `SetupChecklistItem(id:title:detail:systemImage:isDone:requires:lockedNote:)` | `SetupChecklistItem(id, title, detail, icon, isDone, requires, lockedNote)` | `requires` is another item's id; until it is done this one is locked and shows `lockedNote`. |
+| `SetupChecklistSection(id:title:note:items:)` | `SetupChecklistSection(id, title, note, items)` | |
+| `setDone(_:_:)` | `setDone(id, isDone)` | Android: or pass items with current `isDone` each composition. |
+| `items`, `count`, `doneCount`, `progress`, `isComplete`, `nextItem`, `isLocked(_:)` | same | Derived. |
+| `cardState`: `.active` / `.complete` / `.hidden` | `CardState.Active` / `Complete` / `Hidden` | Complete = all done, thank-you not yet acknowledged. |
+| `hide()`, `show()`, `acknowledgeCompletion()`, `reset()` | same | Remembered in the `CoachMarkStore` under `<id>.v<version>.hidden` / `.complete`. |
+
+Views: `SetupChecklistCard(_:title:completionTitle:completionMessage:onSelect:onShowAll:)`
+(Kotlin: `SetupChecklistCard(checklist, onSelect, modifier, title, completionTitle, completionMessage, onShowAll, theme)`)
+and `SetupChecklistList(_:showsHideButton:onSelect:)` (Kotlin: `SetupChecklistList(checklist, onSelect, modifier, showHideButton, theme)`).
+The card draws nothing when hidden; the list is not scrollable on its own, so wrap it.
+
+### FirstUseGuide
+
+```swift
+@State private var guide = FirstUseGuide(id: "kicks", steps: ["Find somewhere quiet", "Tap for each move", "Tap Finish"])
+FirstUseGuideView(guide, title: "Your first count", footnote: nil)   // nil: "These tips go away once you've done it."
+guide.advance()          // next step
+guide.advance(to: 2)     // never moves back
+guide.finish()           // hides it for good (store key "<id>.v<version>")
+guide.reset()
+```
+
+```kotlin
+val guide = rememberFirstUseGuide(id = "kicks", steps = listOf("Find somewhere quiet", "Tap for each move", "Tap Finish"))
+FirstUseGuideView(guide, title = "Your first count")
+guide.advance(); guide.advanceTo(2); guide.finish(); guide.reset()
+```
+
+`currentStep`, `isFinished`, `isActive` are observable.
+
+### Nudge
+
+```swift
+@State private var backup = Nudge(id: "backup", version: 1, maxDeclines: 2, snooze: .seconds(7 * 86_400),
+                                   store: UserDefaultsNudgeStore.standard)
+backup.isDue(when: condition, now: Date())   // your trigger + not accepted + declines < max + not snoozed
+backup.accept(); backup.decline(); backup.reset()
+NudgeCard(backup, when: condition, systemImage: "icloud", title: "…", message: "…",
+          actionTitle: "Back up now", footnote: "…") { /* runs after accept() */ }
+```
+
+```kotlin
+val backup = rememberNudge(id = "backup", maxDeclines = 2, snooze = 7.days)   // store: SharedPreferencesNudgeStore
+backup.isDue(condition, now = System.currentTimeMillis())
+NudgeCard(backup, condition, title = "…", message = "…", actionLabel = "Back up now", onAction = { }, icon = Icons.Outlined.CloudUpload)
+```
+
+`NudgeRecord(declines, lastDeclined, accepted)` is kept by a `NudgeStore`
+(`UserDefaultsNudgeStore` / `SharedPreferencesNudgeStore`, `InMemoryNudgeStore`).
+
+### GuidancePacer
+
+`GuidancePacer(maxPerSession: 1)`, `GuidancePacer.shared`. `claim(id) -> Bool` (yes counts
+toward the session; an id already allowed stays allowed), `hasRoom`, `isPaused`,
+`startSession()`, `shown`. `tour.startIfNeeded(pacer:)` (Kotlin `startIfNeeded(pacer)`)
+starts an unseen tour only if the pacer has room.
+
+### Stateless screens and cards
+
+| Swift | Kotlin |
+| --- | --- |
+| `OnboardingPage(eyebrow:title:message:actionTitle:isActionEnabled:action:secondaryTitle:secondaryAction:footnote:content:)` | `OnboardingPage(title, actionLabel, onAction, modifier, eyebrow, message, actionEnabled, secondaryLabel, onSecondary, footnote, theme, content)` |
+| `OnboardingChoiceList(_ choices: [OnboardingChoice<ID>], selection: Binding<ID?>)` | `OnboardingChoiceList(choices, selection, onSelect, modifier, theme)` |
+| `OnboardingChoice(id:title:detail:systemImage:badge:isEnabled:)` | `OnboardingChoice(id, title, detail, icon, badge, isEnabled)` |
+| `SkipConfirmationView(title:message:consequences:continueTitle:onContinue:skipTitle:onSkip:)` | `SkipConfirmation(title, consequences, continueLabel, onContinue, onSkip, modifier, message, skipLabel, theme)` |
+| `SkipConsequence(id:systemImage:title:detail:)` | `SkipConsequence(id, icon, title, detail)` |
+| `MilestoneView(systemImage:title:message:actionTitle:action:secondaryTitle:secondaryAction:content:)` | `Milestone(title, actionLabel, onAction, modifier, message, icon, secondaryLabel, onSecondary, theme, content)` |
+| `TeachingEmptyState(systemImage:title:message:actionTitle:action:secondaryTitle:secondaryAction:footnote:)` | `TeachingEmptyState(icon, title, message, modifier, actionLabel, onAction, secondaryLabel, onSecondary, footnote, theme)` |
+
+`skipTitle` defaults to "Skip for now". `MilestoneView` plays a success haptic and a
+spring on appear (none under Reduce Motion); show it once with your own store key.
 
 ## Theming
 

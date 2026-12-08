@@ -2,7 +2,7 @@ export const locales = ['en', 'zh-cn', 'zh-hant', 'ja', 'ko', 'es'] as const;
 export type Locale = (typeof locales)[number];
 
 export const sectionIds = [
-  'start', 'agents', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'theming', 'custom', 'accessibility', 'localization', 'project',
+  'start', 'agents', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'patterns', 'theming', 'custom', 'accessibility', 'localization', 'project',
 ] as const;
 export type SectionId = (typeof sectionIds)[number];
 
@@ -15,6 +15,7 @@ export const sectionSlugs: Record<SectionId, string> = {
   once: 'showing-once',
   events: 'events',
   inline: 'inline-tips',
+  patterns: 'onboarding-patterns',
   theming: 'theming',
   custom: 'custom-styles',
   accessibility: 'accessibility',

@@ -24,6 +24,7 @@ const t: Content = {
     blocks: [
       { p: 'CoachMarkKit es una biblioteca de código abierto de coach marks y recorridos de funciones para SwiftUI y Jetpack Compose. Marca un control con un id, describe los pasos, y el recorrido espera a que el control esté en pantalla, lo señala y recuerda que ya se vio.' },
       { p: 'La lógica del recorrido está separada del dibujo. Cada paso lo dibuja un **estilo**: hay cuatro incluidos que cubren la pantalla, además de un consejo integrado que se coloca en tu diseño. Si ninguno encaja, escribe el tuyo.' },
+      { p: "Además de coach marks, incluye el resto del onboarding: una lista de configuración, guías de primer uso, avisos oportunos, una pantalla de primer logro, listas de opciones, un salto honesto y estados vacíos que enseñan. Consulta **Patrones de onboarding**." },
       {
         cards: [
           { pill: 'ESTILOS', title: 'Cinco aspectos, una API', text: 'Tarjeta con foco, globo, hoja, recorte y consejo integrado. Cambia con una línea.' },
@@ -239,6 +240,33 @@ const t: Content = {
             ],
           },
         },
+      ],
+    },
+    patterns: {
+      label: "Patrones de onboarding",
+      eyebrow: "MÁS ALLÁ DE LAS COACH MARKS",
+      title: "Patrones de onboarding",
+      description: "Listas de configuración, guías de primer uso, avisos oportunos, primeros logros, opciones, saltos honestos y estados vacíos que enseñan.",
+      blocks: [
+        { p: "Las coach marks señalan controles. Quien se salta el onboarding necesita algo más: una lista de lo que falta configurar, un aviso en el momento justo, una mano que guía la primera vez que usa una función y una salida honesta. CoachMarkKit tiene un componente para cada cosa, dibujado con el mismo tema que las coach marks y con el mismo nombre en las dos plataformas." },
+        { table: { head: ["Patrón", "SwiftUI", "Compose", "Para qué sirve"], rows: [["Lista de configuración", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "Una tarjeta con lo que falta configurar, en cualquier orden. Da las gracias una vez cuando todo está hecho."], ["Coach marks y recorridos", "`CoachMarkTour`", "`CoachMarkTour`", "Señalar un control y decir qué hace."], ["Una cosa a la vez", "`GuidancePacer`", "`GuidancePacer`", "Como mucho un recorrido, consejo o aviso por visita, y ninguno mientras pasa otra cosa."], ["Aprender haciendo", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "Pasos numerados junto a los controles reales la primera vez que se usa una función."], ["Primer logro", "`MilestoneView`", "`Milestone`", "Celebrar el primer resultado real y ofrecer el siguiente paso mientras está fresco."], ["Aviso oportuno", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "Sacar un tema, como la copia de seguridad, cuando empieza a importar."], ["Estado vacío que enseña", "`TeachingEmptyState`", "`TeachingEmptyState`", "Una lista vacía que dice qué irá ahí y ofrece el primer paso."], ["Pregunta con respuestas grandes", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "Lo único que el onboarding debe preguntar: etapa, rol, copia de seguridad, nuevo o unirse."], ["Pantalla de onboarding", "`OnboardingPage`", "`OnboardingPage`", "Un paso a pantalla completa con título, tu contenido y botones fijos abajo."], ["Salto honesto", "`SkipConfirmationView`", "`SkipConfirmation`", "Lo que queda pendiente al saltar, un camino corto de vuelta y el salto mismo."]] } },
+        { h3: "Lista de configuración" },
+        { p: "Tu app dice qué tareas están hechas; la lista calcula el resto. La tarjeta muestra el progreso y la siguiente tarea que no espera a otra, y abre la lista completa en una hoja. Su botón de cierre la oculta hasta `show()`, por ejemplo desde una fila de Ajustes." },
+        { code: 'checklist' },
+        { p: "Cuando todas las tareas están hechas, la tarjeta dice «Todo listo» una vez y desaparece para siempre. Agrupa tareas con `sections`, por ejemplo por etapa, y sube la `version` cuando aparezcan tareas nuevas para que la tarjeta vuelva." },
+        { h3: "Aprender haciendo" },
+        { p: "Una guía de primer uso aparece junto a los controles reales la primera vez que se usa una función y marca cada paso a medida que la persona lo hace. Los pasos solo avanzan. Llama a `finish()` cuando la persona complete la acción real y la guía no volverá." },
+        { code: 'firstUse' },
+        { h3: "Avisos oportunos" },
+        { p: "Un aviso saca un tema cuando empieza a importar, como la copia de seguridad cuando ya hay registros que perder. La condición es tuya; el aviso añade sus reglas: una vez aceptado no vuelve, «Ahora no» lo pospone (7 días por defecto) y tras `maxDeclines` (2) deja de preguntar. Usa `isDue` para mostrar tu propia interfaz en lugar de la tarjeta." },
+        { code: 'nudge' },
+        { h3: "Una cosa a la vez" },
+        { p: "`GuidancePacer.shared` permite una sola ayuda por sesión. Pregúntale antes de un recorrido, un consejo, un aviso o una guía; ponlo en pausa mientras corre un temporizador o hay una hoja abierta, y empieza una sesión nueva cuando la app vuelve al primer plano." },
+        { code: 'pacer' },
+        { h3: "Pantallas" },
+        { p: "Cuatro piezas no guardan estado propio: una página de onboarding con los botones fijos abajo, una lista de respuestas grandes a una pregunta, una pantalla de primer logro y una confirmación de salto que dice qué queda pendiente. `TeachingEmptyState` convierte una lista vacía en el primer paso." },
+        { code: 'screens' },
+        { callout: "**Los hechos son de tu app.** Si existe una familia o si la copia de seguridad está activa sale de tus datos, nunca de un toque en la tarjeta. Los componentes solo guardan lo que necesitan recordar, en un almacén que puedes cambiar por `InMemoryCoachMarkStore` o `InMemoryNudgeStore` en las pruebas, y `CoachMarkTour.isEnabled = false` los apaga todos en las pruebas de interfaz." },
       ],
     },
     theming: {

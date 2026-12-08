@@ -22,15 +22,15 @@ export function llmsIndex(site: URL | undefined): string {
     .join('\n');
   return `# CoachMarkKit
 
-> Coach marks, feature tours and inline tips for SwiftUI (iOS 17+) and Jetpack Compose (Android API 24+). One API on both platforms: tag controls with \`coachMarkTarget(id)\`, describe the steps in a \`CoachMarkTour\`, attach it to the screen, and call \`startIfNeeded()\`. A tour shows once, remembered by id and version.
+> Coach marks, feature tours, inline tips and the rest of onboarding (setup checklists, first-use guides, just-in-time nudges, first-win screens, choice lists, skip confirmations, teaching empty states) for SwiftUI (iOS 17+) and Jetpack Compose (Android API 24+). One API on both platforms: tag controls with \`coachMarkTarget(id)\`, describe the steps in a \`CoachMarkTour\`, attach it to the screen, and call \`startIfNeeded()\`. A tour shows once, remembered by id and version.
 
-Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/coachmarkkit.git\`, product \`CoachMarkKit\`) or Gradle through JitPack (\`com.github.DavidRicardoWilde:coachmarkkit:0.1.0\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
+Install with Swift Package Manager (\`https://github.com/DavidRicardoWilde/coachmarkkit.git\`, product \`CoachMarkKit\`) or Gradle through JitPack (\`com.github.DavidRicardoWilde:coachmarkkit:0.2.0\`). Coding agents should read the full guide first; it starts with the rules that avoid the common integration mistakes.
 
 ## Guides for agents
 
 - [Full guide in one file](${absolute(site, url('llms-full.txt'))}): the agent skill, its API reference and the README, concatenated
 - [Agent skill](${raw}/skills/coachmarkkit/SKILL.md): install steps, quick start on both platforms, and pitfalls
-- [API reference](${raw}/skills/coachmarkkit/references/api.md): steps, timing, events, inline tips, theming, custom styles, testing
+- [API reference](${raw}/skills/coachmarkkit/references/api.md): steps, timing, events, inline tips, onboarding components, theming, custom styles, testing
 - [README](${raw}/README.md): the complete guide
 
 ## Docs

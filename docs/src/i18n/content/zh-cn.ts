@@ -24,6 +24,7 @@ const t: Content = {
     blocks: [
       { p: 'CoachMarkKit 是一个开源的新手引导与功能导览库，支持 SwiftUI 和 Jetpack Compose。给控件标上 id、写好步骤，导览就会等控件出现在屏幕上后指向它，并记住用户已经看过。' },
       { p: '导览逻辑与绘制相互独立。每一步都由一个**样式**绘制：内置四种覆盖式样式，另有一种嵌在布局中的内联提示。都不合适时，可以自己写一个。' },
+      { p: "除了教练标记，它还提供引导的其余部分：设置清单、首次使用指引、适时提醒、首次成就页面、选项列表、坦诚的跳过以及会教人的空状态。详见**引导模式**。" },
       {
         cards: [
           { pill: '样式', title: '五种外观，一套 API', text: '聚光卡片、气泡、底部面板、镂空和内联提示，一行代码即可切换。' },
@@ -239,6 +240,33 @@ const t: Content = {
             ],
           },
         },
+      ],
+    },
+    patterns: {
+      label: "引导模式",
+      eyebrow: "不止于教练标记",
+      title: "引导模式",
+      description: "设置清单、首次使用指引、适时提醒、首次成就、选项列表、坦诚的跳过与会教人的空状态。",
+      blocks: [
+        { p: "教练标记负责指向控件。但跳过引导的人需要的不止这些：还剩哪些设置要做的清单、恰当时机的提醒、第一次使用功能时的手把手指引，以及一个坦诚的出口。CoachMarkKit 为每一种都准备了组件，使用与教练标记相同的主题，并且在两个平台上名称一致。" },
+        { table: { head: ["模式", "SwiftUI", "Compose", "用途"], rows: [["设置清单", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "一张卡片列出还没完成的设置，顺序不限。全部完成后感谢用户一次。"], ["教练标记与导览", "`CoachMarkTour`", "`CoachMarkTour`", "指向某个控件并说明它的作用。"], ["一次只做一件事", "`GuidancePacer`", "`GuidancePacer`", "每次访问最多一个导览、提示或提醒；有其他事情进行时一个也不显示。"], ["边做边学", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "第一次使用功能时，在真实控件旁显示带编号的步骤。"], ["首次成就", "`MilestoneView`", "`Milestone`", "庆祝第一次真实的成果，并趁热给出下一步。"], ["适时提醒", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "在某件事开始变得重要时提出来，例如备份。"], ["会教人的空状态", "`TeachingEmptyState`", "`TeachingEmptyState`", "空列表说明这里会出现什么，并提供第一步。"], ["大选项问题", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "引导必须问的那一个问题：阶段、角色、备份方式、新用户还是加入。"], ["引导页面", "`OnboardingPage`", "`OnboardingPage`", "全屏步骤：标题、你的内容，以及固定在底部的按钮。"], ["坦诚的跳过", "`SkipConfirmationView`", "`SkipConfirmation`", "说明跳过会留下哪些没做的事、一条快速回来的路，以及跳过本身。"]] } },
+        { h3: "设置清单" },
+        { p: "由你的应用告诉清单哪些任务已完成，其余的由清单自己推算。卡片显示进度和下一个不依赖其他任务的任务，并可在表单中打开完整列表。关闭按钮会把它隐藏，直到调用 `show()`，例如从“设置”中的一行。" },
+        { code: 'checklist' },
+        { p: "所有任务完成后，卡片会说一次“全部设置好了”，然后永久消失。可以用 `sections` 把任务分组，例如按阶段；出现新任务时提高 `version`，卡片就会回来。" },
+        { h3: "边做边学" },
+        { p: "首次使用指引在第一次使用某个功能时出现在真实控件旁，用户每完成一步就打一个勾。步骤只会前进。当用户完成真正的操作时调用 `finish()`，指引就会永久消失。" },
+        { code: 'firstUse' },
+        { h3: "适时提醒" },
+        { p: "提醒会在某件事开始变得重要时出现，例如记录多到值得备份时。触发条件由你决定，提醒会再加上自己的规则：被接受后不再出现；“以后再说”会让它暂停（默认 7 天）；被拒绝 `maxDeclines`（2）次后不再询问。如果想用自己的界面，可以用 `isDue` 代替卡片。" },
+        { code: 'nudge' },
+        { h3: "一次只做一件事" },
+        { p: "`GuidancePacer.shared` 每个会话只允许一条引导。在显示导览、提示、提醒或指引之前先询问它；计时器运行或表单打开时暂停它；应用回到前台时开始新的会话。" },
+        { code: 'pacer' },
+        { h3: "页面" },
+        { p: "有四个组件自身不保存状态：按钮固定在底部的引导页面、一个问题的大选项列表、首次成就页面，以及说明哪些事会被搁置的跳过确认。`TeachingEmptyState` 则把空列表变成第一步。" },
+        { code: 'screens' },
+        { callout: "**事实由你的应用掌握。** 是否已有家庭、备份是否开启，都来自你的数据，而不是卡片上的一次点击。组件只记住它们需要记住的内容，存放在可替换的存储中：测试时可以用 `InMemoryCoachMarkStore` 或 `InMemoryNudgeStore`；在 UI 测试中设置 `CoachMarkTour.isEnabled = false` 即可全部关闭。" },
       ],
     },
     theming: {

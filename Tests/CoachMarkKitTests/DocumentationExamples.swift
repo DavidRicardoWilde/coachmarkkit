@@ -102,3 +102,118 @@ final class DocumentationExamplesTests: XCTestCase {
         XCTAssertFalse(tour.hasBeenSeen)
     }
 }
+
+// MARK: Onboarding patterns
+
+private enum Stage: Hashable { case pregnant, born }
+
+private struct SetupChecklistExample: View {
+    @State private var setup = SetupChecklist(id: "setup", items: [
+        SetupChecklistItem(id: "profile", title: "Add a profile", systemImage: "person.crop.circle.badge.plus"),
+        SetupChecklistItem(id: "family", title: "Create your family", detail: "Under a minute", systemImage: "person.2"),
+        SetupChecklistItem(id: "invite", title: "Invite a caregiver", systemImage: "envelope",
+                           requires: "family", lockedNote: "Needs a family first")
+    ])
+    @State private var showsSetup = false
+    let hasFamily: Bool
+
+    var body: some View {
+        ScrollView {
+            SetupChecklistCard(setup) { item in open(item.id) } onShowAll: { showsSetup = true }
+            Text("Feed")
+        }
+        .sheet(isPresented: $showsSetup) {
+            ScrollView { SetupChecklistList(setup) { item in open(item.id) } }
+        }
+        .onChange(of: hasFamily, initial: true) { setup.setDone("family", hasFamily) }
+    }
+
+    private func open(_ id: String) {}
+}
+
+private struct FirstUseGuideExample: View {
+    @State private var guide = FirstUseGuide(id: "kicks", steps: [
+        "Lie on your side, somewhere quiet",
+        "Tap the circle each time you feel a move",
+        "Tap Finish when you're done"
+    ])
+
+    var body: some View {
+        VStack {
+            FirstUseGuideView(guide, title: "Your first count")
+            Button("Tap") { guide.advance(to: 2) }
+            Button("Save") { guide.finish() }
+        }
+    }
+}
+
+private struct NudgeExample: View {
+    @State private var backup = Nudge(id: "backup", maxDeclines: 2, snooze: .seconds(7 * 86_400))
+    @State private var showsBackup = false
+    let records: [Int]
+    let backupOn: Bool
+
+    var body: some View {
+        NudgeCard(backup, when: records.count >= 10 && !backupOn, systemImage: "icloud",
+                  title: "\(records.count) records, only on this iPhone",
+                  message: "Turn on backup so a lost or new phone doesn't lose them.",
+                  actionTitle: "Back up now",
+                  footnote: "Asks once more after a week, then only in Settings.") { showsBackup = true }
+    }
+}
+
+private struct PacerExample: View {
+    @State private var hint = CoachMarkTour(id: "hint", steps: [
+        CoachMarkStep(target: "card", title: "Hold any card to move it", message: "Put the ones you use most at the top.")
+    ])
+
+    var body: some View {
+        Text("Card")
+            .coachMarkTarget("card")
+            .coachMarkTour(hint)
+            .task { hint.startIfNeeded(pacer: .shared) }
+    }
+}
+
+private struct ScreensExample: View {
+    @State private var stage: Stage?
+    @State private var confirmsSkip = false
+
+    var body: some View {
+        OnboardingPage(eyebrow: "Step 1", title: "Where are you in the journey?",
+                       actionTitle: "Continue", isActionEnabled: stage != nil, action: next,
+                       secondaryTitle: "Explore the app first", secondaryAction: { confirmsSkip = true }) {
+            OnboardingChoiceList([
+                OnboardingChoice(id: Stage.pregnant, title: "Pregnant", detail: "Week by week", systemImage: "heart"),
+                OnboardingChoice(id: Stage.born, title: "Baby is here", systemImage: "figure.and.child.holdinghands",
+                                 badge: "Most people")
+            ], selection: $stage)
+        }
+        .sheet(isPresented: $confirmsSkip) {
+            SkipConfirmationView(title: "Explore first? Sure.",
+                                 consequences: [SkipConsequence(id: "backup", systemImage: "icloud.slash",
+                                                                title: "Backup is off",
+                                                                detail: "Records stay only on this iPhone.")],
+                                 continueTitle: "Quick start", onContinue: quickStart, onSkip: enterApp)
+                .presentationDetents([.medium])
+        }
+    }
+
+    private var others: some View {
+        VStack {
+            MilestoneView(title: "First feed logged", message: "Next time it's one tap from Home.",
+                          actionTitle: "Invite family", action: invite,
+                          secondaryTitle: "Just me for now", secondaryAction: close)
+            TeachingEmptyState(systemImage: "book", title: "Moments worth sharing",
+                               message: "Write a line, add a photo, mark a first.",
+                               actionTitle: "Write the first entry", action: compose)
+        }
+    }
+
+    private func next() {}
+    private func quickStart() {}
+    private func enterApp() {}
+    private func invite() {}
+    private func close() {}
+    private func compose() {}
+}

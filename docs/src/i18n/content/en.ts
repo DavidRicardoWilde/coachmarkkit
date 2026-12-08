@@ -24,6 +24,7 @@ const en: Content = {
     blocks: [
       { p: 'CoachMarkKit is an open-source library for coach marks and feature tours, for SwiftUI and Jetpack Compose. Mark a control with an id, describe the steps, and the tour waits for the control to be on screen, points at it, and remembers it was seen.' },
       { p: 'The tour logic is separate from the drawing. Every step is drawn by a **style**: four come built in, plus an inline tip that sits in your layout. Write your own when none of them fit.' },
+      { p: "Beyond coach marks, it has the rest of onboarding: a setup checklist, first-use guides, just-in-time nudges, a first-win screen, choice lists, an honest skip and empty states that teach. See **Onboarding patterns**." },
       {
         cards: [
           { pill: 'STYLES', title: 'Five looks, one API', text: 'Spotlight card, popover, sheet, cutout and inline tip. Switch with one line.' },
@@ -239,6 +240,33 @@ const en: Content = {
             ],
           },
         },
+      ],
+    },
+    patterns: {
+      label: "Onboarding patterns",
+      eyebrow: "BEYOND COACH MARKS",
+      title: "Onboarding patterns",
+      description: "Setup checklists, first-use guides, nudges, first wins, choices, honest skips and empty states that teach.",
+      blocks: [
+        { p: "Coach marks point at things. People who skip onboarding need more than that: a list of what is left to set up, a nudge at the right moment, a guiding hand the first time they use a feature, and an honest exit. CoachMarkKit has a component for each, drawn with the same theme as the coach marks and named the same on both platforms." },
+        { table: { head: ["Pattern", "SwiftUI", "Compose", "Use it for"], rows: [["Setup checklist", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "A card with what is left to set up, in any order. Thanks the person once when it is all done."], ["Coach marks and tours", "`CoachMarkTour`", "`CoachMarkTour`", "Pointing at a control and saying what it does."], ["One thing at a time", "`GuidancePacer`", "`GuidancePacer`", "At most one tour, hint or nudge per visit, and none while something else is going on."], ["Learn by doing", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "Numbered steps beside the real controls the first time a feature is used."], ["First win", "`MilestoneView`", "`Milestone`", "Celebrating the first real result, and offering the next step while it is fresh."], ["Just-in-time nudge", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "Raising something, such as backup, when it starts to matter."], ["Empty state that teaches", "`TeachingEmptyState`", "`TeachingEmptyState`", "An empty list that says what goes there and offers the first step."], ["Big-answer question", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "The one thing onboarding must ask: stage, role, backup choice, new or joining."], ["Onboarding screen", "`OnboardingPage`", "`OnboardingPage`", "A full-screen step with a title, your content, and buttons pinned to the bottom."], ["Honest skip", "`SkipConfirmationView`", "`SkipConfirmation`", "What skipping leaves undone, a short way back in, and the skip itself."]] } },
+        { h3: "Setup checklist" },
+        { p: "Your app says which tasks are done; the checklist works out the rest. The card shows progress and the next task that isn’t waiting on another, and opens the full list in a sheet. Its close button hides it until `show()`, for example from a Settings row." },
+        { code: 'checklist' },
+        { p: "When every task is done the card says “You’re all set” once, then disappears for good. Group tasks with `sections`, such as by stage, and raise the `version` when new tasks appear to bring the card back." },
+        { h3: "Learn by doing" },
+        { p: "A first-use guide sits beside the real controls the first time a feature is used, and ticks off each step as the person does it. Steps only move forward. Call `finish()` when the person completes the real action, and the guide is gone for good." },
+        { code: 'firstUse' },
+        { h3: "Just-in-time nudges" },
+        { p: "A nudge raises something when it starts to matter, such as backup once there are records worth losing. The condition is yours; the nudge adds its own rules: once accepted it never shows again, “Not now” snoozes it (7 days by default), and after `maxDeclines` (2) it stops asking. Use `isDue` to drive your own UI instead of the card." },
+        { code: 'nudge' },
+        { h3: "One thing at a time" },
+        { p: "`GuidancePacer.shared` allows one piece of guidance per session. Ask it before a tour, a hint, a nudge or a guide, pause it while a timer runs or a sheet is open, and start a new session when the app returns to the foreground." },
+        { code: 'pacer' },
+        { h3: "Screens" },
+        { p: "Four building blocks keep no state of their own: an onboarding page with buttons pinned to the bottom, a list of big answers to one question, a first-win screen, and a skip confirmation that says what waits. `TeachingEmptyState` turns an empty list into the first step." },
+        { code: 'screens' },
+        { callout: "**Your app owns the facts.** Whether a family exists or backup is on comes from your data, never from a tap on the card. The components keep only what they need to remember, in a store you can swap for `InMemoryCoachMarkStore` or `InMemoryNudgeStore` in tests, and `CoachMarkTour.isEnabled = false` turns them all off for UI tests." },
       ],
     },
     theming: {
