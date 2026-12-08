@@ -1,0 +1,22 @@
+{
+  "name": "coachmarkkit",
+  "description": "The CoachMarkKit skill: coach marks and feature tours for SwiftUI and Jetpack Compose.",
+  "owner": {
+    "name": "DavidRicardoWilde",
+    "url": "https://github.com/DavidRicardoWilde"
+  },
+  "plugins": [
+    {
+      "name": "coachmarkkit",
+      "source": "./",
+      "description": "Teaches Claude Code to add coach marks, feature tours and inline tips with CoachMarkKit, on iOS and Android.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "https://davidricardowilde.github.io/coachmarkkit/",
+      "repository": "https://github.com/DavidRicardoWilde/coachmarkkit",
+      "keywords": ["swiftui", "jetpack-compose", "coach-marks", "onboarding", "feature-tour"],
+      "skills": ["./skills/coachmarkkit"],
+      "strict": false
+    }
+  ]
+}

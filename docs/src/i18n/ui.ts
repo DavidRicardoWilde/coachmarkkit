@@ -2,12 +2,13 @@ export const locales = ['en', 'zh-cn', 'zh-hant', 'ja', 'ko', 'es'] as const;
 export type Locale = (typeof locales)[number];
 
 export const sectionIds = [
-  'start', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'theming', 'custom', 'accessibility', 'localization', 'project',
+  'start', 'agents', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'theming', 'custom', 'accessibility', 'localization', 'project',
 ] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 export const sectionSlugs: Record<SectionId, string> = {
   start: 'get-started',
+  agents: 'ai-agents',
   steps: 'steps',
   styles: 'styles',
   timing: 'timing',

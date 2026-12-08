@@ -35,6 +35,7 @@ pick one of the four built in, or write your own.
 - [Documentation website](#documentation-website)
 - [Installation](#installation)
 - [Quick start](#quick-start)
+- [Use with AI coding agents](#use-with-ai-coding-agents)
 - [Running the examples](#running-the-examples)
 - [Steps](#steps)
 - [Styles](#styles)
@@ -183,6 +184,43 @@ fun ListsScreen() {
 
 The first step waits until its control is on screen, dims everything else, and shows a
 card beside it. Next moves on, Skip tour ends it, and the tour is remembered as seen.
+
+## Use with AI coding agents
+
+CoachMarkKit ships an [Agent Skill](skills/coachmarkkit/SKILL.md): instructions that teach
+a coding agent the API and the mistakes to avoid, on both platforms. Agent Skills are an
+open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and others.
+Install it from your app's folder:
+
+```sh
+npx skills add DavidRicardoWilde/coachmarkkit
+```
+
+In Claude Code you can install it as a plugin instead:
+
+```
+/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit
+```
+
+Agents that read the web need no install. The docs site publishes
+[`llms.txt`](https://davidricardowilde.github.io/coachmarkkit/llms.txt) and
+[`llms-full.txt`](https://davidricardowilde.github.io/coachmarkkit/llms-full.txt), the
+skill, its API reference and this README in one file. Paste this into your agent to start:
+
+```text
+Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
+Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+
+Build a first-run tour of <the screen> with these steps:
+1. <control> – <what it does, in one sentence>
+2. <control> – <what it does, in one sentence>
+
+Show it once, keep the default style, localize the text the way the rest of the app does,
+and build the project when you are done.
+```
+
+The [AI agents page](https://davidricardowilde.github.io/coachmarkkit/ai-agents/) of the
+docs has the same guide in every language, and lines to add to your app's `AGENTS.md`.
 
 ## Running the examples
 

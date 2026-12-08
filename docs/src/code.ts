@@ -7,7 +7,7 @@ export interface Sample {
   swiftFile?: string;
   kotlinFile?: string;
   /** For a sample that is neither, such as a shell command. */
-  plain?: { label: string; code: string };
+  plain?: { label: string; code: string; kind?: string };
 }
 
 export const samples = {
@@ -100,6 +100,41 @@ open Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj
 # Android: install on a running emulator
 cd android
 ./gradlew :demo:installDebug`,
+    },
+  },
+  agentSkill: {
+    plain: {
+      label: 'Terminal · Claude Code',
+      code: `# Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…
+npx skills add DavidRicardoWilde/coachmarkkit
+
+# Claude Code, as a plugin (type it in Claude Code)
+/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit`,
+    },
+  },
+  agentPrompt: {
+    plain: {
+      label: 'Prompt',
+      kind: 'PROMPT',
+      code: `Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
+Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+
+Build a first-run tour of <the screen> with these steps:
+1. <control> – <what it does, in one sentence>
+2. <control> – <what it does, in one sentence>
+
+Show it once, keep the default style, localize the text the way the rest of the app does,
+and build the project when you are done.`,
+    },
+  },
+  agentsMd: {
+    plain: {
+      label: 'AGENTS.md',
+      kind: 'MARKDOWN',
+      code: `## Coach marks
+This app uses CoachMarkKit for coach marks, feature tours and inline tips.
+Before adding or changing one, read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt
+Keep tour ids stable; raise a tour's version to show a changed tour again.`,
     },
   },
   step: {
