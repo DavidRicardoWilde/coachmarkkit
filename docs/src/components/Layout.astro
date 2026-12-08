@@ -1,0 +1,233 @@
+---
+import '../styles/global.css';
+import { languageNames, localeHome, repo, sectionHref, sectionIds, ui, url, type Locale, type SectionId } from '../i18n/ui';
+import { content } from '../i18n/content';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  activePage?: SectionId | 'overview';
+  /** The same page in another language: the section slug, or '' for the home page. */
+  slug?: string;
+}
+
+const { lang, title, description, activePage = 'overview', slug = '' } = Astro.props;
+const t = ui[lang];
+const c = content[lang];
+const html = languageNames.find((language) => language.code === lang)?.html ?? 'en';
+const home = localeHome(lang);
+const nav: Array<[SectionId | 'overview', string, string]> = [
+  ['overview', c.overview.label, home],
+  ...sectionIds.map((id): [SectionId, string, string] => [id, c.sections[id].label, sectionHref(lang, id)]),
+];
+const languageHref = (code: Locale) => url(`${code === 'en' ? '' : `${code}/`}${slug ? `${slug}/` : ''}`);
+---
+
+<!doctype html>
+<html lang={html}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f7f5" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    {languageNames.map((language) => <link rel="alternate" hreflang={language.html} href={languageHref(language.code)} />)}
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('coachmarkkit-theme');
+        document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(saved ?? '') ? saved : 'system';
+        const platform = localStorage.getItem('coachmarkkit-platform');
+        document.documentElement.dataset.platform = platform === 'kotlin' ? 'kotlin' : 'swift';
+      })();
+    </script>
+  </head>
+  <body data-active-page={activePage}>
+    <header class="topbar">
+      <a class="brand" href={home} aria-label="CoachMarkKit">
+        <img class="brand-mark" src={url('favicon.svg')} alt="" width="29" height="29" />
+        <span>CoachMarkKit<span class="brand-docs"> / {t.docs}</span></span>
+      </a>
+      <nav class="top-links" aria-label={t.mainNav}>
+        <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
+        <details class="theme-menu">
+          <summary aria-label={t.theme.choose} title={t.theme.choose}><span aria-hidden="true">◐</span></summary>
+          <div class="theme-options" role="group" aria-label={t.theme.choose}>
+            <button type="button" data-theme-choice="light">{t.theme.light}</button>
+            <button type="button" data-theme-choice="dark">{t.theme.dark}</button>
+            <button type="button" data-theme-choice="system">{t.theme.system}</button>
+          </div>
+        </details>
+        <details class="locale-menu">
+          <summary aria-label={t.chooseLanguage}>{languageNames.find((language) => language.code === lang)?.short}<span aria-hidden="true">⌄</span></summary>
+          <div class="locale-options">
+            {languageNames.map((language) => (
+              <a href={languageHref(language.code)} lang={language.html} aria-current={language.code === lang ? 'page' : undefined}>
+                {language.label}{language.code === lang && <span aria-hidden="true">✓</span>}
+              </a>
+            ))}
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <label class="sidebar-search">
+          <svg class="sidebar-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.8" />
+            <path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="sidebar-search-sr-only">{t.search.label}</span>
+          <input type="search" class="sidebar-search-input" placeholder={t.search.placeholder} aria-label={t.search.label} aria-keyshortcuts="Meta+K Control+K" />
+          <kbd aria-hidden="true">⌘ K</kbd>
+        </label>
+        <p class="sidebar-search-empty" role="status" hidden>{t.search.empty}</p>
+        <p class="eyebrow sidebar-guide-label">{t.guides}</p>
+        <nav class="guide-nav" aria-label={t.sectionsNav}>
+          {nav.map(([id, label, href], index) => (
+            <a href={href} class:list={['side-link', id === activePage && 'selected']} aria-current={id === activePage ? 'page' : undefined}>
+              <span class="nav-number">{String(index).padStart(2, '0')}</span>{label}
+            </a>
+          ))}
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <p>{t.sidebarNote}</p>
+          <small>iOS 17+ · Android 7+ (API 24)</small>
+        </div>
+      </aside>
+
+      <main id="content">
+        <slot />
+        <footer class="footer">
+          <span>{t.footer}</span>
+          <a href={repo}>{t.viewSource} ↗</a>
+        </footer>
+      </main>
+
+      <aside class="toc-sidebar" aria-label={t.onThisPage} hidden>
+        <p class="toc-title">{t.onThisPage}</p>
+        <nav class="toc-list" aria-label={t.onThisPage}></nav>
+      </aside>
+    </div>
+<script>
+  // Theme
+  const themeMenu = document.querySelector<HTMLElement>('.theme-menu');
+  const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
+  const applyTheme = (theme: string) => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('coachmarkkit-theme', theme);
+    themeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
+  };
+  themeButtons.forEach((button) => button.addEventListener('click', () => {
+    applyTheme(button.dataset.themeChoice ?? 'system');
+    themeMenu?.removeAttribute('open');
+  }));
+  applyTheme(document.documentElement.dataset.theme ?? 'system');
+
+  // Platform: every code sample and gallery follows one choice, remembered between pages.
+  const applyPlatform = (platform: string) => {
+    document.documentElement.dataset.platform = platform;
+    localStorage.setItem('coachmarkkit-platform', platform);
+    document.querySelectorAll<HTMLElement>('[data-platform-tabs]').forEach((block) => {
+      block.querySelectorAll<HTMLButtonElement>('[data-platform]').forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.platform === platform)));
+      block.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== platform; });
+      block.querySelectorAll<HTMLElement>('[data-file-for]').forEach((file) => { file.hidden = file.dataset.fileFor !== platform; });
+    });
+    document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+      gallery.querySelectorAll<HTMLButtonElement>('[data-platform]').forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.platform === platform)));
+      gallery.querySelectorAll<HTMLImageElement>('img[data-ios]').forEach((image) => {
+        image.src = (platform === 'kotlin' ? image.dataset.android : image.dataset.ios) ?? image.src;
+      });
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-platform-tabs] [data-platform], [data-gallery] [data-platform]').forEach((tab) => {
+    tab.addEventListener('click', () => applyPlatform(tab.dataset.platform ?? 'swift'));
+  });
+  applyPlatform(document.documentElement.dataset.platform ?? 'swift');
+
+  // Search: matches titles at once, then the text of every page.
+  const navigationLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.guide-nav .side-link'));
+  const searchInput = document.querySelector<HTMLInputElement>('.sidebar-search-input');
+  const searchEmpty = document.querySelector<HTMLElement>('.sidebar-search-empty');
+  const normalize = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
+  const entries = navigationLinks.map((link) => ({ link, title: normalize(link.textContent ?? '') }));
+  const pageText = new Map<string, Promise<string>>();
+  let revision = 0;
+  const textOf = (link: HTMLAnchorElement) => {
+    if (link.getAttribute('aria-current') === 'page') return Promise.resolve(normalize(document.querySelector('#content')?.textContent ?? ''));
+    const cached = pageText.get(link.href);
+    if (cached) return cached;
+    const result = fetch(link.href).then((response) => response.text())
+      .then((html) => normalize(new DOMParser().parseFromString(html, 'text/html').querySelector('#content')?.textContent ?? ''))
+      .catch(() => '');
+    pageText.set(link.href, result);
+    return result;
+  };
+  let searchTask: Promise<void> = Promise.resolve();
+  const updateSearch = async () => {
+    const current = ++revision;
+    const query = normalize(searchInput?.value.trim() ?? '');
+    if (!query) {
+      entries.forEach(({ link }) => { link.hidden = false; });
+      if (searchEmpty) searchEmpty.hidden = true;
+      return;
+    }
+    entries.forEach(({ link, title }) => { link.hidden = !title.includes(query); });
+    const texts = await Promise.all(entries.map(({ link }) => textOf(link)));
+    if (current !== revision) return;
+    let matches = 0;
+    entries.forEach(({ link, title }, index) => {
+      const match = title.includes(query) || texts[index].includes(query);
+      link.hidden = !match;
+      if (match) matches += 1;
+    });
+    if (searchEmpty) searchEmpty.hidden = matches > 0;
+  };
+  searchInput?.addEventListener('input', () => { searchTask = updateSearch(); });
+  searchInput?.addEventListener('keydown', async (event) => {
+    if (event.key === 'Escape') {
+      searchInput.value = '';
+      searchTask = updateSearch();
+      searchInput.blur();
+    } else if (event.key === 'Enter') {
+      await searchTask;
+      entries.find(({ link }) => !link.hidden)?.link.click();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      searchInput?.focus();
+      searchInput?.select();
+    }
+  });
+
+  // On this page
+  const tocAside = document.querySelector<HTMLElement>('.toc-sidebar');
+  const tocList = document.querySelector<HTMLElement>('.toc-list');
+  const headings = Array.from(document.querySelectorAll<HTMLElement>('#content .doc-section h3.doc-h3'));
+  if (tocAside && tocList && headings.length >= 2) {
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = `part-${index + 1}`;
+      const link = document.createElement('a');
+      link.className = 'toc-link';
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent?.trim() ?? '';
+      link.dataset.tocId = heading.id;
+      tocList.append(link);
+    });
+    tocAside.hidden = false;
+    const links = Array.from(tocList.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+    const observer = new IntersectionObserver((seen) => {
+      const visible = seen.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      links.forEach((link) => link.classList.toggle('active', link.dataset.tocId === (visible.target as HTMLElement).id));
+    }, { rootMargin: '-90px 0px -65% 0px', threshold: 0 });
+    headings.forEach((heading) => observer.observe(heading));
+  }
+</script>
+  </body>
+</html>

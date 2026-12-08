@@ -1,0 +1,65 @@
+---
+import Code from './Code.astro';
+import { inline } from '../markup';
+import { ui, url, type Locale } from '../i18n/ui';
+import type { Block } from '../i18n/types';
+
+interface Props {
+  blocks: Block[];
+  lang: Locale;
+}
+
+const { blocks, lang } = Astro.props;
+const t = ui[lang];
+---
+
+{blocks.map((block) => {
+  if ('p' in block) return <p set:html={inline(block.p)} />;
+  if ('h3' in block) return <h3 class="doc-h3">{block.h3}</h3>;
+  if ('code' in block) return <Code sample={block.code} lang={lang} />;
+  if ('list' in block) return <ul class="check-list">{block.list.map((item) => <li set:html={inline(item)} />)}</ul>;
+  if ('callout' in block) return <div class="callout"><span>{block.icon ?? '✳'}</span><p set:html={inline(block.callout)} /></div>;
+  if ('table' in block) return (
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{block.table.head.map((cell) => <th>{cell}</th>)}</tr></thead>
+        <tbody>{block.table.rows.map((row) => <tr>{row.map((cell) => <td set:html={inline(cell)} />)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+  if ('cards' in block) return (
+    <div class="info-grid">
+      {block.cards.map((card, index) => (
+        <article><span class={`pill ${['violet', 'amber', 'neutral', 'red'][index % 4]}`}>{card.pill}</span><h3>{card.title}</h3><p set:html={inline(card.text)} /></article>
+      ))}
+    </div>
+  );
+  if ('gallery' in block) return (
+    <figure class="style-gallery" data-gallery>
+      <div class="gallery-switch" role="tablist" aria-label={t.platform.label}>
+        <button type="button" role="tab" data-platform="swift" aria-selected="true">{t.platform.ios}</button>
+        <button type="button" role="tab" data-platform="kotlin" aria-selected="false">{t.platform.android}</button>
+      </div>
+      <div class="gallery-grid">
+        {block.gallery.map((item) => (
+          <article class="gallery-item">
+            <div class="phone">
+              <img data-ios={url(`images/shots/ios-${item.shot}.webp`)} data-android={url(`images/shots/android-${item.shot}.webp`)}
+                src={url(`images/shots/ios-${item.shot}.webp`)} alt={item.name} width="600" height="1304" loading="lazy" decoding="async" />
+            </div>
+            <h3>{item.name}</h3>
+            <span class={`pill ${item.blocks ? 'neutral' : 'violet'}`}>{item.blocks ? t.gallery.blocks : t.gallery.passThrough}</span>
+            <p set:html={inline(item.text)} />
+          </article>
+        ))}
+      </div>
+      <figcaption>{t.gallery.caption}</figcaption>
+    </figure>
+  );
+  if ('links' in block) return (
+    <div class="link-row">
+      {block.links.map((link) => <a href={link.href} rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}
+    </div>
+  );
+  return null;
+})}

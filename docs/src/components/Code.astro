@@ -1,0 +1,45 @@
+---
+import { samples, type SampleKey } from '../code';
+import { highlight } from '../markup';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  sample: SampleKey;
+  lang: Locale;
+}
+
+const { sample, lang } = Astro.props;
+const s = samples[sample] as import('../code').Sample;
+const t = ui[lang].platform;
+const both = Boolean(s.swift && s.kotlin);
+---
+
+{s.plain ? (
+  <div class="code-block">
+    <div class="code-label"><span>{s.plain.label}</span><span>SHELL</span></div>
+    <pre><code set:html={highlight(s.plain.code, 'plain')} /></pre>
+  </div>
+) : (
+  <div class="code-block" data-platform-tabs={both ? '' : undefined}>
+    {both && (
+      <div class="code-tabs" role="tablist" aria-label={t.label}>
+        <button type="button" role="tab" data-platform="swift" aria-selected="true">{t.swift}</button>
+        <button type="button" role="tab" data-platform="kotlin" aria-selected="false">{t.kotlin}</button>
+        <span class="code-file" data-file-for="swift">{s.swiftFile ?? 'SWIFT'}</span>
+        <span class="code-file" data-file-for="kotlin" hidden>{s.kotlinFile ?? 'KOTLIN'}</span>
+      </div>
+    )}
+    {s.swift && (
+      <div data-panel="swift">
+        {!both && <div class="code-label"><span>{s.swiftFile ?? ''}</span><span>SWIFT</span></div>}
+        <pre><code set:html={highlight(s.swift, 'swift')} /></pre>
+      </div>
+    )}
+    {s.kotlin && (
+      <div data-panel="kotlin" hidden={both}>
+        {!both && <div class="code-label"><span>{s.kotlinFile ?? ''}</span><span>KOTLIN</span></div>}
+        <pre><code set:html={highlight(s.kotlin, 'kotlin')} /></pre>
+      </div>
+    )}
+  </div>
+)}

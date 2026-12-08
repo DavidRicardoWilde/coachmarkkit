@@ -64,7 +64,8 @@ class MainActivity : ComponentActivity() {
             }
             MaterialTheme(colorScheme = colors) {
                 CompositionLocalProvider(LocalCoachMarkTheme provides CoachMarkTheme(accent = Rose)) {
-                    DemoApp()
+                    // `--es demoStyle Cutout` opens the sample list in that style, for screenshots.
+                    DemoApp(initialStyle = DemoStyle.entries.firstOrNull { it.name == intent.getStringExtra("demoStyle") })
                 }
             }
         }
@@ -80,12 +81,12 @@ enum class DemoStyle(val label: String) {
 }
 
 @Composable
-private fun DemoApp() {
-    var style by remember { mutableStateOf(DemoStyle.SpotlightCard) }
+private fun DemoApp(initialStyle: DemoStyle? = null) {
+    var style by remember { mutableStateOf(initialStyle ?: DemoStyle.SpotlightCard) }
     var autoDismiss by remember { mutableIntStateOf(0) }
     var indicator by remember { mutableStateOf(CoachMarkProgressIndicator.Bar) }
     var dwell by remember { mutableIntStateOf(0) }
-    var showsList by remember { mutableStateOf(false) }
+    var showsList by remember { mutableStateOf(initialStyle != null) }
     val events = remember { mutableStateListOf<String>() }
     val context = LocalContext.current
 

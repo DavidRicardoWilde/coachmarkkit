@@ -76,10 +76,19 @@ struct DemoView: View {
                 }
             }
             .navigationTitle("CoachMarkKit")
+            .onAppear(perform: openFromLaunchArgument)
             .sheet(isPresented: $isShowingList) {
                 SampleListView(style: style, timing: timing) { events.append($0) }
             }
         }
+    }
+
+    /// `-demoStyle cutout` (a case name) opens the sample list in that style, for screenshots.
+    private func openFromLaunchArgument() {
+        guard let name = UserDefaults.standard.string(forKey: "demoStyle"),
+              let match = DemoStyle.allCases.first(where: { "\($0)" == name }) else { return }
+        style = match
+        isShowingList = true
     }
 
     private var timing: CoachMarkTiming {

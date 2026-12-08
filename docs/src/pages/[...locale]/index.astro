@@ -1,0 +1,47 @@
+---
+import Layout from '../../components/Layout.astro';
+import Blocks from '../../components/Blocks.astro';
+import { content } from '../../i18n/content';
+import { locales, sectionHref, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { locale: lang === 'en' ? undefined : lang }, props: { lang } }));
+}
+
+const { lang } = Astro.props as { lang: Locale };
+const c = content[lang];
+const h = c.hero;
+---
+
+<Layout lang={lang} title={c.meta.title} description={c.meta.description}>
+  <div class="hero">
+    <div class="breadcrumb"><span>{h.breadcrumb[0]}</span><span class="crumb-slash">/</span><span>{h.breadcrumb[1]}</span></div>
+    <p class="hero-kicker"><span class="pulse"></span> {h.kicker}</p>
+    <h1>{h.titleStart}<br /><em>{h.titleEmphasis}</em></h1>
+    <p class="hero-copy">{h.copy}</p>
+    <div class="hero-actions">
+      <a class="primary-button" href={sectionHref(lang, 'start')}>{h.cta} <span>→</span></a>
+      <span class="version">iOS 17+ <i>·</i> API 24+ <i>·</i> v0.1.0</span>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="art-screen">
+        <div class="art-row"></div><div class="art-row short"></div><div class="art-row"></div>
+        <div class="art-dim"></div>
+        <div class="art-spot"><span>＋</span></div>
+        <div class="art-card">
+          <small>{h.art.eyebrow}</small>
+          <b>{h.art.title}</b>
+          <p>{h.art.message}</p>
+          <div class="art-foot"><span class="art-dots"><i></i><i></i><i></i></span><span class="art-button">{h.art.button}</span></div>
+        </div>
+      </div>
+      <div class="art-caption">{h.art.caption} <span>✳</span></div>
+    </div>
+  </div>
+
+  <section class="doc-section" id="overview">
+    <div class="section-heading"><span class="section-index">00</span><div><p class="eyebrow">{c.overview.eyebrow}</p><h2>{c.overview.title}</h2></div></div>
+    <Blocks blocks={c.overview.blocks} lang={lang} />
+  </section>
+</Layout>

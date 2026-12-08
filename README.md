@@ -32,6 +32,7 @@ pick one of the four built in, or write your own.
 
 ## Contents
 
+- [Documentation website](#documentation-website)
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Running the examples](#running-the-examples)
@@ -48,6 +49,20 @@ pick one of the four built in, or write your own.
 - [Testing your code](#testing-your-code)
 - [Architecture](#architecture)
 - [License](#license)
+
+## Documentation website
+
+Live docs: [davidricardowilde.github.io/coachmarkkit](https://davidricardowilde.github.io/coachmarkkit/) (English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish), with screenshots of every style on both platforms.
+
+To run the Astro site locally from `docs/`:
+
+```sh
+cd docs
+npm install
+npm run dev
+```
+
+Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 
 ## Installation
 

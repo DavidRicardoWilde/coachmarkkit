@@ -1,0 +1,32 @@
+---
+import Layout from '../../components/Layout.astro';
+import Blocks from '../../components/Blocks.astro';
+import { content } from '../../i18n/content';
+import { locales, sectionHref, sectionIds, sectionSlugs, ui, type Locale, type SectionId } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => sectionIds.map((id) => ({
+    params: { locale: lang === 'en' ? undefined : lang, section: sectionSlugs[id] },
+    props: { lang, id },
+  })));
+}
+
+const { lang, id } = Astro.props as { lang: Locale; id: SectionId };
+const section = content[lang].sections[id];
+const index = sectionIds.indexOf(id);
+const nextId = sectionIds[index + 1];
+const next = nextId ? content[lang].sections[nextId] : undefined;
+---
+
+<Layout lang={lang} title={`${section.label} — CoachMarkKit`} description={section.description} activePage={id} slug={sectionSlugs[id]}>
+  <section class="doc-section" id={id}>
+    <div class="section-heading"><span class="section-index">{String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div></div>
+    <Blocks blocks={section.blocks} lang={lang} />
+  </section>
+  {next && nextId && (
+    <div class="next-card">
+      <div><p class="eyebrow">{ui[lang].next.toUpperCase()}</p><h2>{next.label}</h2><p>{next.description}</p></div>
+      <a href={sectionHref(lang, nextId)}>{ui[lang].next} <span>→</span></a>
+    </div>
+  )}
+</Layout>
