@@ -1,0 +1,22 @@
+"coachMark.next" = "下一步";
+"coachMark.done" = "完成";
+"coachMark.gotIt" = "知道了";
+"coachMark.back" = "上一步";
+"coachMark.skip" = "略過";
+"coachMark.skipTour" = "略過導覽";
+"coachMark.close" = "關閉";
+"coachMark.new" = "新功能";
+"coachMark.notNow" = "稍後再說";
+"coachMark.step %lld %lld" = "第 %1$lld 步，共 %2$lld 步";
+"coachMark.nextIn %lld" = "%lld 秒後繼續";
+
+/* Onboarding components */
+"onboarding.checklist.title" = "完成設定";
+"onboarding.checklist.progress %lld %lld" = "已完成 %1$lld/%2$lld";
+"onboarding.checklist.nextUp" = "下一步";
+"onboarding.checklist.seeAll %lld" = "查看全部 %lld 項";
+"onboarding.checklist.hide" = "隱藏設定卡片";
+"onboarding.checklist.allSet" = "全部設定好了";
+"onboarding.locked" = "暫不可用";
+"onboarding.guide.footnote" = "完成一次後，這些提示就會消失。";
+"onboarding.skipForNow" = "暫時略過";

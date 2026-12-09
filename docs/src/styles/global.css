@@ -206,7 +206,7 @@ td, th { border-color: var(--line); }
   .side-link.selected { border-radius: 6px; padding-left: 10px; }
 }
 
-/* CoachMarkKit additions */
+/* OnboardKit additions */
 .doc-section .doc-h3 { font-size: 15px; letter-spacing: -.02em; font-weight: 600; margin: 30px 0 10px; color: var(--ink); scroll-margin-top: 92px; }
 .doc-section .doc-h3:first-of-type { margin-top: 6px; }
 .doc-section > p a, .callout a, .info-grid a { color: var(--selected-text); text-decoration: underline; text-underline-offset: 2px; }

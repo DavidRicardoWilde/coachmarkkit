@@ -1,18 +1,18 @@
 // swift-tools-version: 5.10
 import PackageDescription
 
-/// Coach marks and feature tours for SwiftUI.
+/// Coach marks, feature tours and the rest of onboarding for SwiftUI.
 let package = Package(
-    name: "CoachMarkKit",
+    name: "OnboardKit",
     defaultLocalization: "en",
     platforms: [
         .iOS(.v17)
     ],
     products: [
-        .library(name: "CoachMarkKit", targets: ["CoachMarkKit"])
+        .library(name: "OnboardKit", targets: ["OnboardKit"])
     ],
     targets: [
-        .target(name: "CoachMarkKit", resources: [.process("Resources")]),
-        .testTarget(name: "CoachMarkKitTests", dependencies: ["CoachMarkKit"])
+        .target(name: "OnboardKit", resources: [.process("Resources")]),
+        .testTarget(name: "OnboardKitTests", dependencies: ["OnboardKit"])
     ]
 )

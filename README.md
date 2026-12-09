@@ -1,8 +1,8 @@
-# CoachMarkKit
+# OnboardKit
 
-Coach marks and feature tours for SwiftUI and Jetpack Compose.
+Coach marks, feature tours and the rest of onboarding for SwiftUI and Jetpack Compose.
 
-CoachMarkKit points at a control, says what it does, and gets out of the way. The tour
+OnboardKit points at a control, says what it does, and gets out of the way. The tour
 logic (which step is showing, when Next unlocks, when to give up, whether the user has
 seen it) is separate from how a step is drawn. Every step is drawn by a `CoachMarkStyle`:
 pick one of the four built in, or write your own.
@@ -12,6 +12,10 @@ pick one of the four built in, or write your own.
   cutout with large type on the dark. Switch with one line.
 - **An inline tip too.** `CoachMarkInlineTip` takes its place in your layout instead of
   covering the screen, and `coachMarkBeacon` pulses on the control it talks about.
+- **The rest of onboarding.** A setup checklist that follows the person around, a
+  first-use guide beside the real controls, just-in-time nudges that take no for an
+  answer, a first-win screen, choice lists, an honest skip, and empty states that teach.
+  See [Onboarding patterns](#onboarding-patterns).
 - **Timing you choose.** Auto-dismiss after a number of seconds, with a draining bar or a
   ring. A minimum time before Next, shown as a countdown on the button. A delay before
   showing, so the screen can settle.
@@ -43,6 +47,7 @@ pick one of the four built in, or write your own.
 - [Showing once](#showing-once)
 - [Events](#events)
 - [Inline tips](#inline-tips)
+- [Onboarding patterns](#onboarding-patterns)
 - [Theming](#theming)
 - [Writing your own style](#writing-your-own-style)
 - [Accessibility](#accessibility)
@@ -53,7 +58,7 @@ pick one of the four built in, or write your own.
 
 ## Documentation website
 
-Live docs: [davidricardowilde.github.io/coachmarkkit](https://davidricardowilde.github.io/coachmarkkit/) (English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish), with screenshots of every style on both platforms.
+Live docs: [davidricardowilde.github.io/onboardkit](https://davidricardowilde.github.io/onboardkit/) (English, Simplified and Traditional Chinese, Japanese, Korean, and Spanish), with screenshots of every style on both platforms.
 
 To run the Astro site locally from `docs/`:
 
@@ -72,18 +77,18 @@ Run `npm run build` to type-check and generate the static site in `docs/dist/`.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/coachmarkkit.git", .upToNextMinor(from: "0.1.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "coachmarkkit")]
+        dependencies: [.product(name: "OnboardKit", package: "onboardkit")]
     )
 ]
 ```
 
 In Xcode, use **File › Add Package Dependencies…**, enter
-`https://github.com/DavidRicardoWilde/coachmarkkit`, and add the `CoachMarkKit` library
+`https://github.com/DavidRicardoWilde/onboardkit`, and add the `OnboardKit` library
 to your app target.
 
 Releases follow [semantic versioning](https://semver.org). Before 1.0 a minor release may
@@ -106,7 +111,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:coachmarkkit:0.1.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")
 }
 ```
 
@@ -115,7 +120,7 @@ To work on the library and an app side by side, include the module directly inst
 ```kotlin
 // settings.gradle.kts
 include(":coachmarkkit")
-project(":coachmarkkit").projectDir = file("../coachmarkkit/android/coachmarkkit")
+project(":coachmarkkit").projectDir = file("../onboardkit/android/coachmarkkit")
 ```
 
 ## Quick start
@@ -126,7 +131,7 @@ Mark each control with an id, describe the steps, and attach the tour to the scr
 
 ```swift
 import SwiftUI
-import CoachMarkKit
+import OnboardKit
 
 struct ListsView: View {
     @State private var tour = CoachMarkTour(id: "lists", steps: [
@@ -187,29 +192,29 @@ card beside it. Next moves on, Skip tour ends it, and the tour is remembered as 
 
 ## Use with AI coding agents
 
-CoachMarkKit ships an [Agent Skill](skills/coachmarkkit/SKILL.md): instructions that teach
+OnboardKit ships an [Agent Skill](skills/onboardkit/SKILL.md): instructions that teach
 a coding agent the API and the mistakes to avoid, on both platforms. Agent Skills are an
 open format read by Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and others.
 Install it from your app's folder:
 
 ```sh
-npx skills add DavidRicardoWilde/coachmarkkit
+npx skills add DavidRicardoWilde/onboardkit
 ```
 
 In Claude Code you can install it as a plugin instead:
 
 ```
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit
+/plugin install onboardkit --marketplace DavidRicardoWilde/onboardkit
 ```
 
 Agents that read the web need no install. The docs site publishes
-[`llms.txt`](https://davidricardowilde.github.io/coachmarkkit/llms.txt) and
-[`llms-full.txt`](https://davidricardowilde.github.io/coachmarkkit/llms-full.txt), the
+[`llms.txt`](https://davidricardowilde.github.io/onboardkit/llms.txt) and
+[`llms-full.txt`](https://davidricardowilde.github.io/onboardkit/llms-full.txt), the
 skill, its API reference and this README in one file. Paste this into your agent to start:
 
 ```text
-Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
-Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+Add OnboardKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
 1. <control> – <what it does, in one sentence>
@@ -219,12 +224,12 @@ Show it once, keep the default style, localize the text the way the rest of the 
 and build the project when you are done.
 ```
 
-The [AI agents page](https://davidricardowilde.github.io/coachmarkkit/ai-agents/) of the
+The [AI agents page](https://davidricardowilde.github.io/onboardkit/ai-agents/) of the
 docs has the same guide in every language, and lines to add to your app's `AGENTS.md`.
 
 ## Running the examples
 
-**iOS.** Open `Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj` in Xcode 16 or later,
+**iOS.** Open `Examples/OnboardKitDemo/OnboardKitDemo.xcodeproj` in Xcode 16 or later,
 choose an iPhone simulator, and run. The demo uses this checkout as a local package, so
 library changes appear on the next build. Its settings screen switches between the styles
 and every timing option, and shows the events as they arrive.
@@ -414,6 +419,200 @@ IconButton(onClick = {}, modifier = Modifier.coachMarkBeacon(active = true)) { �
 The beacon's pulse stops when Reduce Motion is on, or when animations are turned off in
 Android's developer options.
 
+## Onboarding patterns
+
+Coach marks point at things. Most people who skip onboarding need more than that: a
+list of what's left to set up, a nudge at the right moment, a guiding hand the first
+time they use a feature, and an honest exit. OnboardKit has a component for each of
+these, drawn with the same theme as the coach marks.
+
+| Pattern | SwiftUI | Compose | Use it for |
+|---|---|---|---|
+| Setup checklist | `SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList` | `rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList` | A card on the home screen with what's left to set up, in any order. Thanks the person once when it's all done. |
+| Coach marks and tours | `CoachMarkTour` | `CoachMarkTour` | Pointing at a control and saying what it does. See [Steps](#steps). |
+| One hint at a time | `GuidancePacer` | `GuidancePacer` | At most one tour, hint or nudge per visit, and none while something else is going on. |
+| Learn by doing | `FirstUseGuide`, `FirstUseGuideView` | `rememberFirstUseGuide`, `FirstUseGuideView` | Numbered instructions beside the real controls the first time a feature is used. |
+| First win | `MilestoneView` | `Milestone` | Celebrating the first real result, and offering the next step while it's fresh. |
+| Just-in-time nudge | `Nudge`, `NudgeCard` | `rememberNudge`, `NudgeCard` | Raising something, such as backup, when it starts to matter. "Not now" snoozes it, and it stops asking after a few. |
+| Empty state that teaches | `TeachingEmptyState` | `TeachingEmptyState` | An empty list that explains what goes there and offers the first step. |
+| One question, big answers | `OnboardingChoiceList` | `OnboardingChoiceList` | The one thing onboarding must ask: stage, role, backup choice, new or joining. |
+| Onboarding screen | `OnboardingPage` | `OnboardingPage` | A full-screen step with title, content and buttons pinned to the bottom. |
+| Honest skip | `SkipConfirmationView` | `SkipConfirmation` | What skipping leaves undone, a short way back in, and the skip itself. |
+
+Your app owns the facts, such as whether a family exists; the components own the
+rest: progress, what's next, snoozes, and what has been seen. Everything that
+remembers takes a store, so tests and previews use `InMemoryCoachMarkStore` or
+`InMemoryNudgeStore`. `CoachMarkTour.isEnabled = false` turns them all off for UI tests.
+
+### Setup checklist
+
+```swift
+@State private var setup = SetupChecklist(id: "setup", items: [
+    SetupChecklistItem(id: "profile", title: "Add a profile", systemImage: "person.crop.circle.badge.plus"),
+    SetupChecklistItem(id: "family", title: "Create your family", detail: "Under a minute", systemImage: "person.2"),
+    SetupChecklistItem(id: "invite", title: "Invite a caregiver", systemImage: "envelope",
+                       requires: "family", lockedNote: "Needs a family first"),
+])
+
+var body: some View {
+    ScrollView {
+        SetupChecklistCard(setup) { item in open(item.id) } onShowAll: { showsSetup = true }
+        Feed()
+    }
+    .sheet(isPresented: $showsSetup) {
+        ScrollView { SetupChecklistList(setup) { item in open(item.id) } }
+    }
+    .onChange(of: hasFamily, initial: true) { setup.setDone("family", hasFamily) }
+}
+```
+
+```kotlin
+val setup = rememberSetupChecklist(
+    id = "setup",
+    items = listOf(
+        SetupChecklistItem("profile", "Add a profile", isDone = hasProfile),
+        SetupChecklistItem("family", "Create your family", detail = "Under a minute", isDone = hasFamily),
+        SetupChecklistItem("invite", "Invite a caregiver", isDone = hasInvited, requires = "family", lockedNote = "Needs a family first"),
+    ),
+)
+
+SetupChecklistCard(setup, onSelect = { open(it.id) }, onShowAll = { showSetup = true })
+```
+
+The card shows progress, the next task that isn't waiting on another, and a close
+button that hides it (`show()` brings it back, such as from a Settings row). When every
+task is done it says "You're all set" once, then disappears for good. Give the
+checklist `sections` to group tasks by stage, and raise its `version` when new tasks
+appear, such as at a birth or a plan upgrade, to bring the card back.
+
+### Learn by doing
+
+```swift
+@State private var guide = FirstUseGuide(id: "kicks", steps: [
+    "Lie on your side, somewhere quiet",
+    "Tap the circle each time you feel a move",
+    "Tap Finish when you're done",
+])
+
+VStack {
+    FirstUseGuideView(guide, title: "Your first count")
+    KickCounter(onTap: { guide.advance(to: 2) }, onSave: { guide.finish() })
+}
+```
+
+```kotlin
+val guide = rememberFirstUseGuide(id = "kicks", steps = listOf("Lie on your side", "Tap for each move", "Tap Finish"))
+FirstUseGuideView(guide, title = "Your first count")
+KickCounter(onTap = { guide.advanceTo(2) }, onSave = { guide.finish() })
+```
+
+Steps only move forward. `finish()` hides the guide for good; it is called when the
+person does the real thing, not when they read the last step.
+
+### Just-in-time nudge
+
+```swift
+@State private var backup = Nudge(id: "backup", maxDeclines: 2, snooze: .seconds(7 * 86_400))
+
+NudgeCard(backup, when: records.count >= 10 && !backupOn, systemImage: "icloud",
+          title: "\(records.count) records, only on this iPhone",
+          message: "Turn on backup so a lost or new phone doesn't lose them.",
+          actionTitle: "Back up now",
+          footnote: "Asks once more after a week, then only in Settings.") { showsBackup = true }
+```
+
+```kotlin
+val backup = rememberNudge(id = "backup", maxDeclines = 2, snooze = 7.days)
+NudgeCard(
+    nudge = backup,
+    condition = records.size >= 10 && !backupOn,
+    title = "${records.size} records, only on this phone",
+    message = "Turn on backup so a lost or new phone doesn't lose them.",
+    actionLabel = "Back up now",
+    onAction = { showBackup = true },
+)
+```
+
+The condition is yours. The nudge adds its own rules: once accepted it never shows
+again, "Not now" snoozes it, and after `maxDeclines` it stops asking. Call
+`nudge.isDue(when:)` (`isDue(condition)` on Android) to drive your own UI instead of the card.
+
+### One hint at a time
+
+```swift
+.task { hint.startIfNeeded(pacer: .shared) }
+```
+
+```kotlin
+LaunchedEffect(Unit) { hint.startIfNeeded(GuidancePacer.shared) }
+```
+
+`GuidancePacer.shared` allows one piece of guidance per session. Set `isPaused` while a
+timer runs or a sheet is open, call `claim(id)` before showing a nudge or a guide, and
+call `startSession()` when the app returns to the foreground.
+
+### Screens: choices, first win, honest skip, empty states
+
+```swift
+OnboardingPage(eyebrow: "Step 1", title: "Where are you in the journey?",
+               actionTitle: "Continue", isActionEnabled: stage != nil, action: next,
+               secondaryTitle: "Explore the app first", secondaryAction: { confirmsSkip = true }) {
+    OnboardingChoiceList([
+        OnboardingChoice(id: Stage.pregnant, title: "Pregnant", detail: "Week by week", systemImage: "heart"),
+        OnboardingChoice(id: Stage.born, title: "Baby is here", systemImage: "figure.and.child.holdinghands",
+                         badge: "Most people"),
+    ], selection: $stage)
+}
+.sheet(isPresented: $confirmsSkip) {
+    SkipConfirmationView(title: "Explore first? Sure.",
+                         consequences: [SkipConsequence(id: "backup", systemImage: "icloud.slash",
+                                                        title: "Backup is off",
+                                                        detail: "Records stay only on this iPhone.")],
+                         continueTitle: "Quick start", onContinue: quickStart, onSkip: enterApp)
+        .presentationDetents([.medium])
+}
+
+MilestoneView(title: "First feed logged", message: "Next time it's one tap from Home.",
+              actionTitle: "Invite family", action: invite,
+              secondaryTitle: "Just me for now", secondaryAction: close)
+
+TeachingEmptyState(systemImage: "book", title: "Moments worth sharing",
+                   message: "Write a line, add a photo, mark a first.",
+                   actionTitle: "Write the first entry", action: compose)
+```
+
+```kotlin
+OnboardingPage(
+    eyebrow = "Step 1",
+    title = "Where are you in the journey?",
+    actionLabel = "Continue", actionEnabled = stage != null, onAction = ::next,
+    secondaryLabel = "Explore the app first", onSecondary = { confirmSkip = true },
+) {
+    OnboardingChoiceList(
+        choices = listOf(
+            OnboardingChoice(Stage.Pregnant, "Pregnant", detail = "Week by week"),
+            OnboardingChoice(Stage.Born, "Baby is here", badge = "Most people"),
+        ),
+        selection = stage,
+        onSelect = { stage = it },
+    )
+}
+
+SkipConfirmation(
+    title = "Explore first? Sure.",
+    consequences = listOf(SkipConsequence("backup", Icons.Outlined.CloudOff, "Backup is off", "Records stay only on this phone.")),
+    continueLabel = "Quick start", onContinue = ::quickStart, onSkip = ::enterApp,
+)
+
+Milestone(title = "First feed logged", actionLabel = "Invite family", onAction = ::invite)
+
+TeachingEmptyState(icon = Icons.Outlined.Book, title = "Moments worth sharing", message = "Write a line, add a photo, mark a first.")
+```
+
+These four keep no state. `MilestoneView` is usually shown once: keep a key in a
+`CoachMarkStore` (`store.hasSeen("firstFeed")`, then `markSeen`). On Android, pass
+icons as `ImageVector`s; on iOS, as SF Symbol names.
+
 ## Theming
 
 ```swift
@@ -530,7 +729,7 @@ CoachMarkTour.isEnabled = false
 ## Architecture
 
 ```
-Sources/CoachMarkKit/              SwiftUI package
+Sources/OnboardKit/              SwiftUI package
   CoachMarkTour.swift              The tour: phases, dwell, auto-dismiss, seen state, events
   CoachMarkTarget.swift            .coachMarkTarget(_:) and the frame registry
   CoachMarkPresenter.swift         .coachMarkTour(_:): an overlay window driven by a display link
@@ -538,10 +737,10 @@ Sources/CoachMarkKit/              SwiftUI package
   CoachMarkStyle.swift             The style protocol and its configuration
   Styles/                          The four built-in styles and shared pieces
   CoachMarkInlineTip.swift         The inline tip and beacon
-Tests/CoachMarkKitTests/           Layout and tour tests
-Examples/CoachMarkKitDemo/         The iOS demo app
+Tests/OnboardKitTests/           Layout and tour tests
+Examples/OnboardKitDemo/         The iOS demo app
 
-android/coachmarkkit/              Compose library (package dev.coachmarkkit), same structure
+android/coachmarkkit/              Compose library (package dev.onboardkit), same structure
 android/demo/                      The Android demo app
 ```
 

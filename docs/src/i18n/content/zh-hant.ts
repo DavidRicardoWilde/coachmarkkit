@@ -1,10 +1,10 @@
 import type { Content } from '../types';
 
-const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
-    title: 'CoachMarkKit — SwiftUI 與 Jetpack Compose 的新手引導',
+    title: 'OnboardKit — SwiftUI 與 Jetpack Compose 的新手引導',
     description: '指向一個控制項，說明它的用途，然後退到一旁。適用於 SwiftUI 與 Jetpack Compose 的新手引導與功能導覽。',
   },
   hero: {
@@ -19,11 +19,12 @@ const t: Content = {
   overview: {
     label: '專案介紹',
     eyebrow: '專案概覽',
-    title: '關於 CoachMarkKit',
-    description: 'CoachMarkKit 是什麼，能做什麼。',
+    title: '關於 OnboardKit',
+    description: 'OnboardKit 是什麼，能做什麼。',
     blocks: [
-      { p: 'CoachMarkKit 是一個開源的新手引導與功能導覽函式庫，支援 SwiftUI 與 Jetpack Compose。替控制項標上 id、寫好步驟，導覽就會等控制項出現在畫面上後指向它，並記住使用者已經看過。' },
+      { p: 'OnboardKit 是一個開源的新手引導與功能導覽函式庫，支援 SwiftUI 與 Jetpack Compose。替控制項標上 id、寫好步驟，導覽就會等控制項出現在畫面上後指向它，並記住使用者已經看過。' },
       { p: '導覽邏輯與繪製彼此獨立。每一步都由一個**樣式**繪製：內建四種覆蓋式樣式，另有一種嵌在版面中的內嵌提示。都不合適時，可以自己寫一個。' },
+      { p: "除了教練標記，它還提供引導的其餘部分：設定清單、首次使用指引、適時提醒、首次成就頁面、選項列表、坦誠的略過以及會教人的空狀態。詳見**引導模式**。" },
       {
         cards: [
           { pill: '樣式', title: '五種外觀，一套 API', text: '聚光卡片、氣泡、底部面板、鏤空與內嵌提示，一行程式碼即可切換。' },
@@ -32,8 +33,8 @@ const t: Content = {
           { pill: '雙平台', title: 'iOS 與 Android', text: 'SwiftUI 與 Compose 中的名稱、預設值與行為保持一致。' },
         ],
       },
-      { p: '儲存庫為每個平台提供一個示範 App，設定畫面涵蓋所有樣式與時間選項。CoachMarkKit 支援 iOS 17 以上與 Android 7（API 24）以上，除了 SwiftUI 或 Compose 之外沒有其他相依套件。' },
-      { callout: `**在 GitHub 上開源。**在 [CoachMarkKit 儲存庫](${repo})中查看原始碼、版本發佈與示範 App。`, icon: '↗' },
+      { p: '儲存庫為每個平台提供一個示範 App，設定畫面涵蓋所有樣式與時間選項。OnboardKit 支援 iOS 17 以上與 Android 7（API 24）以上，除了 SwiftUI 或 Compose 之外沒有其他相依套件。' },
+      { callout: `**在 GitHub 上開源。**在 [OnboardKit 儲存庫](${repo})中查看原始碼、版本發佈與示範 App。`, icon: '↗' },
     ],
   },
   sections: {
@@ -41,10 +42,10 @@ const t: Content = {
       label: '快速開始',
       eyebrow: '上手',
       title: '快速開始',
-      description: '安裝 CoachMarkKit，顯示第一個導覽。',
+      description: '安裝 OnboardKit，顯示第一個導覽。',
       blocks: [
         { h3: '安裝' },
-        { p: 'iOS 上以 Swift Package Manager 加入：在 Xcode 中選擇 **File › Add Package Dependencies**，輸入 `https://github.com/DavidRicardoWilde/coachmarkkit`。Android 上在儲存庫清單中加入 JitPack，再加入相依項目。' },
+        { p: 'iOS 上以 Swift Package Manager 加入：在 Xcode 中選擇 **File › Add Package Dependencies**，輸入 `https://github.com/DavidRicardoWilde/onboardkit`。Android 上在儲存庫清單中加入 JitPack，再加入相依項目。' },
         { code: 'install' },
         { p: '1.0 之前，次版本可能修改 API，因此 Swift 中使用 `.upToNextMinor(from:)` 最穩妥。修訂版本只做修正。' },
         { h3: '第一個導覽' },
@@ -60,9 +61,9 @@ const t: Content = {
       label: "AI 代理",
       eyebrow: "氛圍程式設計",
       title: "搭配 AI 代理使用",
-      description: "讓程式設計代理幫你把 CoachMarkKit 加進 App。",
+      description: "讓程式設計代理幫你把 OnboardKit 加進 App。",
       blocks: [
-        { p: "CoachMarkKit 附有寫給 AI 程式設計代理的說明，代理會依照本指南的方式在 iOS 與 Android 上加入提示標記與導覽，不必去猜 API。" },
+        { p: "OnboardKit 附有寫給 AI 程式設計代理的說明，代理會依照本指南的方式在 iOS 與 Android 上加入提示標記與導覽，不必去猜 API。" },
         { h3: "安裝技能（Skill）" },
         { p: "技能是一個裝著說明的資料夾，代理在任務需要時才載入。Agent Skills 是開放格式，Claude Code、Codex、Cursor、GitHub Copilot、Gemini CLI 等許多代理都能讀取。在 App 的資料夾中執行第一個指令，它會詢問要為哪些代理安裝。Claude Code 也能將它安裝為外掛。" },
         { code: 'agentSkill' },
@@ -72,7 +73,7 @@ const t: Content = {
         { p: "將下列內容貼給代理，並填入角括號中的部分。用中文寫也可以。" },
         { code: 'agentPrompt' },
         { h3: "寫進專案的說明檔" },
-        { p: "為了讓之後每個工作階段都了解 CoachMarkKit，在 App 的 `AGENTS.md`（多數代理會讀取的說明檔）中加上幾行。Claude Code 讀取 `CLAUDE.md`，可在其中寫一行 `@AGENTS.md` 共用同一個檔案。" },
+        { p: "為了讓之後每個工作階段都了解 OnboardKit，在 App 的 `AGENTS.md`（多數代理會讀取的說明檔）中加上幾行。Claude Code 讀取 `CLAUDE.md`，可在其中寫一行 `@AGENTS.md` 共用同一個檔案。" },
         { code: 'agentsMd' },
         { callout: "**在 App 中檢查結果。** 導覽只會顯示一次，每次嘗試之間請用 `tour.reset()` 重設或重新安裝 App。若某一步始終沒出現，代表它的 id 與 `coachMarkTarget` 不符，或控制項不在畫面上。" },
       ],
@@ -241,6 +242,33 @@ const t: Content = {
         },
       ],
     },
+    patterns: {
+      label: "引導模式",
+      eyebrow: "不止於教練標記",
+      title: "引導模式",
+      description: "設定清單、首次使用指引、適時提醒、首次成就、選項列表、坦誠的略過與會教人的空狀態。",
+      blocks: [
+        { p: "教練標記負責指向控制項。但略過引導的人需要的不只這些：還剩哪些設定要做的清單、恰當時機的提醒、第一次使用功能時的手把手指引，以及一個坦誠的出口。OnboardKit 為每一種都準備了元件，使用與教練標記相同的主題，並且在兩個平台上名稱一致。" },
+        { table: { head: ["模式", "SwiftUI", "Compose", "用途"], rows: [["設定清單", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "一張卡片列出尚未完成的設定，順序不限。全部完成後感謝使用者一次。"], ["教練標記與導覽", "`CoachMarkTour`", "`CoachMarkTour`", "指向某個控制項並說明它的作用。"], ["一次只做一件事", "`GuidancePacer`", "`GuidancePacer`", "每次造訪最多一個導覽、提示或提醒；有其他事情進行時一個也不顯示。"], ["邊做邊學", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "第一次使用功能時，在真實控制項旁顯示帶編號的步驟。"], ["首次成就", "`MilestoneView`", "`Milestone`", "慶祝第一次真實的成果，並趁熱給出下一步。"], ["適時提醒", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "在某件事開始變得重要時提出來，例如備份。"], ["會教人的空狀態", "`TeachingEmptyState`", "`TeachingEmptyState`", "空列表說明這裡會出現什麼，並提供第一步。"], ["大選項問題", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "引導必須問的那一個問題：階段、角色、備份方式、新使用者還是加入。"], ["引導頁面", "`OnboardingPage`", "`OnboardingPage`", "全螢幕步驟：標題、你的內容，以及固定在底部的按鈕。"], ["坦誠的略過", "`SkipConfirmationView`", "`SkipConfirmation`", "說明略過會留下哪些沒做的事、一條快速回來的路，以及略過本身。"]] } },
+        { h3: "設定清單" },
+        { p: "由你的 App 告訴清單哪些任務已完成，其餘的由清單自己推算。卡片顯示進度和下一個不依賴其他任務的任務，並可在表單中開啟完整列表。關閉按鈕會把它隱藏，直到呼叫 `show()`，例如從「設定」中的一列。" },
+        { code: 'checklist' },
+        { p: "所有任務完成後，卡片會說一次「全部設定好了」，然後永久消失。可以用 `sections` 把任務分組，例如按階段；出現新任務時提高 `version`，卡片就會回來。" },
+        { h3: "邊做邊學" },
+        { p: "首次使用指引在第一次使用某個功能時出現在真實控制項旁，使用者每完成一步就打一個勾。步驟只會前進。當使用者完成真正的操作時呼叫 `finish()`，指引就會永久消失。" },
+        { code: 'firstUse' },
+        { h3: "適時提醒" },
+        { p: "提醒會在某件事開始變得重要時出現，例如紀錄多到值得備份時。觸發條件由你決定，提醒會再加上自己的規則：被接受後不再出現；「以後再說」會讓它暫停（預設 7 天）；被拒絕 `maxDeclines`（2）次後不再詢問。若想用自己的介面，可以用 `isDue` 代替卡片。" },
+        { code: 'nudge' },
+        { h3: "一次只做一件事" },
+        { p: "`GuidancePacer.shared` 每個工作階段只允許一則引導。在顯示導覽、提示、提醒或指引之前先詢問它；計時器執行或表單開啟時暫停它；App 回到前景時開始新的工作階段。" },
+        { code: 'pacer' },
+        { h3: "頁面" },
+        { p: "有四個元件本身不保存狀態：按鈕固定在底部的引導頁面、一個問題的大選項列表、首次成就頁面，以及說明哪些事會被擱置的略過確認。`TeachingEmptyState` 則把空列表變成第一步。" },
+        { code: 'screens' },
+        { callout: "**事實由你的 App 掌握。** 是否已有家庭、備份是否開啟，都來自你的資料，而不是卡片上的一次點按。元件只記住需要記住的內容，存放在可替換的儲存中：測試時可以用 `InMemoryCoachMarkStore` 或 `InMemoryNudgeStore`；在 UI 測試中設定 `CoachMarkTour.isEnabled = false` 即可全部關閉。" },
+      ],
+    },
     theming: {
       label: '主題',
       eyebrow: '打造你的風格',
@@ -342,7 +370,7 @@ const t: Content = {
       title: '專案與社群',
       description: '原始碼、問題回報、版本發佈與參與貢獻。',
       blocks: [
-        { p: 'CoachMarkKit 以 MIT 授權開源。原始碼、兩個示範 App 與這份文件都在同一個儲存庫中。' },
+        { p: 'OnboardKit 以 MIT 授權開源。原始碼、兩個示範 App 與這份文件都在同一個儲存庫中。' },
         { links: [
           { label: '開啟儲存庫', href: repo },
           { label: '回報問題', href: `${repo}/issues/new` },
@@ -351,7 +379,7 @@ const t: Content = {
           { label: '貢獻指南', href: `${repo}/blob/main/CONTRIBUTING.md` },
         ] },
         { h3: '回報問題' },
-        { p: '請註明平台，並附上最小範例、重現步驟、實際與預期的結果、必要時的截圖，以及系統、裝置、Xcode 或 Android Studio 與 CoachMarkKit 的版本。' },
+        { p: '請註明平台，並附上最小範例、重現步驟、實際與預期的結果、必要時的截圖，以及系統、裝置、Xcode 或 Android Studio 與 OnboardKit 的版本。' },
         { h3: '參與貢獻' },
         { list: [
           '讓改動保持聚焦，並讓 iOS 與 Android 同步：對導覽或樣式的改動應同時落在兩個平台。',

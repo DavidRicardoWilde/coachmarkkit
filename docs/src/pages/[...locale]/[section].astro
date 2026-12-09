@@ -18,7 +18,7 @@ const nextId = sectionIds[index + 1];
 const next = nextId ? content[lang].sections[nextId] : undefined;
 ---
 
-<Layout lang={lang} title={`${section.label} — CoachMarkKit`} description={section.description} activePage={id} slug={sectionSlugs[id]}>
+<Layout lang={lang} title={`${section.label} — OnboardKit`} description={section.description} activePage={id} slug={sectionSlugs[id]}>
   <section class="doc-section" id={id}>
     <div class="section-heading"><span class="section-index">{String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div></div>
     <Blocks blocks={section.blocks} lang={lang} />

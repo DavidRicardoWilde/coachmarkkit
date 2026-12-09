@@ -2,7 +2,7 @@ export const locales = ['en', 'zh-cn', 'zh-hant', 'ja', 'ko', 'es'] as const;
 export type Locale = (typeof locales)[number];
 
 export const sectionIds = [
-  'start', 'agents', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'theming', 'custom', 'accessibility', 'localization', 'project',
+  'start', 'agents', 'steps', 'styles', 'timing', 'once', 'events', 'inline', 'patterns', 'theming', 'custom', 'accessibility', 'localization', 'project',
 ] as const;
 export type SectionId = (typeof sectionIds)[number];
 
@@ -15,6 +15,7 @@ export const sectionSlugs: Record<SectionId, string> = {
   once: 'showing-once',
   events: 'events',
   inline: 'inline-tips',
+  patterns: 'onboarding-patterns',
   theming: 'theming',
   custom: 'custom-styles',
   accessibility: 'accessibility',
@@ -22,9 +23,9 @@ export const sectionSlugs: Record<SectionId, string> = {
   project: 'project',
 };
 
-export const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+export const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
-/** Joins a site path onto the configured base, so the site works under /coachmarkkit/ on GitHub Pages. */
+/** Joins a site path onto the configured base, so the site works under /onboardkit/ on GitHub Pages. */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const clean = path.replace(/^\//, '');
@@ -76,9 +77,9 @@ export const ui: Record<Locale, UiStrings> = {
     search: { placeholder: 'Search docs…', label: 'Search documentation', empty: 'No matching sections' },
     theme: { choose: 'Choose theme', light: 'Light', dark: 'Dark', system: 'System' },
     chooseLanguage: 'Choose language',
-    overview: 'About CoachMarkKit',
+    overview: 'About OnboardKit',
     sidebarNote: 'SwiftUI and Jetpack Compose',
-    footer: 'CoachMarkKit · Coach marks and feature tours',
+    footer: 'OnboardKit · Coach marks and feature tours',
     viewSource: 'View source',
     next: 'Next',
     platform: { label: 'Platform', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },
@@ -95,7 +96,7 @@ export const ui: Record<Locale, UiStrings> = {
     chooseLanguage: '选择语言',
     overview: '项目介绍',
     sidebarNote: 'SwiftUI 与 Jetpack Compose',
-    footer: 'CoachMarkKit · 新手引导与功能导览',
+    footer: 'OnboardKit · 新手引导与功能导览',
     viewSource: '查看源码',
     next: '下一节',
     platform: { label: '平台', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },
@@ -112,7 +113,7 @@ export const ui: Record<Locale, UiStrings> = {
     chooseLanguage: '選擇語言',
     overview: '專案介紹',
     sidebarNote: 'SwiftUI 與 Jetpack Compose',
-    footer: 'CoachMarkKit · 新手引導與功能導覽',
+    footer: 'OnboardKit · 新手引導與功能導覽',
     viewSource: '查看原始碼',
     next: '下一節',
     platform: { label: '平台', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },
@@ -127,9 +128,9 @@ export const ui: Record<Locale, UiStrings> = {
     search: { placeholder: 'ドキュメントを検索…', label: 'ドキュメントを検索', empty: '一致するセクションがありません' },
     theme: { choose: 'テーマを選択', light: 'ライト', dark: 'ダーク', system: 'システムに合わせる' },
     chooseLanguage: '言語を選択',
-    overview: 'CoachMarkKit について',
+    overview: 'OnboardKit について',
     sidebarNote: 'SwiftUI と Jetpack Compose',
-    footer: 'CoachMarkKit · コーチマークと機能ツアー',
+    footer: 'OnboardKit · コーチマークと機能ツアー',
     viewSource: 'ソースを見る',
     next: '次へ',
     platform: { label: 'プラットフォーム', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },
@@ -144,9 +145,9 @@ export const ui: Record<Locale, UiStrings> = {
     search: { placeholder: '문서 검색…', label: '문서 검색', empty: '일치하는 섹션이 없습니다' },
     theme: { choose: '테마 선택', light: '라이트', dark: '다크', system: '시스템 설정' },
     chooseLanguage: '언어 선택',
-    overview: 'CoachMarkKit 소개',
+    overview: 'OnboardKit 소개',
     sidebarNote: 'SwiftUI 및 Jetpack Compose',
-    footer: 'CoachMarkKit · 코치 마크와 기능 투어',
+    footer: 'OnboardKit · 코치 마크와 기능 투어',
     viewSource: '소스 보기',
     next: '다음',
     platform: { label: '플랫폼', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },
@@ -161,9 +162,9 @@ export const ui: Record<Locale, UiStrings> = {
     search: { placeholder: 'Buscar documentación…', label: 'Buscar documentación', empty: 'No hay secciones coincidentes' },
     theme: { choose: 'Elegir tema', light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
     chooseLanguage: 'Seleccionar idioma',
-    overview: 'Acerca de CoachMarkKit',
+    overview: 'Acerca de OnboardKit',
     sidebarNote: 'SwiftUI y Jetpack Compose',
-    footer: 'CoachMarkKit · Coach marks y recorridos',
+    footer: 'OnboardKit · Coach marks y recorridos',
     viewSource: 'Ver código fuente',
     next: 'Siguiente',
     platform: { label: 'Plataforma', swift: 'SwiftUI', kotlin: 'Compose', ios: 'iOS', android: 'Android' },

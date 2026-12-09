@@ -14,12 +14,12 @@ export const samples = {
   install: {
     swiftFile: 'Package.swift',
     swift: `dependencies: [
-    .package(url: "https://github.com/DavidRicardoWilde/coachmarkkit.git", .upToNextMinor(from: "0.1.0"))
+    .package(url: "https://github.com/DavidRicardoWilde/onboardkit.git", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
         name: "MyApp",
-        dependencies: [.product(name: "CoachMarkKit", package: "coachmarkkit")]
+        dependencies: [.product(name: "OnboardKit", package: "onboardkit")]
     )
 ]`,
     kotlinFile: 'settings.gradle.kts · app/build.gradle.kts',
@@ -34,13 +34,13 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.DavidRicardoWilde:coachmarkkit:0.1.0")
+    implementation("com.github.DavidRicardoWilde:onboardkit:0.2.0")
 }`,
   },
   quickStart: {
     swiftFile: 'ListsView.swift',
     swift: `import SwiftUI
-import CoachMarkKit
+import OnboardKit
 
 struct ListsView: View {
     @State private var tour = CoachMarkTour(id: "lists", steps: [
@@ -95,7 +95,7 @@ fun ListsScreen() {
     plain: {
       label: 'TERMINAL',
       code: `# iOS: open in Xcode and run on an iPhone simulator
-open Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj
+open Examples/OnboardKitDemo/OnboardKitDemo.xcodeproj
 
 # Android: install on a running emulator
 cd android
@@ -106,18 +106,18 @@ cd android
     plain: {
       label: 'Terminal · Claude Code',
       code: `# Any agent that reads Agent Skills: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI…
-npx skills add DavidRicardoWilde/coachmarkkit
+npx skills add DavidRicardoWilde/onboardkit
 
 # Claude Code, as a plugin (type it in Claude Code)
-/plugin install coachmarkkit --marketplace DavidRicardoWilde/coachmarkkit`,
+/plugin install onboardkit --marketplace DavidRicardoWilde/onboardkit`,
     },
   },
   agentPrompt: {
     plain: {
       label: 'Prompt',
       kind: 'PROMPT',
-      code: `Add CoachMarkKit (https://github.com/DavidRicardoWilde/coachmarkkit) to this app.
-Read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt first and follow it.
+      code: `Add OnboardKit (https://github.com/DavidRicardoWilde/onboardkit) to this app.
+Read https://davidricardowilde.github.io/onboardkit/llms-full.txt first and follow it.
 
 Build a first-run tour of <the screen> with these steps:
 1. <control> – <what it does, in one sentence>
@@ -132,8 +132,8 @@ and build the project when you are done.`,
       label: 'AGENTS.md',
       kind: 'MARKDOWN',
       code: `## Coach marks
-This app uses CoachMarkKit for coach marks, feature tours and inline tips.
-Before adding or changing one, read https://davidricardowilde.github.io/coachmarkkit/llms-full.txt
+This app uses OnboardKit for coach marks, feature tours and inline tips.
+Before adding or changing one, read https://davidricardowilde.github.io/onboardkit/llms-full.txt
 Keep tour ids stable; raise a tour's version to show a changed tour again.`,
     },
   },
@@ -259,6 +259,173 @@ Button("Lists", systemImage: "square.stack") { }
 IconButton(onClick = {}, modifier = Modifier.coachMarkBeacon(active = true)) {
     Icon(Icons.Filled.List, contentDescription = "Switch lists")
 }`,
+  },
+  checklist: {
+    swift: `@State private var setup = SetupChecklist(id: "setup", items: [
+    SetupChecklistItem(id: "profile", title: "Add a profile", systemImage: "person.crop.circle.badge.plus"),
+    SetupChecklistItem(id: "family", title: "Create your family", detail: "Under a minute", systemImage: "person.2"),
+    SetupChecklistItem(id: "invite", title: "Invite a caregiver", systemImage: "envelope",
+                       requires: "family", lockedNote: "Needs a family first")
+])
+
+var body: some View {
+    ScrollView {
+        SetupChecklistCard(setup) { item in open(item.id) } onShowAll: { showsSetup = true }
+        Feed()
+    }
+    .sheet(isPresented: $showsSetup) {
+        ScrollView { SetupChecklistList(setup) { item in open(item.id) } }
+    }
+    .onChange(of: hasFamily, initial: true) { setup.setDone("family", hasFamily) }
+}`,
+    kotlin: `val setup = rememberSetupChecklist(
+    id = "setup",
+    items = listOf(
+        SetupChecklistItem("profile", "Add a profile", icon = Icons.Outlined.Face, isDone = hasProfile),
+        SetupChecklistItem("family", "Create your family", detail = "Under a minute", isDone = hasFamily),
+        SetupChecklistItem("invite", "Invite a caregiver", isDone = hasInvited,
+            requires = "family", lockedNote = "Needs a family first"),
+    ),
+)
+
+SetupChecklistCard(setup, onSelect = { open(it.id) }, onShowAll = { showSetup = true })
+
+if (showSetup) {
+    ModalBottomSheet(onDismissRequest = { showSetup = false }) {
+        SetupChecklistList(setup, onSelect = { open(it.id) })
+    }
+}`,
+  },
+  firstUse: {
+    swift: `@State private var guide = FirstUseGuide(id: "kicks", steps: [
+    "Lie on your side, somewhere quiet",
+    "Tap the circle each time you feel a move",
+    "Tap Finish when you're done",
+])
+
+VStack {
+    FirstUseGuideView(guide, title: "Your first count")
+    KickCounter(onTap: { guide.advance(to: 2) }, onSave: { guide.finish() })
+}`,
+    kotlin: `val guide = rememberFirstUseGuide(
+    id = "kicks",
+    steps = listOf(
+        "Lie on your side, somewhere quiet",
+        "Tap the circle each time you feel a move",
+        "Tap Finish when you're done",
+    ),
+)
+
+Column {
+    FirstUseGuideView(guide, title = "Your first count")
+    KickCounter(onTap = { guide.advanceTo(2) }, onSave = { guide.finish() })
+}`,
+  },
+  nudge: {
+    swift: `@State private var backup = Nudge(id: "backup", maxDeclines: 2, snooze: .seconds(7 * 86_400))
+
+NudgeCard(backup, when: records.count >= 10 && !backupOn, systemImage: "icloud",
+          title: "\\(records.count) records, only on this iPhone",
+          message: "Turn on backup so a lost or new phone doesn't lose them.",
+          actionTitle: "Back up now",
+          footnote: "Asks once more after a week, then only in Settings.") {
+    showsBackup = true
+}`,
+    kotlin: `val backup = rememberNudge(id = "backup", maxDeclines = 2, snooze = 7.days)
+
+NudgeCard(
+    nudge = backup,
+    condition = records.size >= 10 && !backupOn,
+    title = "\${records.size} records, only on this phone",
+    message = "Turn on backup so a lost or new phone doesn't lose them.",
+    actionLabel = "Back up now",
+    onAction = { showBackup = true },
+    icon = Icons.Outlined.Warning,
+    footnote = "Asks once more after a week, then only in Settings.",
+)`,
+  },
+  pacer: {
+    swift: `// At most one tour, hint or nudge per visit, app-wide.
+.task { holdToMoveHint.startIfNeeded(pacer: .shared) }
+
+// Nothing new while a timer runs.
+GuidancePacer.shared.isPaused = timer.isRunning
+
+// Before a nudge or a guide of your own:
+if GuidancePacer.shared.claim("backup") { showsBackupNudge = true }
+
+// When the app comes back to the foreground:
+GuidancePacer.shared.startSession()`,
+    kotlin: `// At most one tour, hint or nudge per visit, app-wide.
+LaunchedEffect(Unit) { holdToMoveHint.startIfNeeded(GuidancePacer.shared) }
+
+// Nothing new while a timer runs.
+GuidancePacer.shared.isPaused = timer.isRunning
+
+// Before a nudge or a guide of your own:
+if (GuidancePacer.shared.claim("backup")) showBackupNudge = true
+
+// When the app comes back to the foreground:
+GuidancePacer.shared.startSession()`,
+  },
+  screens: {
+    swift: `OnboardingPage(eyebrow: "Step 1", title: "Where are you in the journey?",
+               actionTitle: "Continue", isActionEnabled: stage != nil, action: next,
+               secondaryTitle: "Explore the app first", secondaryAction: { confirmsSkip = true }) {
+    OnboardingChoiceList([
+        OnboardingChoice(id: Stage.pregnant, title: "Pregnant", detail: "Week by week", systemImage: "heart"),
+        OnboardingChoice(id: Stage.born, title: "Baby is here", systemImage: "figure.and.child.holdinghands",
+                         badge: "Most people"),
+    ], selection: $stage)
+}
+.sheet(isPresented: $confirmsSkip) {
+    SkipConfirmationView(title: "Explore first? Sure.",
+                         consequences: [SkipConsequence(id: "backup", systemImage: "icloud.slash",
+                                                        title: "Backup is off",
+                                                        detail: "Records stay only on this iPhone.")],
+                         continueTitle: "Quick start", onContinue: quickStart, onSkip: enterApp)
+        .presentationDetents([.medium])
+}
+
+MilestoneView(title: "First feed logged", message: "Next time it's one tap from Home.",
+              actionTitle: "Invite family", action: invite,
+              secondaryTitle: "Just me for now", secondaryAction: close)
+
+TeachingEmptyState(systemImage: "book", title: "Moments worth sharing",
+                   message: "Write a line, add a photo, mark a first.",
+                   actionTitle: "Write the first entry", action: compose)`,
+    kotlin: `OnboardingPage(
+    eyebrow = "Step 1",
+    title = "Where are you in the journey?",
+    actionLabel = "Continue", actionEnabled = stage != null, onAction = ::next,
+    secondaryLabel = "Explore the app first", onSecondary = { confirmSkip = true },
+) {
+    OnboardingChoiceList(
+        choices = listOf(
+            OnboardingChoice(Stage.Pregnant, "Pregnant", detail = "Week by week"),
+            OnboardingChoice(Stage.Born, "Baby is here", badge = "Most people"),
+        ),
+        selection = stage,
+        onSelect = { stage = it },
+    )
+}
+
+SkipConfirmation(
+    title = "Explore first? Sure.",
+    consequences = listOf(
+        SkipConsequence("backup", Icons.Outlined.Warning, "Backup is off", "Records stay only on this phone."),
+    ),
+    continueLabel = "Quick start", onContinue = ::quickStart, onSkip = ::enterApp,
+)
+
+Milestone(title = "First feed logged", actionLabel = "Invite family", onAction = ::invite)
+
+TeachingEmptyState(
+    icon = Icons.Outlined.Create,
+    title = "Moments worth sharing",
+    message = "Write a line, add a photo, mark a first.",
+    actionLabel = "Write the first entry", onAction = ::compose,
+)`,
   },
   theme: {
     swift: `ContentView()

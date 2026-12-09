@@ -4,7 +4,7 @@
 DerivedData/
 xcuserdata/
 *.xcodeproj
-!Examples/CoachMarkKitDemo/CoachMarkKitDemo.xcodeproj
+!Examples/OnboardKitDemo/OnboardKitDemo.xcodeproj
 Package.resolved
 
 # Android

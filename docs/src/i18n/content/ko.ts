@@ -1,10 +1,10 @@
 import type { Content } from '../types';
 
-const repo = 'https://github.com/DavidRicardoWilde/coachmarkkit';
+const repo = 'https://github.com/DavidRicardoWilde/onboardkit';
 
 const t: Content = {
   meta: {
-    title: 'CoachMarkKit — SwiftUI와 Jetpack Compose용 코치 마크',
+    title: 'OnboardKit — SwiftUI와 Jetpack Compose용 코치 마크',
     description: '컨트롤을 가리키고, 무엇을 하는지 알려 준 뒤, 조용히 물러납니다. SwiftUI와 Jetpack Compose용 코치 마크와 기능 투어.',
   },
   hero: {
@@ -17,13 +17,14 @@ const t: Content = {
     art: { eyebrow: '나만의 목록', title: '목록 추가', message: '매주 기록하고 싶은 무엇이든 목록으로 만드세요.', button: '완료', caption: '한 번에 한 단계씩' },
   },
   overview: {
-    label: 'CoachMarkKit 소개',
+    label: 'OnboardKit 소개',
     eyebrow: '프로젝트 개요',
-    title: 'CoachMarkKit 소개',
-    description: 'CoachMarkKit이 무엇이고 무엇을 하는지.',
+    title: 'OnboardKit 소개',
+    description: 'OnboardKit이 무엇이고 무엇을 하는지.',
     blocks: [
-      { p: 'CoachMarkKit은 SwiftUI와 Jetpack Compose를 위한 코치 마크 및 기능 투어 오픈 소스 라이브러리입니다. 컨트롤에 id를 붙이고 단계를 적으면, 투어는 컨트롤이 화면에 나타날 때까지 기다렸다가 가리키고, 사용자가 이미 봤다는 사실을 기억합니다.' },
+      { p: 'OnboardKit은 SwiftUI와 Jetpack Compose를 위한 코치 마크 및 기능 투어 오픈 소스 라이브러리입니다. 컨트롤에 id를 붙이고 단계를 적으면, 투어는 컨트롤이 화면에 나타날 때까지 기다렸다가 가리키고, 사용자가 이미 봤다는 사실을 기억합니다.' },
       { p: '투어 로직과 그리기는 분리되어 있습니다. 각 단계는 **스타일**이 그립니다. 화면을 덮는 스타일 네 가지와 레이아웃 안에 들어가는 인라인 팁이 기본 제공되며, 맞는 것이 없으면 직접 만들 수 있습니다.' },
+      { p: "코치 마크뿐 아니라 온보딩의 나머지도 갖추고 있습니다. 설정 체크리스트, 첫 사용 가이드, 적절한 때의 안내, 첫 성취 화면, 선택지 목록, 솔직한 건너뛰기, 알려 주는 빈 화면. 자세한 내용은 **온보딩 패턴**을 보세요." },
       {
         cards: [
           { pill: '스타일', title: '다섯 가지 모양, 하나의 API', text: '스포트라이트 카드, 팝오버, 시트, 컷아웃, 인라인 팁. 한 줄로 바꿀 수 있습니다.' },
@@ -32,8 +33,8 @@ const t: Content = {
           { pill: '두 플랫폼', title: 'iOS와 Android', text: 'SwiftUI와 Compose에서 이름, 기본값, 동작이 같습니다.' },
         ],
       },
-      { p: '저장소에는 플랫폼별 데모 앱이 있으며, 설정 화면에서 모든 스타일과 타이밍 옵션을 시험해 볼 수 있습니다. CoachMarkKit은 iOS 17 이상과 Android 7(API 24) 이상을 지원하며, SwiftUI 또는 Compose 외에는 의존성이 없습니다.' },
-      { callout: `**GitHub에서 오픈 소스로 공개되어 있습니다.** [CoachMarkKit 저장소](${repo})에서 소스, 릴리스, 데모 앱을 확인하세요.`, icon: '↗' },
+      { p: '저장소에는 플랫폼별 데모 앱이 있으며, 설정 화면에서 모든 스타일과 타이밍 옵션을 시험해 볼 수 있습니다. OnboardKit은 iOS 17 이상과 Android 7(API 24) 이상을 지원하며, SwiftUI 또는 Compose 외에는 의존성이 없습니다.' },
+      { callout: `**GitHub에서 오픈 소스로 공개되어 있습니다.** [OnboardKit 저장소](${repo})에서 소스, 릴리스, 데모 앱을 확인하세요.`, icon: '↗' },
     ],
   },
   sections: {
@@ -41,10 +42,10 @@ const t: Content = {
       label: '시작하기',
       eyebrow: '바로 시작',
       title: '시작하기',
-      description: 'CoachMarkKit을 설치하고 첫 투어를 띄웁니다.',
+      description: 'OnboardKit을 설치하고 첫 투어를 띄웁니다.',
       blocks: [
         { h3: '설치' },
-        { p: 'iOS에서는 Swift Package Manager로 추가합니다. Xcode에서 **File › Add Package Dependencies**를 선택하고 `https://github.com/DavidRicardoWilde/coachmarkkit`을 입력하세요. Android에서는 저장소 목록에 JitPack을 추가한 뒤 라이브러리 의존성을 추가합니다.' },
+        { p: 'iOS에서는 Swift Package Manager로 추가합니다. Xcode에서 **File › Add Package Dependencies**를 선택하고 `https://github.com/DavidRicardoWilde/onboardkit`을 입력하세요. Android에서는 저장소 목록에 JitPack을 추가한 뒤 라이브러리 의존성을 추가합니다.' },
         { code: 'install' },
         { p: '1.0 이전에는 마이너 릴리스에서 API가 바뀔 수 있으므로, Swift에서는 `.upToNextMinor(from:)`를 쓰는 것이 안전합니다. 패치 릴리스는 수정만 포함합니다.' },
         { h3: '첫 투어' },
@@ -60,9 +61,9 @@ const t: Content = {
       label: "AI 에이전트",
       eyebrow: "바이브 코딩",
       title: "AI 에이전트와 함께 사용하기",
-      description: "코딩 에이전트가 앱에 CoachMarkKit을(를) 추가하게 합니다.",
+      description: "코딩 에이전트가 앱에 OnboardKit을(를) 추가하게 합니다.",
       blocks: [
-        { p: "CoachMarkKit에는 AI 코딩 에이전트를 위한 안내가 들어 있어, 에이전트가 API를 추측하지 않고 이 가이드대로 iOS와 Android에 코치 마크와 투어을(를) 추가합니다." },
+        { p: "OnboardKit에는 AI 코딩 에이전트를 위한 안내가 들어 있어, 에이전트가 API를 추측하지 않고 이 가이드대로 iOS와 Android에 코치 마크와 투어을(를) 추가합니다." },
         { h3: "스킬 설치" },
         { p: "스킬은 안내를 담은 폴더로, 에이전트는 작업에 필요할 때만 불러옵니다. Agent Skills는 Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI 등 많은 에이전트가 읽는 개방형 형식입니다. 앱 폴더에서 첫 번째 명령을 실행하면 어떤 에이전트에 설치할지 묻습니다. Claude Code에서는 플러그인으로도 설치할 수 있습니다." },
         { code: 'agentSkill' },
@@ -72,7 +73,7 @@ const t: Content = {
         { p: "아래 내용을 에이전트에 붙여 넣고 꺾쇠괄호 부분을 채우세요. 한국어로 써도 됩니다." },
         { code: 'agentPrompt' },
         { h3: "프로젝트 지침 파일에 남기기" },
-        { p: "이후 모든 세션이 CoachMarkKit을(를) 알 수 있도록, 대부분의 에이전트가 읽는 앱의 `AGENTS.md`에 몇 줄을 추가하세요. Claude Code는 `CLAUDE.md`를 읽으므로 그 안에 `@AGENTS.md` 한 줄을 적어 같은 파일을 함께 쓸 수 있습니다." },
+        { p: "이후 모든 세션이 OnboardKit을(를) 알 수 있도록, 대부분의 에이전트가 읽는 앱의 `AGENTS.md`에 몇 줄을 추가하세요. Claude Code는 `CLAUDE.md`를 읽으므로 그 안에 `@AGENTS.md` 한 줄을 적어 같은 파일을 함께 쓸 수 있습니다." },
         { code: 'agentsMd' },
         { callout: "**앱에서 결과를 확인하세요.** 투어는 한 번만 표시되므로 시도할 때마다 `tour.reset()`으로 초기화하거나 앱을 다시 설치하세요. 어떤 단계가 나타나지 않으면 그 id가 `coachMarkTarget`과 일치하지 않거나 컨트롤이 화면에 없는 것입니다." },
       ],
@@ -241,6 +242,33 @@ const t: Content = {
         },
       ],
     },
+    patterns: {
+      label: "온보딩 패턴",
+      eyebrow: "코치 마크 너머",
+      title: "온보딩 패턴",
+      description: "설정 체크리스트, 첫 사용 가이드, 적절한 때의 안내, 첫 성취, 선택지, 솔직한 건너뛰기, 알려 주는 빈 화면.",
+      blocks: [
+        { p: "코치 마크는 컨트롤을 가리킵니다. 하지만 온보딩을 건너뛴 사람에게는 그 이상이 필요합니다. 남은 설정 목록, 알맞은 순간의 안내, 기능을 처음 쓸 때 곁에서 돕는 손길, 그리고 솔직한 출구. OnboardKit은 각각에 맞는 컴포넌트를 제공합니다. 코치 마크와 같은 테마로 그려지고, 두 플랫폼에서 이름이 같습니다." },
+        { table: { head: ["패턴", "SwiftUI", "Compose", "쓰임새"], rows: [["설정 체크리스트", "`SetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "`rememberSetupChecklist`, `SetupChecklistCard`, `SetupChecklistList`", "남은 설정을 순서 없이 보여 주는 카드. 모두 끝나면 한 번 감사 인사를 합니다."], ["코치 마크와 투어", "`CoachMarkTour`", "`CoachMarkTour`", "컨트롤을 가리키며 무엇을 하는지 알려 줍니다."], ["한 번에 하나씩", "`GuidancePacer`", "`GuidancePacer`", "방문마다 투어, 힌트, 안내는 최대 하나. 다른 일이 진행 중이면 아무것도 띄우지 않습니다."], ["해 보며 배우기", "`FirstUseGuide`, `FirstUseGuideView`", "`rememberFirstUseGuide`, `FirstUseGuideView`", "기능을 처음 쓸 때 실제 컨트롤 옆에 번호 매긴 단계를 보여 줍니다."], ["첫 성취", "`MilestoneView`", "`Milestone`", "첫 실제 결과를 축하하고, 기세가 있을 때 다음 단계를 제안합니다."], ["적절한 때의 안내", "`Nudge`, `NudgeCard`", "`rememberNudge`, `NudgeCard`", "백업처럼 중요해지기 시작할 때 꺼냅니다."], ["알려 주는 빈 화면", "`TeachingEmptyState`", "`TeachingEmptyState`", "빈 목록이 무엇이 들어올지 알려 주고 첫 단계를 제안합니다."], ["큰 선택지 질문", "`OnboardingChoiceList`", "`OnboardingChoiceList`", "온보딩이 꼭 물어야 할 한 가지: 단계, 역할, 백업 방식, 새로 시작인지 합류인지."], ["온보딩 화면", "`OnboardingPage`", "`OnboardingPage`", "제목, 콘텐츠, 아래에 고정된 버튼으로 된 전체 화면 단계."], ["솔직한 건너뛰기", "`SkipConfirmationView`", "`SkipConfirmation`", "건너뛰면 남는 일, 빠르게 돌아오는 길, 그리고 건너뛰기 그 자체."]] } },
+        { h3: "설정 체크리스트" },
+        { p: "어떤 작업이 끝났는지는 앱이 알려 주고, 나머지는 체크리스트가 계산합니다. 카드는 진행 상황과 다른 작업을 기다리지 않는 다음 작업을 보여 주고, 시트로 전체 목록을 엽니다. 닫기 버튼을 누르면 `show()`를 부를 때까지(예: 설정의 한 행에서) 숨겨집니다." },
+        { code: 'checklist' },
+        { p: "모든 작업이 끝나면 카드는 “모두 준비됐어요”라고 한 번 말하고 영원히 사라집니다. `sections`로 단계별 등으로 작업을 묶을 수 있고, 새 작업이 생기면 `version`을 올려 카드를 다시 보여 줍니다." },
+        { h3: "해 보며 배우기" },
+        { p: "첫 사용 가이드는 기능을 처음 쓸 때 실제 컨트롤 옆에 나타나, 사용자가 단계를 마칠 때마다 체크합니다. 단계는 앞으로만 갑니다. 사용자가 실제 동작을 마쳤을 때 `finish()`를 부르면 가이드는 다시 나타나지 않습니다." },
+        { code: 'firstUse' },
+        { h3: "적절한 때의 안내" },
+        { p: "안내는 중요해지기 시작할 때 나타납니다. 예를 들어 잃기 아까운 기록이 쌓이면 백업을 권합니다. 조건은 앱이 정하고, 안내는 자체 규칙을 더합니다. 수락하면 다시 나오지 않고, “나중에”는 잠시 멈추며(기본 7일), `maxDeclines`(2)번 거절하면 더는 묻지 않습니다. 카드 대신 직접 만든 UI를 쓰려면 `isDue`를 사용하세요." },
+        { code: 'nudge' },
+        { h3: "한 번에 하나씩" },
+        { p: "`GuidancePacer.shared`는 세션마다 안내를 하나만 허용합니다. 투어, 힌트, 안내, 가이드를 띄우기 전에 물어보고, 타이머가 돌거나 시트가 열려 있는 동안에는 멈추고, 앱이 포그라운드로 돌아오면 새 세션을 시작하세요." },
+        { code: 'pacer' },
+        { h3: "화면" },
+        { p: "상태를 갖지 않는 네 가지 구성 요소가 있습니다. 버튼이 아래에 고정된 온보딩 화면, 한 질문에 대한 큰 선택지 목록, 첫 성취 화면, 그리고 미뤄지는 일을 알려 주는 건너뛰기 확인입니다. `TeachingEmptyState`는 빈 목록을 첫 단계로 바꿉니다." },
+        { code: 'screens' },
+        { callout: "**사실은 앱이 가지고 있습니다.** 가족이 있는지, 백업이 켜져 있는지는 앱의 데이터에서 오며 카드를 탭했다고 정해지지 않습니다. 컴포넌트는 기억할 것만 교체 가능한 저장소에 보관합니다. 테스트에서는 `InMemoryCoachMarkStore`나 `InMemoryNudgeStore`를 쓰고, UI 테스트에서는 `CoachMarkTour.isEnabled = false`로 모두 끌 수 있습니다." },
+      ],
+    },
     theming: {
       label: '테마',
       eyebrow: '나만의 스타일로',
@@ -342,7 +370,7 @@ const t: Content = {
       title: '프로젝트와 커뮤니티',
       description: '소스, 이슈, 릴리스, 기여.',
       blocks: [
-        { p: 'CoachMarkKit은 MIT 라이선스의 오픈 소스입니다. 소스, 두 데모 앱, 이 문서가 하나의 저장소에 있습니다.' },
+        { p: 'OnboardKit은 MIT 라이선스의 오픈 소스입니다. 소스, 두 데모 앱, 이 문서가 하나의 저장소에 있습니다.' },
         { links: [
           { label: '저장소 열기', href: repo },
           { label: '이슈 보고', href: `${repo}/issues/new` },
@@ -351,7 +379,7 @@ const t: Content = {
           { label: '기여 안내', href: `${repo}/blob/main/CONTRIBUTING.md` },
         ] },
         { h3: '버그 보고' },
-        { p: '어느 플랫폼인지 밝히고, 최소한의 예제, 재현 단계, 실제 결과와 기대한 결과, 필요하면 스크린샷, 그리고 OS, 기기, Xcode 또는 Android Studio, CoachMarkKit 버전을 함께 적어 주세요.' },
+        { p: '어느 플랫폼인지 밝히고, 최소한의 예제, 재현 단계, 실제 결과와 기대한 결과, 필요하면 스크린샷, 그리고 OS, 기기, Xcode 또는 Android Studio, OnboardKit 버전을 함께 적어 주세요.' },
         { h3: '기여하기' },
         { list: [
           '변경 범위를 좁게 유지하고 iOS와 Android를 함께 맞춰 주세요. 투어나 스타일의 변경은 두 플랫폼 모두에 들어가야 합니다.',
